@@ -26,9 +26,15 @@ jobs:
       - if: runner.os != 'Linux'
         run: npm run test:desktop
       - run: npx electron-builder --publish never
+      - if: runner.os == 'macOS'
+        name: Verify Icon Composer bundle
+        run: |
+          contents=$(find release -type d -name '*.app' -print -quit)/Contents
+          test -s "$contents/Resources/Assets.car"
+          test "$(plutil -extract CFBundleIconName raw "$contents/Info.plist")" = Icon
       - uses: actions/upload-artifact@v4
         with:
-          name: hengzoo-${{ matrix.os }}
+          name: question-bank-zoo-${{ matrix.os }}
           if-no-files-found: error
           path: |
             release/*.exe

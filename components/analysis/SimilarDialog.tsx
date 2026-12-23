@@ -249,7 +249,7 @@ export function PdfButtons({
         setError(null);
         try {
             const blob = await getBankPdf(ids, variant);
-            saveBlob(blob, `행ZOO-기출-${variant === "original" ? "원본" : "수정본"}-${todayStamp()}.pdf`);
+            saveBlob(blob, `문제은행.ZOO-기출-${variant === "original" ? "원본" : "수정본"}-${todayStamp()}.pdf`);
         } catch (err) {
             setError(errorText(err, "PDF를 만들지 못했어요. 다시 시도해 주세요."));
         } finally {

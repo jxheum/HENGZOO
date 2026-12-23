@@ -45,6 +45,6 @@ const credentialEncryption: CredentialEncryption = {
 const runtime = globalThis as typeof globalThis & { hengzooGPT?: ReturnType<typeof createChatGPT> };
 export function chatGPT() {
     return runtime.hengzooGPT ??= createChatGPT({
-        appName: "행ZOO", appId: "hengzoo", redirectPort: 0, credentialEncryption,
+        appName: "문제은행.ZOO", appId: "hengzoo", redirectPort: 0, credentialEncryption,
     });
 }

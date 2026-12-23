@@ -52,7 +52,7 @@ export default function SettingsPage() {
                                 link.href = URL.createObjectURL(
                                     new Blob([backupStudy()], { type: "application/json" }),
                                 );
-                                link.download = "행ZOO-문제기록.json";
+                                link.download = "문제은행.ZOO-문제기록.json";
                                 link.click();
                                 setTimeout(() => URL.revokeObjectURL(link.href), 10000);
                             }}
@@ -73,7 +73,7 @@ export default function SettingsPage() {
                                         importStudy(await file.text());
                                         setMessage("기록을 합쳤습니다. 문제은행에서 확인하세요.");
                                     } catch {
-                                        setMessage("행ZOO에서 내보낸 기록 파일을 선택해 주세요.");
+                                        setMessage("문제은행.ZOO에서 내보낸 기록 파일을 선택해 주세요.");
                                     }
                                 }}
                             />

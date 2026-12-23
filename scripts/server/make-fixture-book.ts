@@ -199,7 +199,7 @@ const CHAPTERS: { title: string; pages: PageSpec[] }[] = [
 ];
 
 function allText(): string {
-    return JSON.stringify(CHAPTERS) + "자료구조 기초 차례 고등학교 정보 교과 시험용 미니 교과서 행ZOO 확인 문제 0123456789-.";
+    return JSON.stringify(CHAPTERS) + "자료구조 기초 차례 고등학교 정보 교과 시험용 미니 교과서 문제은행.ZOO 확인 문제 0123456789-.";
 }
 
 async function build(): Promise<Uint8Array> {
@@ -212,7 +212,7 @@ async function build(): Promise<Uint8Array> {
         const p = doc.addPage([W, H]);
         p.drawText("자료구조 기초", { x: M, y: H - 260, size: 36, font: fonts.bold });
         p.drawText("고등학교 정보 교과 · 시험용 미니 교과서", { x: M, y: H - 300, size: 14, font: fonts.reg, color: rgb(0.3, 0.3, 0.3) });
-        p.drawText("행ZOO", { x: M, y: 90, size: 12, font: fonts.reg, color: rgb(0.4, 0.4, 0.4) });
+        p.drawText("문제은행.ZOO", { x: M, y: 90, size: 12, font: fonts.reg, color: rgb(0.4, 0.4, 0.4) });
     }
     // 차례 (인쇄 쪽 번호 = pdf 쪽 - 2)
     const tocPage = doc.addPage([W, H]);

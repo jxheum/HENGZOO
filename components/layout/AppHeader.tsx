@@ -3,17 +3,21 @@
 import {usePendingBatch} from "@/lib/client/batches";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FileStack, Library, PenLine, Settings2, GraduationCap, HardDrive } from "lucide-react";
+import { FileStack, Library, PenLine, Settings2, HardDrive } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { bankQuestionIds, useBank, useProblems } from "@/lib/client/storage";
 
 export function Wordmark({ className }: { className?: string }) {
+    const [icon, setIcon] = useState("/zoo.svg");
+    useEffect(() => {
+        if (window.hengzoo?.platform === "darwin") {
+            void window.hengzoo.appIcon().then((url) => { if (url) setIcon(url); });
+        }
+    }, []);
     return (
-        <Link href="/" aria-label="행ZOO 처음으로" className={cn("brand", className)}>
-            <span>
-                <GraduationCap size={21} strokeWidth={2.2} />
-            </span>
-            행ZOO
+        <Link href="/" aria-label="문제은행.ZOO 처음으로" className={cn("brand", className)}>
+            <img src={icon} width={34} height={34} alt="" />
+            문제은행.ZOO
         </Link>
     );
 }

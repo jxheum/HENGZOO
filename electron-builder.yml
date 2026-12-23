@@ -1,11 +1,12 @@
 appId: org.hengzoo.study
-productName: 행ZOO
+productName: 문제은행.ZOO
 asar: false
 npmRebuild: false
 directories:
   output: release
 files:
   - desktop/*.cjs
+  - HENGZOO_icon.png
   - .next/**/*
   - "!.next/{dev,cache,standalone}/**/*"
   - public/**/*
@@ -14,10 +15,13 @@ files:
   - vendor/siwc/{LICENSE,THIRD_PARTY_NOTICES.md}
   - docs/AI.md
 win:
+  icon: public/zoo.svg
   target: nsis
 mac:
+  icon: HENGZOO_icon_APPLE.icon
   category: public.app-category.education
   target: dmg
 linux:
+  icon: public/zoo.svg
   target: AppImage
   category: Education

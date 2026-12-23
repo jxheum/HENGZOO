@@ -1,6 +1,6 @@
 {
   "name": "hangzoo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3000 --webpack",
@@ -55,7 +55,7 @@
     "electron-liquid-glass": "1.1.1"
   },
   "main": "desktop/main.cjs",
-  "description": "행ZOO 로컬 문제은행",
+  "description": "문제은행.ZOO 데스크톱",
   "author": "HENGZOO",
-  "productName": "행ZOO"
+  "productName": "문제은행.ZOO"
 }

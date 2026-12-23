@@ -20,8 +20,8 @@ export async function POST(req: Request) {
     if (!questions.length) return Response.json({ error: "고른 문항을 찾지 못했어요." }, { status: 404 });
     try {
         const bytes = await buildBankPdf(questions, variant);
-        const name = `hangzoo-${variant === "original" ? "original" : "revised"}-${questions.length}.pdf`;
-        const kname = `행ZOO_기출_${variant === "original" ? "원본" : "수정본"}_${questions.length}문항.pdf`;
+        const name = `question-bank-zoo-${variant === "original" ? "original" : "revised"}-${questions.length}.pdf`;
+        const kname = `문제은행.ZOO_기출_${variant === "original" ? "원본" : "수정본"}_${questions.length}문항.pdf`;
         return new Response(Buffer.from(bytes), {
             headers: {
                 "Content-Type": "application/pdf",

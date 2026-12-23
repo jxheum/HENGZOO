@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────
-   행ZOO 디자인 토큰
+   문제은행.ZOO 디자인 토큰
 
    원칙
    1. 층이 보여야 한다. 문제지는 흰 종이 그대로, 사이트가 하는 말은
@@ -339,12 +339,12 @@ html[data-platform=win32] {
     --color-blue: #0067b9;
 }
 html[data-platform=darwin] { --font-sans: -apple-system, "Pretendard Variable", sans-serif; }
-.brand, .brand > span, .study-sidebar nav a, .control, .toolbar, .folder-strip button,
+.brand, .study-sidebar nav a, .control, .toolbar, .folder-strip button,
 .search-box, .local-indicator, .list-head, .study-row, .study-row > :nth-child(2) {
     display: flex; align-items: center; gap: 9px;
 }
 .brand { font-size: 21px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
-.brand > span { background: linear-gradient(145deg,#469fff,#195ada); color: white; border-radius: 10px; width: 33px; height: 33px; justify-content: center; box-shadow: inset 0 1px 1px #ffffff80, 0 3px 7px #0050bc24; }
+.brand > img { flex: none; }
 .study-sidebar { padding: 18px 14px; display: flex; flex-direction: column; gap: 22px; }
 .study-sidebar .brand { padding-left: 10px; }
 .study-sidebar nav { display: flex; gap: 5px; }

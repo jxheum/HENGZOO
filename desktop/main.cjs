@@ -5,6 +5,11 @@ const path = require("node:path");
 const os = require("node:os");
 const studyStore = require("./store.cjs");
 
+// Reuse the original profile, including cookies, PDF indexes and study history.
+if (!app.commandLine.hasSwitch("user-data-dir")) {
+    app.setPath("userData", path.join(app.getPath("appData"), "행ZOO"));
+}
+
 let child,
     main,
     quitting = false;
@@ -24,7 +29,7 @@ else {
 
 function fail(error) {
     if (quitting) return;
-    dialog.showErrorBox("행ZOO 실행 오류", error.message);
+    dialog.showErrorBox("문제은행.ZOO 실행 오류", error.message);
     app.quit();
 }
 
@@ -64,8 +69,16 @@ async function start() {
         if (details.url.startsWith(origin + "/")) requestHeaders["X-Hengzoo-Session"] = secret;
         done({ requestHeaders });
     });
+    const icon = path.join(root, "HENGZOO_icon.png");
+    if (mac && !app.isPackaged) app.dock.setIcon(icon);
+    const bundleIcon = mac && app.isPackaged
+        ? app.getFileIcon(path.resolve(process.execPath, "../../.."), { size: "large" })
+            .then(image => image.isEmpty() ? null : image.toDataURL()).catch(() => null)
+        : null;
+    ipcMain.handle("app-icon", () => bundleIcon);
     main = new BrowserWindow({
-        title: "행ZOO",
+        ...(!mac && { icon }),
+        title: "문제은행.ZOO",
         width: 1320,
         height: 890,
         minWidth: 940,

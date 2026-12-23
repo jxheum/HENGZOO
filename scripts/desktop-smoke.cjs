@@ -19,6 +19,8 @@ async function launch() {
     });
     p.setDefaultTimeout(13000);
     await p.getByRole("link", { name: "PDF 보관함" }).waitFor();
+    assert.equal(await p.title(), "문제은행.ZOO");
+    await p.getByRole("link", { name: "문제은행.ZOO 처음으로" }).locator("img").evaluate(i => i.decode());
     assert.equal((await fetch(p.url())).status, 403);
     return { app, p };
 }

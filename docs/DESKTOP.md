@@ -1,4 +1,4 @@
-# 행ZOO 데스크톱
+# 문제은행.ZOO 데스크톱
 
 Windows, macOS, Linux용 개인 학습 앱이다. Electron이 기기 내부에서 Next.js 서비스를 시작하고 종료한다. 매번 다른 루프백 포트와 앱 세션 전용 헤더를 사용한다. 문제 기록과 PDF는 PC에 저장된다. 생성과 분석에는 인터넷과 [AI 연결](AI.md)이 필요하다.
 
@@ -21,6 +21,12 @@ npm run desktop
 
 GitHub Actions의 **Desktop builds**는 수동 실행할 때 각 운영체제에서 빌드하고 테스트한다. 기본 설정은 서명과 공증을 하지 않는다. 외부 배포 전에는 운영체제별 서명과 교과서·기출 자료의 배포 권한, OpenAI DevKit 비상업용 라이선스를 확인한다.
 
+## 앱 아이콘
+
+- macOS 패키지는 Xcode 26 이상의 `actool`로 `HENGZOO_icon_APPLE.icon`을 컴파일한다. macOS 26 이상에서는 Icon Composer의 레이어와 효과를 사용하며, 구형 macOS에서는 함께 생성한 ICNS를 사용한다. 개발 모드에서는 PNG를 표시한다.
+- Windows와 Linux 패키지는 `public/zoo.svg`를 사용한다. Windows 실행 파일에는 ICO로 변환해 넣는다. Electron 창에는 `HENGZOO_icon.png`를 사용한다.
+- 앱 표시 이름과 설치 파일을 변경해도 앱 ID와 사용자 데이터 경로, 자격 증명 키, 백업 형식은 유지한다.
+
 ## 사용 방법
 
 1. **설정**에서 ChatGPT 플랜이나 Claude API 키를 연결하고 모델을 고른다.
@@ -34,7 +40,7 @@ GitHub Actions의 **Desktop builds**는 수동 실행할 때 각 운영체제에
 
 ## 저장 및 이전
 
-- 앱의 사용자 데이터 폴더 아래 `study/`에는 문제와 분석, 폴더, 세트 및 설정을, `books/`에는 업로드한 PDF 원본, 색인과 쪽별 이미지를 저장한다. 기본 위치는 Windows의 `%APPDATA%\행ZOO`, macOS의 `~/Library/Application Support/행ZOO`, Linux의 `~/.config/행ZOO`다. 문제와 책은 일반 파일이므로 개인 OS 계정에서 사용한다.
+- 앱의 사용자 데이터 폴더 아래 `study/`에는 문제와 분석, 폴더, 세트 및 설정을, `books/`에는 업로드한 PDF 원본, 색인과 쪽별 이미지를 저장한다. 기존 기록을 유지하기 위해 저장 폴더 이름은 이전 버전과 같다. 기본 위치는 Windows의 `%APPDATA%\행ZOO`, macOS의 `~/Library/Application Support/행ZOO`, Linux의 `~/.config/행ZOO`다. 문제와 책은 일반 파일이므로 개인 OS 계정에서 사용한다.
 - 브라우저판을 쓰던 경우 기존 브라우저의 같은 주소와 프로필에서 새 웹 버전을 열고 **설정 → 기록 내보내기**를 누른다. 데스크톱 앱의 **설정 → 기록 가져오기**에서 본인이 만든 JSON을 고른다. 중복 ID는 현재 기록을 우선한다. 이전 버전이 이미 제거한 오래된 기록과 큰 사진은 복원되지 않는다.
 - JSON 백업에는 PDF와 로그인 정보가 없다. 기존 PDF 근거 링크를 유지하려면 앱을 종료한 뒤 기존 프로젝트의 `data/books/` 안에 있는 `bk-…` 폴더를 사용자 데이터의 `books/`로 복사한다. 같은 ID의 폴더는 덮어쓰지 않는다. 다른 PC로 옮길 때도 두 폴더를 함께 백업한다.
 - 목차 없는 PDF를 색인할 때 선택한 AI에 목차 추출을 요청할 수 있다. 분석에 사용한 PDF를 삭제하면 저장된 문제는 남지만 원문 쪽 이미지는 열 수 없다.

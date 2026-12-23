@@ -23,9 +23,9 @@ export type PdfVariant = "original" | "revised";
 
 /** 이 파일이 직접 쓰는 글자(글꼴 줄이기용) */
 const STATIC_TEXT =
-    "행ZOO 기출 모음 · 성공적인 직업생활 · 원본 수정본 비슷한 유형 기출 문항 평가원 문제지 원본 그대로 현행 법령과 교과서에 맞게 고친 판 " +
+    "문제은행.ZOO 기출 모음 · 성공적인 직업생활 · 원본 수정본 비슷한 유형 기출 문항 평가원 문제지 원본 그대로 현행 법령과 교과서에 맞게 고친 판 " +
     "(고친 문항은 “수정” 표시, 고친 내용은 맨 뒤에) 문항 출처: 한국교육과정평가원 대학수학능력시험 직업탐구 영역 정답 순서 번 쪽 줄 번째 " +
-    "원본 문항의 저작권은 한국교육과정평가원에 있습니다. 수정본의 고친 문항은 학습용으로 행ZOO가 다시 쓴 것입니다. 무엇을 왜 고쳤나 " +
+    "원본 문항의 저작권은 한국교육과정평가원에 있습니다. 수정본의 고친 문항은 학습용으로 문제은행.ZOO가 다시 쓴 것입니다. 무엇을 왜 고쳤나 " +
     "법 개정 교과서에 없는 개념 바뀐 자료·제도 기타 원래 고친 뒤 이유 교과서 시행 「」 “” [그림] [점] ~ 학년도 수능 6월 9월 모의평가 제 항 호 조";
 
 class Flow {
@@ -213,12 +213,12 @@ export async function buildBankPdf(questions: ExamQuestion[], variant: PdfVarian
     const doc = await PDFDocument.create();
     const titleText = questions.map((q) => examTitle(q.examId)).join(" ");
     const fonts = await loadFonts(doc, STATIC_TEXT + titleText + JSON.stringify(questions));
-    const title = `행ZOO 기출 모음 · 성공적인 직업생활 · ${variant === "original" ? "원본" : "수정본"}`;
+    const title = `문제은행.ZOO 기출 모음 · 성공적인 직업생활 · ${variant === "original" ? "원본" : "수정본"}`;
     doc.setTitle(title);
-    doc.setAuthor("행ZOO");
+    doc.setAuthor("문제은행.ZOO");
     doc.setSubject("문항 출처: 한국교육과정평가원 대학수학능력시험 직업탐구 영역(성공적인 직업생활)");
-    doc.setCreator("행ZOO");
-    doc.setProducer("행ZOO (pdf-lib)");
+    doc.setCreator("문제은행.ZOO");
+    doc.setProducer("문제은행.ZOO (pdf-lib)");
 
     const flow = new Flow(doc, fonts, title);
     const pdfs = sourcePages(doc);
@@ -304,7 +304,7 @@ export async function buildBankPdf(questions: ExamQuestion[], variant: PdfVarian
     }
     flow.gap(14);
     flow.text(
-        [{ text: "문항 출처: 한국교육과정평가원. 원본 문항의 저작권은 한국교육과정평가원에 있습니다. 수정본의 고친 문항은 학습용으로 행ZOO가 다시 쓴 것입니다." }],
+        [{ text: "문항 출처: 한국교육과정평가원. 원본 문항의 저작권은 한국교육과정평가원에 있습니다. 수정본의 고친 문항은 학습용으로 문제은행.ZOO가 다시 쓴 것입니다." }],
         8,
         { color: GRAY },
     );
