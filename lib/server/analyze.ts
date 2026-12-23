@@ -92,7 +92,7 @@ async function makePlan(problem: Problem, usage: CallUsage[], src: TextSource, s
     const keys = plan.targets.map((t) => t.key).join(", ");
     try {
         const { output, usage: u } = await structured({
-            label: "plan",
+            task: "plan", label: "plan",
             system: src.kind === "builtin" ? planSystem() : bookPlanSystem(src),
             cacheTtl: src.kind === "builtin" ? "1h" : "5m",
             schema: PlanOut,
@@ -386,7 +386,7 @@ export async function analyzeProblem(
     ];
     const callAnalyze = (extra?: string) =>
         structured({
-            label: extra ? "analyze#retry" : "analyze",
+            task: "analyze", label: extra ? "analyze#retry" : "analyze",
             system: src.kind === "builtin" ? analyzeSystem() : bookAnalyzeSystem(src),
             schema: AnalysisOut,
             effort: (process.env.ANALYZE_EFFORT as "low" | "medium" | "high" | undefined) ?? "medium",

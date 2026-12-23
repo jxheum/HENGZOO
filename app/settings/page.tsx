@@ -1,16 +1,42 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AISettings } from "@/components/home/AISettings";
 import { backupStudy, importStudy } from "@/lib/client/storage";
 
 export default function SettingsPage() {
+    const [mode, setMode] = useState("system");
+    useEffect(() => setMode(document.documentElement.dataset.mode || "system"), []);
     const [message, setMessage] = useState("");
     return (
         <>
             <AppHeader current="settings" />
             <main className="desk-main">
                 <h1>설정</h1>
+                <section className="panel toolbar mt-5 p-5">
+                    <h2 className="font-bold">화면 모드</h2>
+                    <div className="flex gap-2">
+                        {[
+                            ["system", "시스템 설정"],
+                            ["light", "라이트"],
+                            ["dark", "다크"],
+                        ].map(([value, label]) => (
+                            <button
+                                key={value}
+                                className="control"
+                                aria-pressed={mode === value}
+                                onClick={() => {
+                                    document.cookie =
+                                        "hz-theme=" + value + "; Path=/; SameSite=Strict; Max-Age=31536000";
+                                    setMode(value);
+                                    window.dispatchEvent(new Event("theme-change"));
+                                }}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </section>
                 <AISettings />
                 <section className="panel mt-6 p-6">
                     <h2 className="mb-2 text-lg font-bold">문제 기록 옮기기</h2>

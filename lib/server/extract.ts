@@ -115,12 +115,12 @@ function bookSystem(subject: string): string {
     );
 }
 
-export async function extractProblem(buf: Buffer, mime = "", name = "", opts: { bookId?: string } = {}): Promise<Problem> {
+export async function extractProblem(buf: Buffer, mime = "", name = "", opts: { bookId?: string; signal?: AbortSignal } = {}): Promise<Problem> {
     if (buf.length > EXTRACT_MAX_BYTES) throw new UserError("사진 용량이 너무 커요. 25MB 이하로 올려 주세요.", 413);
     const book = opts.bookId ? readyBook(opts.bookId) : null;
     const { jpeg } = await normalizeImage(buf, mime, name);
     const { output } = await structured({
-        label: "extract",
+        task: "extract", signal: opts.signal, label: "extract",
         system: book ? bookSystem(book.subject) : SYSTEM,
         schema: ExtractOut,
         effort: "medium",

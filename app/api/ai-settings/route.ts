@@ -1,3 +1,4 @@
+import { AI_TASKS } from "@/lib/generation";
 import { cookies } from "next/headers";
 import { chatGPT, localRequest } from "@/lib/server/chatgpt";
 import { claudeEntry, defaultProvider, localClaude, modelPattern } from "@/lib/server/ai-settings";
@@ -10,7 +11,8 @@ export async function POST(req: Request) {
     const { action, provider = prefs.get("ai-provider")?.value ?? defaultProvider(), key } = await req.json().catch(() => ({})) ?? {};
     if (!["chatgpt", "claude"].includes(provider)) return new Response(null, { status: 400 });
     const model = prefs.get("ai-" + provider)?.value;
-    const reply = (data: object) => Response.json({ provider, model, ...data }, { headers: { "Cache-Control": "no-store" } });
+    const overrides=Object.fromEntries(Object.keys(AI_TASKS).map(task=>[task,prefs.get(`ai-${provider}-${task}`)?.value??""]));
+    const reply = (data: object) => Response.json({ provider, model, overrides, ...data }, { headers: { "Cache-Control": "no-store" } });
     try {
         if (provider === "claude") {
             const env = process.env.ANTHROPIC_API_KEY;

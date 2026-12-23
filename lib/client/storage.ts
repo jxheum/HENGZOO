@@ -357,6 +357,8 @@ export function removeProblem(id: string): void {
 // ───────────────────────── 선택과목 문제 세트 ─────────────────────────
 
 export interface StoredSet {
+    practice?: boolean;
+    examQuestions?: Record<string,Problem>;
     /** 서버가 준 세트 id (problem.source.setId 와 같다). */
     id: string;
     bookId: string;
@@ -458,6 +460,7 @@ export function removeSet(setId: string): void {
     const set = sets.sets.find((x) => x.id === setId);
     if (!set) return;
     const state = problemsStore.get();
+    if (set.practice) return forgetPractice(setId);
     const ids = new Set(set.problemIds);
     problemsStore.set({
         version: 1,
@@ -564,4 +567,27 @@ export function importStudy(raw: string) {
     const f = folders.get();
     folders.set({ names: { ...data.folders.names, ...f.names }, locations: { ...data.folders.locations, ...f.locations },
         stars: { ...data.folders.stars, ...f.stars } });
+}
+
+/** Keep the active analysis and any previous results intact when a sibling finishes. */
+export function saveBatchItem(set: StoredSet, problem: Problem, meta?: ProblemMeta) {
+    const state = problemsStore.get();
+    const item: StoredProblem = {
+        id:problem.id, problem, analysis:null, createdAt:set.createdAt,
+        meta:meta ?? {subject:set.subject, bookTitle:set.bookTitle},
+    };
+    problemsStore.set({...state, items:[item,...state.items.filter(i=>i.id!==problem.id)]});
+    const other = setsStore.get().sets.filter(s=>s.id!==set.id);
+    setsStore.set({version:1,sets:[set,...other]});
+}
+
+export function savePractice(name: string, ids: string[], examQuestions:Record<string,Problem>) {
+    const set:StoredSet={id:newId("practice"),subject:"기출",bookId:"",bookTitle:name,
+        rangeLabel:name,createdAt:new Date().toISOString(),request:{count:ids.length}, problemIds:ids,practice:true,examQuestions};
+    setsStore.set({version:1,sets:[set,...setsStore.get().sets]});
+    return set.id;
+}
+
+export function forgetPractice(id:string) {
+    setsStore.set({version:1,sets:setsStore.get().sets.filter(s=>!s.practice||s.id!==id)});
 }

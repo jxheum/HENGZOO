@@ -1,5 +1,8 @@
 "use client";
 
+import { Stepper } from "@/components/ui/Stepper";
+import { useStartBatch } from "@/lib/client/batches";
+import { MAX_COUNT } from "@/lib/generation";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -28,16 +31,25 @@ export function PhotoDrop({
     compact?: boolean;
 } = {}) {
     const router = useRouter();
+    const start = useStartBatch();
+    const [photo, setPhoto] = useState<Blob | null>(null);
+    const [count, setCount] = useState(1);
     const fileRef = useRef<HTMLInputElement>(null);
     const cameraRef = useRef<HTMLInputElement>(null);
     const abortRef = useRef<AbortController | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
+    useEffect(
+        () => () => {
+            if (preview) URL.revokeObjectURL(preview);
+        },
+        [preview],
+    );
     const [reading, setReading] = useState(false);
     const [dragging, setDragging] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     const read = useCallback(
-        async (file: Blob) => {
+        async (file: Blob, analyze = false) => {
             const problem = photoProblem(file);
             if (problem) {
                 setError(problem);
@@ -47,12 +59,16 @@ export function PhotoDrop({
             const ctrl = new AbortController();
             abortRef.current = ctrl;
             setError(null);
-            setReading(true);
+            setReading(!!bookId || analyze);
             const url = URL.createObjectURL(file);
             setPreview((old) => {
                 if (old) URL.revokeObjectURL(old);
                 return url;
             });
+            if (!bookId && !analyze) {
+                setPhoto(file);
+                return;
+            }
             try {
                 const small = await shrinkPhoto(file);
                 const extracted = await extractProblem(small, ctrl.signal, bookId);
@@ -130,6 +146,7 @@ export function PhotoDrop({
     function cancel() {
         abortRef.current?.abort();
         setReading(false);
+        setPhoto(null);
         setPreview((old) => {
             if (old) URL.revokeObjectURL(old);
             return null;
@@ -182,6 +199,13 @@ export function PhotoDrop({
                             취소
                         </Button>
                     </div>
+                ) : photo && preview ? (
+                    <div>
+                        <img src={preview} className="mx-auto mb-3 max-h-40" alt="출제 참고 사진" />
+                        <button type="button" className="text-blue" onClick={cancel}>
+                            사진 지우기
+                        </button>
+                    </div>
                 ) : dragging ? (
                     <p className="text-[18px] font-bold text-blue-strong">여기에 놓아 주세요</p>
                 ) : (
@@ -216,6 +240,37 @@ export function PhotoDrop({
                 )}
             </div>
 
+            {!bookId && (
+                <div className="mt-4 grid gap-3">
+                    <Stepper
+                        min={1}
+                        max={MAX_COUNT}
+                        value={count}
+                        label="사진 기반 문항 수"
+                        unit="문제"
+                        onChange={setCount}
+                    />
+                    <Button
+                        size="lg"
+                        disabled={!photo || reading}
+                        onClick={() => {
+                            if (photo)
+                                start({
+                                    title: "사진 기반 변형 문제",
+                                    photo,
+                                    items: Array.from({ length: count }, () => ({ title: "사진 기반 변형 문제" })),
+                                });
+                        }}
+                    >
+                        문제 만들기 · 총 {count}문항
+                    </Button>
+                    {photo && (
+                        <Button variant="soft" disabled={reading} onClick={() => read(photo, true)}>
+                            사진 원문만 분석하기
+                        </Button>
+                    )}
+                </div>
+            )}
             <input
                 ref={fileRef}
                 type="file"
@@ -237,7 +292,10 @@ export function PhotoDrop({
             />
 
             {error && (
-                <p role="alert" className="mt-3 rounded-md bg-red-soft px-3.5 py-2.5 text-[14px] font-medium text-red">
+                <p
+                    role="alert"
+                    className="mt-3 rounded-md bg-red-soft px-3.5 py-2.5 text-[14px] font-medium text-red"
+                >
                     {error}
                 </p>
             )}

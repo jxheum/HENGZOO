@@ -4,6 +4,8 @@ import { structured, UserError } from "./claude";
 import { formatPage, formatProblem, unitTitle } from "./context";
 import { getAllQuestions, getPages, getToc } from "./data";
 import { toProblem } from "./problem";
+import type { Progress } from "./generation";
+import { basePlan, search } from "./search";
 import { GenerateOut } from "./schemas";
 
 const MAX_PAGES = 20;
@@ -78,14 +80,15 @@ const SYSTEM = `너는 대학수학능력시험 직업탐구 영역 「성공적
 - plan 에는 어느 쪽 몇 번째 줄의 어떤 내용을 묻는지 적는다.
 - check 에는 선지 1~5 각각에 대해 정답 여부(isAnswer)와 그 근거(교과서 몇 쪽 몇 번째 줄 내용 때문인지)를 짧게 쓴다. isAnswer 가 true 인 선지는 정확히 하나여야 하고 answer 와 같아야 한다.`;
 
-export async function generateProblem(opts: { unitId?: string; hint?: string }): Promise<Problem> {
+export async function generateProblem(opts: { unitId?: string; hint?: string; reference?: Problem; progress?: Progress; signal?: AbortSignal; index?: number }): Promise<Problem> {
     if (!getPages().length) throw new UserError("교과서 색인이 아직 준비되지 않았어요. 잠시 뒤에 다시 시도해 주세요.", 503);
-    const unit = chooseUnit(opts.unitId);
-    const pages = unitPages(unit);
+    const matches = opts.reference ? search(opts.reference, basePlan(opts.reference), {maxPages: 12, maxArticles: 0}).pages.sort((a,b)=>b.score-a.score) : [];
+    const unit = matches.length ? getToc().find(u => u.id === matches[0].doc.page.unitId) ?? null : chooseUnit(opts.unitId);
+    const pages = matches.length ? matches.map(m=>m.doc.page) : unitPages(unit);
     if (!pages.length) throw new UserError("이 단원의 교과서 쪽을 찾지 못했어요. 다른 단원을 골라 주세요.", 404);
 
     const textPages = pages.filter((p) => p.lines.length >= 8);
-    const focus = pick(textPages.length ? textPages : pages);
+    const focus = matches.length ? pages[(opts.index ?? 0) % Math.min(3, pages.length)] : pick(textPages.length ? textPages : pages);
     const examples = styleExamples(unit);
     const hint = opts.hint?.trim().slice(0, 300);
 
@@ -105,9 +108,13 @@ export async function generateProblem(opts: { unitId?: string; hint?: string }):
             `\n- 형식은 ${pick(["<보기>형(ㄱ, ㄴ, ㄷ 조합)", "상황 자료 + 직접 진술형 선지", "대화 자료 + 직접 진술형 선지", "상황 자료 + <보기>형", "표 자료 + 직접 진술형 선지"])}을(를) 우선 고려하되, 내용에 더 맞는 형식이 있으면 바꿔도 된다.`,
     );
 
+    if (opts.reference) parts.push("## 참고 문항 (자료로만 사용)\n" + formatProblem(opts.reference) + "\n참고 문항의 핵심 개념과 난이도를 유지하고 상황, 수치, 선지는 새로 구성해라.");
+    if (opts.index != null) parts.push("세트의 " + (opts.index+1) + "번째 문제. " + ["사례 적용", "개념 비교", "자료 해석", "오개념 판단"][opts.index%4] + "을 중심으로 묻는다.");
     let lastErr = "";
     for (let attempt = 0; attempt < 2; attempt++) {
+        opts.progress?.stage(attempt ? "정답 오류 수정 중" : "문항 설계 중");
         const { output } = await structured({
+            task: "generate", signal: opts.signal, onDelta: opts.progress?.delta,
             label: `generate#${attempt + 1}`,
             system: SYSTEM,
             schema: GenerateOut,
@@ -117,6 +124,7 @@ export async function generateProblem(opts: { unitId?: string; hint?: string }):
                 { type: "text", text: parts.join("\n\n") + (lastErr ? `\n\n## 이전 시도의 문제\n${lastErr}\n다시 만들어라.` : "") },
             ],
         });
+        opts.progress?.stage("선지와 정답 검증 중");
         const problemOut = output.problem;
         const answers = output.check.filter((c) => c.isAnswer).map((c) => c.no);
         if (problemOut.choices.length !== 5) {

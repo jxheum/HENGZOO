@@ -2,6 +2,8 @@
  * 선택과목: 올린 교과서의 범위(단원·쪽) + 필기 사진 + 수업 강조 내용 → 5지선다 문제 세트.
  * 범위를 몇 조각으로 나눠 동시에 만들고(빠르고, 범위 전체에 고르게 퍼진다), 정답이 하나인지 스스로 점검하게 한다.
  */
+import { parallelQuestions, type Progress } from "../generation";
+import type { Emit } from "@/lib/generation";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type Anthropic from "@anthropic-ai/sdk";
@@ -19,7 +21,7 @@ export const NOTE_MAX_COUNT = 10;
 export const NOTE_MAX_BYTES = 8 * 1024 * 1024;
 const MAX_PAGES_TOTAL = 48; // 범위가 크면 고르게 뽑는다
 const MAX_PAGES_SCANNED = 12; // 스캔본은 옮겨 적는 비용 때문에 더 적게
-const PER_CALL = 3; // 한 번에 만들 문제 수
+
 
 const BookGenOut = z.object({
     problems: z.array(
@@ -99,6 +101,7 @@ export async function generateBookSet(
     req: BookGenerateRequest,
     notes: NoteImage[],
     signal?: AbortSignal,
+    emit?: Emit,
 ): Promise<{ setId: string; problems: Problem[] }> {
     const book = readyBook(bookId);
     const count = Math.round(Number(req.count));
@@ -130,22 +133,12 @@ export async function generateBookSet(
         noteBlocks.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: jpeg.toString("base64") } });
     }
 
-    // 조각 나누기: 쪽이 적으면 한 번에, 많으면 쪽 구간마다 따로(동시에)
-    const nChunks = pages.length <= 6 ? 1 : Math.min(Math.ceil(count / PER_CALL), Math.ceil(pages.length / 3));
-    const chunks: { pages: TextbookPage[]; count: number }[] = [];
-    for (let k = 0; k < nChunks; k++) {
-        const from = Math.floor((k * pages.length) / nChunks);
-        const to = Math.floor(((k + 1) * pages.length) / nChunks);
-        const c = Math.floor(count / nChunks) + (k < count % nChunks ? 1 : 0);
-        if (c > 0) chunks.push({ pages: pages.slice(from, to), count: c });
-    }
-
     const src = bookSource(book);
     const tocText = book.toc.length ? formatToc(book.toc, 3) : "";
     const difficulty = req.difficulty ? `난이도: ${req.difficulty}/5 (1 쉬움 ~ 5 어려움)에 맞춘다.` : "난이도: 쉬운 것부터 어려운 것까지 섞는다.";
     const sys = systemPrompt(book);
 
-    const callChunk = async (chunk: { pages: TextbookPage[]; count: number }, label: string, extra = ""): Promise<GenItem[]> => {
+    const callChunk = async (chunk: { pages: TextbookPage[]; count: number }, label: string, progress: Progress, extra = ""): Promise<GenItem[]> => {
         const text = [
             tocText ? `## 교과서 목차\n${tocText}` : "",
             `## 출제 범위 교과서 쪽 (pdf ${chunk.pages[0].pdfPage}~${chunk.pages[chunk.pages.length - 1].pdfPage}쪽 중)\n${chunk.pages.map((p) => formatPage(p, src)).join("\n\n")}`,
@@ -156,7 +149,7 @@ export async function generateBookSet(
             .filter(Boolean)
             .join("\n\n");
         const { output } = await structured({
-            label,
+            task: "book", onDelta: progress.delta, label,
             system: sys,
             schema: BookGenOut,
             effort: "medium",
@@ -167,32 +160,20 @@ export async function generateBookSet(
         return output.problems;
     };
 
-    const results = await Promise.all(chunks.map((c, i) => callChunk(c, `book-gen#${i + 1}`)));
-    const good: GenItem[] = [];
-    const short: { chunk: (typeof chunks)[number]; need: number; why: string[] }[] = [];
-    results.forEach((items, i) => {
-        const ok = items.filter((it) => !valid(it)).slice(0, chunks[i].count);
-        good.push(...ok);
-        if (ok.length < chunks[i].count) short.push({ chunk: chunks[i], need: chunks[i].count - ok.length, why: items.map(valid).filter((x): x is string => !!x) });
-    });
-    // 정답 점검을 통과 못 한 만큼만 한 번 더
-    if (short.length) {
-        const again = await Promise.all(
-            short.map((s, i) =>
-                callChunk(
-                    { ...s.chunk, count: s.need },
-                    `book-gen-retry#${i + 1}`,
-                    `앞서 만든 문제 중 ${s.why.join("; ") || "일부"} 때문에 버린 것이 있다. 정답이 정확히 하나인 문제로 다시 만든다.`,
-                ).catch(() => [] as GenItem[]),
-            ),
-        );
-        again.forEach((items, i) => good.push(...items.filter((it) => !valid(it)).slice(0, short[i].need)));
-    }
-    if (!good.length) throw new UserError("정답이 하나뿐인 문제를 만들지 못했어요. 범위를 바꿔 다시 시도해 주세요.", 502);
-
     const setId = `set-${randomUUID().slice(0, 8)}`;
-    const problems: Problem[] = [];
-    for (const it of good.slice(0, count)) {
+    const problems = await parallelQuestions(count, async (i, progress) => {
+        const start = Math.floor(i * pages.length / count);
+        const end = Math.ceil((i+1) * pages.length / count);
+        const chunk = {pages: pages.slice(Math.max(0,start-1), end+1), count: 1};
+        const hint = `세트의 ${i+1}번. ${pages[start].pdfPage}쪽을 중심으로 ${["상황 적용","자료 분석","개념 비교","오류 찾기"][i%4]} 유형을 우선한다.`;
+        let it: GenItem | undefined;
+        for (let attempt = 0; attempt < 2 && !it; attempt++) {
+            progress.stage(attempt ? "정답 오류 수정 중" : "문항 설계 중");
+            const items = await callChunk(chunk, `book-gen#${i+1}-${attempt}`, progress, hint + (attempt ? " 정답이 정확히 하나여야 한다." : ""));
+            progress.stage("선지와 정답 검증 중");
+            it = items.find(item => !valid(item));
+        }
+        if (!it) throw new UserError("정답을 검증하지 못했어요. 다시 시도해 주세요.", 502);
         const firstPage = it.pages.find((n) => n >= 1 && n <= book.pageCount) ?? chosen[0];
         const unit = unitOfPage(book.toc, firstPage);
         const note = it.note?.trim();
@@ -205,7 +186,7 @@ export async function generateBookSet(
         });
         p.answer = it.answer;
         if (!p.points) p.points = 2;
-        problems.push(p);
-    }
+        return p;
+    }, signal, emit);
     return { setId, problems };
 }

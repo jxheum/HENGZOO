@@ -28,7 +28,7 @@ const CARD =
 export function RecentProblems() {
     const router = useRouter();
     const { items } = useProblems();
-    const { sets } = useSets();
+    const sets = useSets().sets.filter(s=>!s.practice);
 
     const inSet = new Set(sets.flatMap((s) => s.problemIds));
     const entries: Entry[] = [
@@ -61,8 +61,7 @@ export function RecentProblems() {
                         <li key={`set-${e.set.id}`} className="relative">
                             <button
                                 type="button"
-                                // 아직 분석하지 않은 첫 문제부터, 다 했으면 처음부터
-                                onClick={() => open((e.items.find((i) => !i.analysis) ?? e.items[0]).id)}
+                                onClick={() => router.push("/results/" + e.set.id)}
                                 className={CARD}
                             >
                                 <span className="flex flex-wrap items-center gap-2">

@@ -27,7 +27,7 @@ interface Row {
     relative: SimilarCandidate["relative"] | null;
 }
 
-/** 내 기출문제은행: 받은 세트(최신순)와 그 안의 문항. */
+/** 받은 기출: 받은 세트(최신순)와 그 안의 문항. */
 export function BankScreen() {
     const hydrated = useHydrated();
     const bank = useBank();
@@ -81,12 +81,12 @@ export function BankScreen() {
     const total = bankQuestionIds(bank).length;
 
     return (
-        <main className="mx-auto w-full max-w-[1000px] px-5 pb-24 sm:px-8">
+        <section>
             <div className="flex items-end justify-between gap-4 pb-6 pt-8 sm:pt-14">
                 <div>
-                    <h1 className="text-[30px] font-bold leading-[1.3] tracking-[-0.035em] sm:text-[38px]">
-                        내 기출문제은행
-                    </h1>
+                    <h2 className="text-lg font-bold">
+                        받은 기출
+                    </h2>
                 </div>
                 {hydrated && total > 0 && (
                     <p className="flex shrink-0 items-center gap-2 pb-1 text-[15px] font-semibold tabular-nums text-ink-2">
@@ -127,7 +127,7 @@ export function BankScreen() {
                     ))}
                 </div>
             )}
-        </main>
+        </section>
     );
 }
 

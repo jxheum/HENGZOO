@@ -1,3 +1,4 @@
+import { generationResponse } from "@/lib/server/generation";
 import type { BookGenerateRequest } from "@/lib/types";
 import { jsonError } from "@/lib/server/claude";
 import { generateBookSet, NOTE_MAX_BYTES, NOTE_MAX_COUNT, type NoteImage } from "@/lib/server/books/generate";
@@ -46,6 +47,12 @@ export async function POST(req: Request, ctx: Ctx) {
         ...(typeof body.emphasis === "string" ? { emphasis: body.emphasis } : {}),
     };
     try {
+        if (req.headers.get("accept") === "text/event-stream") {
+            return generationResponse(req, async (emit, signal) => {
+                emit({event:"stage", data:{index:-1,label:"교과서와 필기 읽는 중"}});
+                await generateBookSet(id, req2, notes, signal, emit);
+            });
+        }
         return Response.json(await generateBookSet(id, req2, notes, req.signal));
     } catch (e) {
         return jsonError(e);

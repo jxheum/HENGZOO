@@ -84,6 +84,10 @@ async function start() {
             contextIsolation: true,
         },
     });
+    ipcMain.on("native-theme", (event, mode) => {
+        if (event.senderFrame === main.webContents.mainFrame && event.senderFrame.url.startsWith(origin + "/")
+            && ["light", "dark", "system"].includes(mode)) require("electron").nativeTheme.themeSource = mode;
+    });
     ipcMain.on("study-data", (event, key, value) => {
         if (event.senderFrame !== main.webContents.mainFrame || !event.senderFrame.url.startsWith(origin + "/")) {
             event.returnValue = false;

@@ -66,16 +66,14 @@ async function launch() {
             meta: {},
             folders: { names: {}, stars: {}, locations: {} },
         };
-        await p
-            .locator("input[accept='.json']")
-            .setInputFiles({
-                name: "기록.json",
-                mimeType: "application/json",
-                buffer: Buffer.from(JSON.stringify(data)),
-            });
+        await p.locator("input[accept='.json']").setInputFiles({
+            name: "기록.json",
+            mimeType: "application/json",
+            buffer: Buffer.from(JSON.stringify(data)),
+        });
         await p.getByText(/기록을 합쳤습니다/).waitFor();
         await p
-            .getByRole("link", { name: /문제은행/ })
+            .getByRole("link", { name: /라이브러리/ })
             .first()
             .click();
         await p.getByRole("checkbox", { name: /모두 선택/ }).check();
@@ -86,7 +84,7 @@ async function launch() {
         await app.close();
         ({ app, p } = await launch());
         await p
-            .getByRole("link", { name: /문제은행/ })
+            .getByRole("link", { name: /라이브러리/ })
             .first()
             .click();
         await p.getByRole("button", { name: "복습", exact: true }).click();
@@ -105,6 +103,44 @@ async function launch() {
         await p.getByRole("img", { name: "연습문제" }).evaluate((i) => i.decode());
 
         console.log("restart, search, folder, preview, PDF restore OK");
+        const origin = new URL(p.url()).origin;
+        const button = (name) => p.getByRole("button", { name, exact: true });
+        await p.goto(origin + "/?mock=1&subject=career");
+        await button("단원 추가").click();
+        await p.getByLabel("대단원", { exact: true }).first().selectOption({ index: 1 });
+        await p.getByLabel("대단원", { exact: true }).last().selectOption({ index: 2 });
+        await p.locator("fieldset").first().getByRole("button", { name: "하나 늘리기" }).click();
+        await button("문제 만들기 · 총 3문항").click();
+        await p.locator(".wave").waitFor();
+        await p.getByText("3 / 3문항 완료").waitFor();
+        await button("3").click();
+        assert.equal(await button("3").getAttribute("aria-current"), "page");
+        await p.getByRole("link", { name: "라이브러리", exact: true }).click();
+        await p.getByRole("link", { name: "기출", exact: true }).click();
+        await button("문제은행에서 문제 만들기").click();
+        await p.getByRole("dialog").getByRole("checkbox").first().check();
+        await p.getByRole("dialog").getByRole("checkbox").nth(1).check();
+        await button("선택한 원문으로 시험지 만들기").click();
+        await p.getByText("2 / 2문항 완료").waitFor();
+        await p.getByRole("link", { name: "설정", exact: true }).click();
+        await button("다크").click();
+        await p.reload();
+        await p.locator('html[data-theme="dark"]').waitFor();
+        await p.goto(origin + "/?subject=career");
+        await p.locator('input[aria-label="문제 사진 파일"]').setInputFiles("public/textbook/p-001.jpg");
+        await button("하나 늘리기").first().click();
+        await button("문제 만들기 · 총 2문항").click();
+        await p.getByText("2 / 2문항 완료").waitFor();
+        await p.goto(origin + "/?subject=elective");
+        await button("교과서 선택").click();
+        await button("보관함에서 선택").click();
+        await p
+            .getByRole("button", { name: /자료구조 교과서/ })
+            .first()
+            .click();
+        await button("문제 5개 만들기").click();
+        await p.getByText("5 / 5문항 완료").waitFor();
+        console.log("multi-unit, pagination, practice, dark theme, photo, elective OK");
     } catch (e) {
         console.error(e);
         console.log((await p.locator("body").innerText()).slice(0, 700));

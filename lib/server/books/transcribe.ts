@@ -25,7 +25,7 @@ async function transcribeOne(book: Book, n: number): Promise<void> {
     if (fs.existsSync(file)) return;
     const img = fs.readFileSync(await renderPage(book.id, n));
     const { output } = await structured({
-        label: `transcribe p${n}`,
+        task: "ocr", label: `transcribe p${n}`,
         system: system(book),
         schema: TranscriptOut,
         effort: "low",

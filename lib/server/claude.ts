@@ -38,6 +38,8 @@ export class UserError extends Error {
 
 export interface StructuredOpts<S extends z.ZodType> {
     label: string;
+    task?: import("@/lib/generation").Task;
+    onDelta?: (text: string) => void;
     system: string;
     content: Anthropic.Beta.BetaContentBlockParam[];
     schema: S;
@@ -60,7 +62,7 @@ function wantFast(): boolean {
 }
 
 export async function structured<S extends z.ZodType>(opts: StructuredOpts<S>): Promise<{ output: z.infer<S>; usage: CallUsage }> {
-    const selected = await selection();
+    const selected = await selection(opts.task);
     if (!selected) throw new UserError("설정에서 연결과 모델을 확인해 주세요.", 403);
     if (selected.provider === "chatgpt") {
         try {
@@ -113,6 +115,7 @@ async function run<S extends z.ZodType>(opts: StructuredOpts<S>, ai: Anthropic, 
         },
         { signal: opts.signal },
     );
+    if (opts.onDelta) stream.on("text", opts.onDelta);
     const msg = await stream.finalMessage();
     const u = msg.usage;
     const usage: CallUsage = {

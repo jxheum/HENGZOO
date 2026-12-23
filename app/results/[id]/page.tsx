@@ -1,0 +1,149 @@
+"use client";
+import { useParams } from "next/navigation";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { AppHeader } from "@/components/layout/AppHeader";
+import { ProblemSheet } from "@/components/problem/ProblemSheet";
+import { useBatch, type Slot } from "@/lib/client/batches";
+import { setCurrentProblem, useProblems, useSets, useHydrated } from "@/lib/client/storage";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+export default function Results() {
+    const { id } = useParams<{ id: string }>();
+    return <ResultSet key={id} id={id} />;
+}
+function ResultSet({ id }: { id: string }) {
+    const job = useBatch(id);
+    const set = useSets().sets.find((s) => s.id === id);
+    const { items } = useProblems();
+    const hydrated = useHydrated();
+    const [selected, select] = useState<number | null>(null);
+    const slots: Slot[] =
+        job?.slots ??
+        (set?.problemIds ?? []).map((key) => ({
+            title: set?.subject ?? "",
+            stage: "완료",
+            problem: set?.examQuestions?.[key] ?? items.find((i) => i.id === key)?.problem,
+            error: "삭제된 문제입니다.",
+        }));
+    const complete = slots.filter((s) => s.problem).length;
+    const page =
+        selected ??
+        (slots[0]?.problem
+            ? 0
+            : Math.max(
+                  0,
+                  slots.findIndex((s) => s.problem),
+              ));
+    const slot = slots[page];
+    useEffect(() => {
+        if (selected === null && slot?.problem) select(page);
+    }, [page, selected, slot?.problem]);
+    const saved = items.find((i) => i.id === slot?.problem?.id);
+    const problem = saved?.problem ?? slot?.problem;
+    return (
+        <>
+            <AppHeader current="history" />
+            <main className="desk-main results">
+                <div className="toolbar">
+                    <h1>{set?.practice ? "나의 시험지" : job?.running ? "문제 만드는 중" : "출제 결과"}</h1>
+                    {job?.running ? (
+                        <button className="control" onClick={() => job.controller.abort()}>
+                            출제 취소
+                        </button>
+                    ) : (
+                        <Link className="control" href="/history">
+                            라이브러리
+                        </Link>
+                    )}
+                </div>
+                <div className="toolbar my-4 text-ink-3">
+                    <span>{job?.title ?? set?.rangeLabel}</span>
+                    <span aria-live="polite">
+                        {complete} / {slots.length}문항 완료
+                    </span>
+                </div>
+                <section className="panel p-6 sm:p-9">
+                    {problem ? (
+                        <div className="mx-auto max-w-[640px]" key={problem.id}>
+                            <ProblemSheet problem={problem} number={page + 1} />
+                            <div className="toolbar mt-7 border-t border-rule pt-5">
+                                {problem.answer && (
+                                    <details>
+                                        <summary className="cursor-pointer">정답 확인</summary>
+                                        {problem.answer}번
+                                    </details>
+                                )}
+                                {problem.source.type === "kice" ? (
+                                    <Link
+                                        className="control primary"
+                                        href={
+                                            "/analyze?bank=" + encodeURIComponent(set!.problemIds[page].slice(2))
+                                        }
+                                    >
+                                        기출 분석 보기
+                                    </Link>
+                                ) : (
+                                    <Link
+                                        className="control primary"
+                                        href="/analyze"
+                                        onClick={() => setCurrentProblem(problem.id)}
+                                    >
+                                        {saved?.analysis ? "저장된 분석 보기" : "AI로 분석하기"}
+                                    </Link>
+                                )}
+                            </div>
+                        </div>
+                    ) : slot?.error ? (
+                        <div className="empty-view" role="alert">
+                            <strong>{slot.title}</strong>
+                            {slot.error}
+                            <Link className="control" href="/">
+                                다시 만들기
+                            </Link>
+                        </div>
+                    ) : slot ? (
+                        <div className="empty-view" role="status">
+                            <div className="wave" aria-hidden>
+                                {Array.from({ length: 23 }, (_, i) => (
+                                    <i key={i} style={{ animationDelay: -i * 0.09 + "s" }} />
+                                ))}
+                            </div>
+                            <strong className="text-lg text-ink">
+                                {page + 1}번 · {slot.title}
+                            </strong>
+                            {slot.stage}
+                        </div>
+                    ) : (
+                        <p>{hydrated ? "저장된 문제를 찾지 못했어요." : "불러오는 중…"}</p>
+                    )}
+                </section>
+                {slots.length > 1 && (
+                    <nav className="pagination panel" aria-label="문제 페이지">
+                        <button disabled={page === 0} aria-label="이전 문제" onClick={() => select(page - 1)}>
+                            <ChevronLeft size={16} />
+                        </button>
+                        {slots.map((s, i) => (
+                            <button
+                                key={i}
+                                aria-current={i === page ? "page" : undefined}
+                                title={s.title + " · " + (s.problem ? "완료" : (s.error ?? s.stage))}
+                                className={s.problem ? "ready" : s.error ? "failed" : "waiting"}
+                                onClick={() => select(i)}
+                            >
+                                {i + 1}
+                            </button>
+                        ))}
+                        <button
+                            disabled={page === slots.length - 1}
+                            aria-label="다음 문제"
+                            onClick={() => select(page + 1)}
+                        >
+                            <ChevronRight size={16} />
+                        </button>
+                    </nav>
+                )}
+            </main>
+        </>
+    );
+}

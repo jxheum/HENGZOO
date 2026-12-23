@@ -1,8 +1,9 @@
 "use client";
 
+import {usePendingBatch} from "@/lib/client/batches";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BookOpen, FileStack, Library, PenLine, Settings2, GraduationCap, HardDrive } from "lucide-react";
+import { FileStack, Library, PenLine, Settings2, GraduationCap, HardDrive } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { bankQuestionIds, useBank, useProblems } from "@/lib/client/storage";
 
@@ -19,14 +20,15 @@ export function Wordmark({ className }: { className?: string }) {
 
 const nav = [
     ["home", "/", "문제 만들기", PenLine],
-    ["history", "/history", "문제은행", Library],
+    ["history", "/history", "라이브러리", Library],
     ["library", "/library", "PDF 보관함", FileStack],
-    ["bank", "/bank", "받은 기출", BookOpen],
+
     ["settings", "/settings", "설정", Settings2],
 ] as const;
 
 export function AppHeader({ current }: { current: (typeof nav)[number][0]; widthClass?: string }) {
     const [failed, setFailed] = useState(false);
+    const pending=usePendingBatch();
     const count = useProblems().items.length + bankQuestionIds(useBank()).length;
     useEffect(() => {
         const report = () => setFailed(true);
@@ -45,6 +47,7 @@ export function AppHeader({ current }: { current: (typeof nav)[number][0]; width
                     </Link>
                 ))}
             </nav>
+            {pending && <Link className="control text-sm" href={"/results/"+pending.id}>출제 중 · {pending.slots.filter(s=>s.problem).length}/{pending.slots.length}</Link>}
             <span className="local-indicator">
                 <HardDrive size={15} /> 이 기기에 저장
             </span>
