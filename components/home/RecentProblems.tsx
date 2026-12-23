@@ -53,10 +53,10 @@ export function RecentProblems() {
     return (
         <section aria-labelledby="h-recent" className="pt-12">
             <h2 id="h-recent" className="mb-3.5 text-[20px] font-bold tracking-[-0.025em]">
-                최근 분석한 문제
+                최근 문제
             </h2>
             <ul className="grid list-none gap-3 p-0 split:grid-cols-2">
-                {entries.map((e) =>
+                {entries.slice(0, 6).map((e) =>
                     e.kind === "set" ? (
                         <li key={`set-${e.set.id}`} className="relative">
                             <button

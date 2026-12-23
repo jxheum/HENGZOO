@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
+import { SlidersHorizontal, Images, PenLine } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { setPrefs, useHydrated, usePrefs, type Prefs } from "@/lib/client/storage";
 import { AppHeader } from "@/components/layout/AppHeader";
-import { BankShortcut } from "./BankShortcut";
 import { ElectiveFlow } from "./ElectiveFlow";
 import { GenerateForm } from "./GenerateForm";
 import { PhotoDrop } from "./PhotoDrop";
@@ -35,61 +36,71 @@ export function HomeScreen({ initialMode, demo }: { initialMode?: Mode; demo?: s
 
     return (
         <>
-        <AppHeader current="home" widthClass={width} />
-        <main className={cn("mx-auto w-full px-5 pb-24 sm:px-8", width)}>
-            <div className={cn("pb-6", ready && mode === "elective" ? "pt-5 sm:pt-7" : "pt-7 sm:pt-11")}>
-                <div
-                    role="group"
-                    aria-label="과목"
-                    className="inline-flex rounded-full bg-paper p-1 text-[14.5px] font-semibold shadow-card"
-                >
-                    {MODES.map((m) => (
-                        <button
-                            key={m.id}
-                            type="button"
-                            aria-pressed={ready && mode === m.id}
-                            onClick={() => {
-                                setPicked(m.id);
-                                setPrefs({ mode: m.id });
-                            }}
-                            className={cn(
-                                "press h-10 rounded-full px-4",
-                                ready && mode === m.id ? "bg-blue text-paper" : "text-ink-3 hover:text-ink",
-                            )}
-                        >
-                            {m.label}
-                        </button>
-                    ))}
-                </div>
-                <h1 className="mt-5 text-[30px] font-bold leading-[1.3] tracking-[-0.035em] sm:text-[38px]">
-                    {mode === "elective" && ready ? "교과서로 문제 만들기" : "문제 분석"}
-                </h1>
-            </div>
-
-            {!ready ? null : mode === "elective" ? (
-                <ElectiveFlow demo={demo} />
-            ) : (
-                <>
-                    <div className="grid gap-4 split:grid-cols-2">
-                        <section aria-labelledby="h-photo" className="rounded-2xl bg-paper p-6 shadow-card sm:p-7">
-                            <h2 id="h-photo" className="mb-5 text-[20px] font-bold tracking-[-0.025em]">
-                                사진으로 올리기
-                            </h2>
-                            <PhotoDrop />
-                        </section>
-                        <section aria-labelledby="h-generate" className="rounded-2xl bg-paper p-6 shadow-card sm:p-7">
-                            <h2 id="h-generate" className="mb-5 text-[20px] font-bold tracking-[-0.025em]">
-                                문제 만들기
-                            </h2>
-                            <GenerateForm />
-                        </section>
+            <AppHeader current="home" widthClass={width} />
+            <main className={cn("mx-auto w-full px-5 pb-24 sm:px-8", width)}>
+                <div className={cn("pb-6", ready && mode === "elective" ? "pt-5 sm:pt-7" : "pt-7 sm:pt-11")}>
+                    <div className="toolbar mb-6">
+                        <h1>{mode === "elective" && ready ? "교과서로 문제 만들기" : "문제 만들기"}</h1>
+                        <Link href="/settings" className="control">
+                            <SlidersHorizontal size={16} /> AI 연결 및 모델
+                        </Link>
                     </div>
-                    <BankShortcut />
-                </>
-            )}
+                    <div
+                        role="group"
+                        aria-label="과목"
+                        className="inline-flex rounded-full bg-paper p-1 text-[14.5px] font-semibold shadow-card"
+                    >
+                        {MODES.map((m) => (
+                            <button
+                                key={m.id}
+                                type="button"
+                                aria-pressed={ready && mode === m.id}
+                                onClick={() => {
+                                    setPicked(m.id);
+                                    setPrefs({ mode: m.id });
+                                }}
+                                className={cn(
+                                    "press h-10 rounded-full px-4",
+                                    ready && mode === m.id ? "bg-blue text-paper" : "text-ink-3 hover:text-ink",
+                                )}
+                            >
+                                {m.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
 
-            {ready && <RecentProblems />}
-        </main>
+                {!ready ? null : mode === "elective" ? (
+                    <ElectiveFlow demo={demo} />
+                ) : (
+                    <>
+                        <div className="grid gap-4 split:grid-cols-2">
+                            <section
+                                aria-labelledby="h-photo"
+                                className="rounded-2xl bg-paper p-6 shadow-card sm:p-7"
+                            >
+                                <h2 id="h-photo" className="mb-5 text-[20px] font-bold tracking-[-0.025em]">
+                                    <Images size={20} className="mr-2 inline text-blue" />
+                                    사진으로 올리기
+                                </h2>
+                                <PhotoDrop />
+                            </section>
+                            <section
+                                aria-labelledby="h-generate"
+                                className="rounded-2xl bg-paper p-6 shadow-card sm:p-7"
+                            >
+                                <h2 id="h-generate" className="mb-5 text-[20px] font-bold tracking-[-0.025em]">
+                                    <PenLine size={20} className="mr-2 inline text-blue" />
+                                    단원으로 만들기
+                                </h2>
+                                <GenerateForm />
+                            </section>
+                        </div>
+                    </>
+                )}
+
+                {ready && <RecentProblems />}
+            </main>
         </>
     );
 }

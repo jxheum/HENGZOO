@@ -143,3 +143,4 @@ dist
 
 # 사용자가 올린 교과서(선택과목)
 data/books/
+/release/

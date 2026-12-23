@@ -42,7 +42,7 @@ function getSubset(): SubsetFn | null {
     try {
         // 번들러(webpack)가 wasm 경로를 건드리지 않게 런타임 require 로 읽는다.
         // webpack 안에서는 __non_webpack_require__, tsx·node 에서는 createRequire.
-        const req = typeof __non_webpack_require__ === "function" ? __non_webpack_require__ : createRequire(path.join(process.cwd(), "package.json"));
+        const req = typeof __non_webpack_require__ === "function" ? __non_webpack_require__ : createRequire(import.meta.url);
         subsetFn = req(path.join(process.cwd(), "node_modules", "subset-font")) as SubsetFn;
     } catch (e) {
         console.warn("[pdf] subset-font 를 못 읽어 글꼴 전체를 넣습니다:", (e as Error).message);

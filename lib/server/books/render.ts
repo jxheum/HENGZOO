@@ -1,4 +1,5 @@
 /** 올린 교과서 쪽 이미지: pdftoppm 으로 그려서 data/books/<id>/pages/ 에 캐시 */
+import { desktopRender } from "./desktop-pdf";
 import fs from "node:fs";
 import path from "node:path";
 import { UserError } from "../claude";
@@ -21,7 +22,10 @@ export async function renderPage(id: string, n: number): Promise<string> {
     const job = (async () => {
         fs.mkdirSync(path.dirname(out), { recursive: true });
         const prefix = path.join(path.dirname(out), `.tmp-${n}-${process.pid}-${Date.now()}`);
-        await run(
+        if (process.env.HENGZOO_DATA) {
+            const image = await desktopRender(bookFile(id, "source.pdf"), n, RENDER_WIDTH);
+            fs.writeFileSync(prefix + ".jpg", image);
+        } else await run(
             "pdftoppm",
             ["-jpeg", "-jpegopt", "quality=85", "-scale-to-x", String(RENDER_WIDTH), "-scale-to-y", "-1", "-f", String(n), "-l", String(n), "-singlefile", bookFile(id, "source.pdf"), prefix],
             { timeoutMs: 60_000 },

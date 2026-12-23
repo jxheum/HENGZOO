@@ -12,7 +12,7 @@ function bin(name: string): string {
     if (hit) return hit;
     for (const d of [...(process.env.PATH ?? "").split(path.delimiter), ...DIRS]) {
         if (!d) continue;
-        const p = path.join(d, name);
+        const p = path.join(d, process.platform === "win32" ? name + ".exe" : name);
         try {
             fs.accessSync(p, fs.constants.X_OK);
             resolved.set(name, p);
@@ -21,7 +21,7 @@ function bin(name: string): string {
             /* 다음 */
         }
     }
-    throw new UserError("서버에 PDF 처리 도구(poppler)가 없어요. 관리자에게 poppler 설치를 부탁해 주세요.", 500);
+    throw new UserError("PDF 처리에 Poppler가 필요해요. 설치 후 앱을 다시 실행해 주세요.", 500);
 }
 
 export interface RunResult {
