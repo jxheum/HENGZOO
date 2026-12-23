@@ -298,6 +298,7 @@ export interface Law {
 
 /** 사용자가 올린 교과서 한 권. 서버의 data/books/<id>/ 에 저장된다. */
 export interface Book {
+    fingerprint?: string;
     id: string;
     /** 과목 이름. 예: "자료구조", "컴퓨터네트워크" */
     subject: string;

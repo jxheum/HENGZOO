@@ -11,12 +11,12 @@ import type {
 } from "@/lib/types";
 
 /**
- * 브라우저 저장소 (localStorage). 로그인 없이 이 기기에만 남는다.
+ * 데스크톱 파일 저장소 또는 브라우저 localStorage. 로그인 없이 이 기기에만 남는다.
  *
  *   hangzoo:bank:v1       내 기출문제은행 (BankState)
  *   hangzoo:bank-meta:v1  받을 때 본 요약(시험·번호·발문·상대 난이도). 목록을 바로 그리기 위한 캐시.
- *   hangzoo:problems:v1   넣은 문제와 그 분석 (최근 40개) + 지금 보고 있는 문제 id
- *   hangzoo:sets:v1       선택과목에서 만든 문제 세트 (문제 id 묶음, 최근 8개)
+ *   hangzoo:problems:v1   넣은 문제와 그 분석 + 지금 보고 있는 문제 id
+ *   hangzoo:sets:v1       선택과목에서 만든 문제 세트 (문제 id 묶음)
  *   hangzoo:prefs:v1      시작 화면에서 마지막으로 고른 과목 모드·교과서
  *   hangzoo:mock          "1" 이면 시연용 고정 데이터로 동작
  */
@@ -29,8 +29,15 @@ export const STORAGE_KEYS = {
     mock: "hangzoo:mock",
 } as const;
 
-const MAX_PROBLEMS = 40;
-const MAX_SETS = 8;
+declare global {
+    interface Window {
+        hengzoo?: {
+            platform: string;
+            read(key: string): string | null;
+            write(key: string, value: string): boolean;
+        };
+    }
+}
 /** 이보다 긴 data URL 그림은 지난 문제에서는 저장하지 않는다. */
 const MAX_DATA_URL = 120_000;
 
@@ -55,7 +62,7 @@ function createStore<T>(
     function read(): T {
         if (typeof window === "undefined") return empty;
         try {
-            const raw = window.localStorage.getItem(key);
+            const raw = window.hengzoo ? window.hengzoo.read(key) : window.localStorage.getItem(key);
             if (!raw) return empty;
             const parsed: unknown = JSON.parse(raw);
             return isValid(parsed) ? parsed : empty;
@@ -66,9 +73,11 @@ function createStore<T>(
 
     function write(value: T) {
         try {
-            window.localStorage.setItem(key, JSON.stringify(toDisk(value)));
+            if (window.hengzoo) {
+                if (!window.hengzoo.write(key, JSON.stringify(value))) throw new Error("write failed");
+            } else window.localStorage.setItem(key, JSON.stringify(toDisk(value)));
         } catch {
-            // 용량 초과·사생활 보호 모드: 이번 탭의 메모리에만 남긴다.
+            window.dispatchEvent(new Event("study-storage-error"));
         }
     }
 
@@ -278,7 +287,7 @@ export function putCurrentProblem(
     problemsStore.set({
         version: 1,
         currentId: problem.id,
-        items: [item, ...rest].slice(0, MAX_PROBLEMS),
+        items: [item, ...rest],
     });
 }
 
@@ -301,10 +310,21 @@ export function saveAnalysis(previousId: string, problem: Problem, analysis: Ana
     problemsStore.set({
         version: 1,
         currentId: wasCurrent ? problem.id : state.currentId,
-        items: items.slice(0, MAX_PROBLEMS),
+        items,
     });
     // 서버가 문제 id 를 바꿔 돌려줬으면 세트 쪽 id 도 맞춘다.
     if (previousId !== problem.id) {
+        const data = folders.get();
+        const old = "p:" + previousId;
+        if (data.locations[old] || data.stars[old]) {
+            const next = "p:" + problem.id;
+            const locations = { ...data.locations }, stars = { ...data.stars };
+            if (locations[old]) locations[next] = locations[old];
+            if (stars[old]) stars[next] = true;
+            delete locations[old];
+            delete stars[old];
+            folders.set({ ...data, locations, stars });
+        }
         const sets = setsStore.get();
         if (sets.sets.some((x) => x.problemIds.includes(previousId))) {
             setsStore.set({
@@ -398,14 +418,13 @@ export function putProblemSet(
         };
     });
     const sets = [stored, ...setsStore.get().sets.filter((x) => x.id !== stored.id)];
-    const dropped = sets.slice(MAX_SETS).flatMap((x) => x.problemIds);
-    const rest = state.items.filter((x) => !ids.has(x.id) && !dropped.includes(x.id));
+    const rest = state.items.filter((x) => !ids.has(x.id));
     problemsStore.set({
         version: 1,
         currentId: stored.problemIds[0] ?? state.currentId,
-        items: [...items, ...rest].slice(0, MAX_PROBLEMS),
+        items: [...items, ...rest],
     });
-    setsStore.set({ version: 1, sets: sets.slice(0, MAX_SETS) });
+    setsStore.set({ version: 1, sets });
     return stored;
 }
 
@@ -427,7 +446,7 @@ export function appendToSet(setId: string, problem: Problem): void {
     const at = state.items.findIndex((x) => x.id === lastId);
     const rest = state.items.filter((x) => x.id !== problem.id);
     const items = at === -1 ? [item, ...rest] : [...rest.slice(0, at + 1), item, ...rest.slice(at + 1)];
-    problemsStore.set({ version: 1, currentId: problem.id, items: items.slice(0, MAX_PROBLEMS) });
+    problemsStore.set({ version: 1, currentId: problem.id, items: items });
     setsStore.set({
         version: 1,
         sets: sets.sets.map((x) => (x.id === setId ? { ...x, problemIds: [...x.problemIds, problem.id] } : x)),
@@ -473,4 +492,76 @@ export function usePrefs(): Prefs {
 
 export function setPrefs(patch: Partial<Omit<Prefs, "version">>): void {
     prefsStore.set({ ...prefsStore.get(), ...patch });
+}
+
+interface Folders {
+    names: Record<string, string>;
+    locations: Record<string, string>;
+    stars: Record<string, boolean>;
+}
+const folders = createStore<Folders>("hangzoo:folders:v1", { names: {}, locations: {}, stars: {} },
+    (v): v is Folders => isObject(v) && isObject(v.names) && isObject(v.locations) && isObject(v.stars));
+export const useFolders = () => useStore(folders);
+
+export function nameFolder(name: string, id = newId("folder")) {
+    const data = folders.get();
+    const clean = name.trim().slice(0, 48);
+    if (!clean || Object.entries(data.names).some(([key, n]) => key !== id && n === clean)) return null;
+    folders.set({ ...data, names: { ...data.names, [id]: clean } });
+    return id;
+}
+
+export function removeFolder(id: string) {
+    const data = folders.get();
+    const names = { ...data.names };
+    delete names[id];
+    const locations = Object.fromEntries(Object.entries(data.locations).filter(([, value]) => value !== id));
+    folders.set({ ...data, names, locations });
+}
+
+export function moveQuestions(keys: string[], id: string) {
+    const data = folders.get();
+    if (id && !data.names[id]) return;
+    const locations = { ...data.locations };
+    for (const key of keys) {
+        if (id) locations[key] = id;
+        else delete locations[key];
+    }
+    folders.set({ ...data, locations });
+}
+
+export function toggleStar(key: string) {
+    const data = folders.get();
+    const stars = { ...data.stars };
+    if (stars[key]) delete stars[key];
+    else stars[key] = true;
+    folders.set({ ...data, stars });
+}
+
+export function backupStudy() {
+    return JSON.stringify({ format: "hengzoo-1", problems: problemsStore.get(), sets: setsStore.get(),
+        bank: bankStore.get(), meta: bankMetaStore.get(), folders: folders.get() });
+}
+
+export function importStudy(raw: string) {
+    const data = JSON.parse(raw);
+    if (data?.format !== "hengzoo-1" || !Array.isArray(data.problems?.items) || !Array.isArray(data.sets?.sets) ||
+        !Array.isArray(data.bank?.sets) || !isObject(data.meta) || !isObject(data.folders?.names) ||
+        !isObject(data.folders?.locations) || !isObject(data.folders?.stars) ||
+        !data.problems.items.every((x: StoredProblem) => typeof x?.id === "string" && typeof x.problem?.stem === "string" &&
+            Array.isArray(x.problem.materials) && Array.isArray(x.problem.choices) && typeof x.createdAt === "string") ||
+        !data.sets.sets.every((x: StoredSet) => Array.isArray(x?.problemIds)) ||
+        !data.bank.sets.every((x: BankSet) => Array.isArray(x?.questionIds))) throw new Error("invalid backup");
+    function merge<T extends { id: string }>(current: T[], incoming: T[]) {
+        const ids = new Set(current.map(i => i.id));
+        return [...current, ...incoming.filter(i => !ids.has(i.id))];
+    }
+    const current = problemsStore.get();
+    problemsStore.set({ ...current, items: merge(current.items, data.problems.items) });
+    setsStore.set({ version: 1, sets: merge(setsStore.get().sets, data.sets.sets) });
+    bankStore.set({ version: 1, sets: merge(bankStore.get().sets, data.bank.sets) });
+    bankMetaStore.set({ ...data.meta, ...bankMetaStore.get() });
+    const f = folders.get();
+    folders.set({ names: { ...data.folders.names, ...f.names }, locations: { ...data.folders.locations, ...f.locations },
+        stars: { ...data.folders.stars, ...f.stars } });
 }

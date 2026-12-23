@@ -1,4 +1,6 @@
 /** 교과서 PDF 올리기: 저장 → 글자 층 색인 → 목차 → book.json */
+import { createHash } from "node:crypto";
+import { desktopIndex, desktopInfo } from "./desktop-pdf";
 import fs from "node:fs";
 import type { Book } from "@/lib/types";
 import { UserError } from "../claude";
@@ -6,7 +8,7 @@ import { buildPages, parseBBoxLayout } from "./indexer";
 import { pdfInfo, run } from "./poppler";
 import { outlineFromPdf, tocFromClaude, toTocUnits } from "./toc";
 import { unitOfPage } from "../source";
-import { BOOK_MAX_BYTES, BOOK_MAX_PAGES, bookDir, bookFile, getBook, newBookId, saveBook, writeJsonAtomic } from "./store";
+import { BOOK_MAX_BYTES, BOOK_MAX_PAGES, bookDir, bookFile, getBook, listBooks, newBookId, saveBook, writeJsonAtomic } from "./store";
 
 export interface CreateBookInput {
     pdf: Buffer;
@@ -41,6 +43,9 @@ export async function createBook(input: CreateBookInput): Promise<Book> {
     const fileName = cleanName(input.fileName || "textbook.pdf", 200) || "textbook.pdf";
     const title = cleanName(input.title || "", 120) || fileName.replace(/\.pdf$/i, "");
 
+    const fingerprint = createHash("sha256").update(pdf).digest("hex");
+    const existing = listBooks().find(b => b.fingerprint === fingerprint && b.subject === subject && b.status === "ready");
+    if (existing) return existing;
     const id = newBookId();
     fs.mkdirSync(bookDir(id), { recursive: true });
     fs.writeFileSync(bookFile(id, "source.pdf"), pdf);
@@ -50,7 +55,7 @@ export async function createBook(input: CreateBookInput): Promise<Book> {
     let info: Awaited<ReturnType<typeof pdfInfo>>;
     const t0 = Date.now();
     try {
-        info = await pdfInfo(bookFile(id, "source.pdf"), BOOK_MAX_PAGES);
+        info = process.env.HENGZOO_DATA ? await desktopInfo(bookFile(id, "source.pdf")) : await pdfInfo(bookFile(id, "source.pdf"), BOOK_MAX_PAGES);
         pageCount = info.pages;
         if (!pageCount) throw new UserError("PDF를 읽지 못했어요. 파일이 손상되지 않았는지 확인해 주세요.", 400);
         if (pageCount > BOOK_MAX_PAGES) throw new UserError(`쪽수가 너무 많아요(${pageCount}쪽). ${BOOK_MAX_PAGES}쪽 이하로 나눠서 올려 주세요.`, 400);
@@ -59,6 +64,7 @@ export async function createBook(input: CreateBookInput): Promise<Book> {
         throw e;
     }
     const book: Book = {
+        fingerprint,
         id,
         subject,
         title,
@@ -98,10 +104,10 @@ export function waitForBook(id: string): Promise<Book> | null {
 async function indexBook(book: Book, info: Awaited<ReturnType<typeof pdfInfo>>, pdfinfoMs: number): Promise<Book> {
     const file = bookFile(book.id, "source.pdf");
     let t = Date.now();
-    const { stdout } = await run("pdftotext", ["-bbox-layout", "-enc", "UTF-8", file, "-"], { timeoutMs: 180_000 });
+    const desktop = process.env.HENGZOO_DATA ? await desktopIndex(file) : null;
+    const raws = desktop?.raws ?? parseBBoxLayout((await run("pdftotext", ["-bbox-layout", "-enc", "UTF-8", file, "-"], { timeoutMs: 180_000 })).stdout);
     const pdftotextMs = Date.now() - t;
     t = Date.now();
-    const raws = parseBBoxLayout(stdout);
     if (raws.length !== book.pageCount) console.warn(`[books] ${book.id}: pdftotext 쪽 수 ${raws.length} ≠ ${book.pageCount}`);
     // pdftotext 가 쪽을 덜 내놓으면 빈 쪽으로 채운다
     while (raws.length < book.pageCount) raws.push({ w: 612, h: 792, blocks: [] });
@@ -110,7 +116,7 @@ async function indexBook(book: Book, info: Awaited<ReturnType<typeof pdfInfo>>, 
 
     t = Date.now();
     let tocSource: IndexTimings["tocSource"] = "none";
-    let toc = toTocUnits(await outlineFromPdf(file), book.pageCount);
+    let toc = toTocUnits(desktop?.outline ?? await outlineFromPdf(file), book.pageCount);
     if (toc.length) tocSource = "outline";
     else if (res.textSource === "pdf") {
         try {

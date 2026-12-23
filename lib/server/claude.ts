@@ -1,14 +1,17 @@
 /**
- * Claude 구조화 출력 호출 공통부.
+ * ChatGPT 플랜과 Claude API의 구조화 출력 호출 공통부.
  * - 스트리밍(max_tokens 16000 초과 허용, 타임아웃 회피) + zod 스키마로 파싱
  * - 안정적인 system 프롬프트에 cache_control → 같은 지시문을 쓰는 요청끼리 캐시 공유
- * - 거절(refusal) 시 서버 측 대체 모델(fallbacks: "default")
+ * - 선택한 연결과 모델을 요청 내에서 유지한다.
  * - 빠른 모드(speed: "fast") 기본 사용(CLAUDE_FAST=0 이면 끔). 안 되면 표준 속도로 다시.
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
-import { CLAUDE_MODEL, getAnthropic } from "@/lib/anthropic";
+import { CLAUDE_MODEL } from "@/lib/anthropic";
+import { selection } from "./ai-settings";
+import { chatGPT } from "./chatgpt";
+import { gptOutput } from "./gpt-output";
 
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -57,37 +60,53 @@ function wantFast(): boolean {
 }
 
 export async function structured<S extends z.ZodType>(opts: StructuredOpts<S>): Promise<{ output: z.infer<S>; usage: CallUsage }> {
-    const fast = wantFast();
+    const selected = await selection();
+    if (!selected) throw new UserError("설정에서 연결과 모델을 확인해 주세요.", 403);
+    if (selected.provider === "chatgpt") {
+        try {
+            const result = await gptOutput(chatGPT(), selected.model, opts);
+            usageLog.push(result.usage);
+            return result;
+        } catch (error) {
+            if (opts.signal?.aborted) throw new UserError("요청이 취소됐어요.", 499);
+            const { status, code } = error as { status?: number; code?: string };
+            if (status === 429 || code?.includes("usage_limit")) throw new UserError("ChatGPT 플랜 사용 한도를 확인해 주세요.", 429);
+            if (status === 401 || status === 403 || /sharing_not_enabled|sign_in|reauth|not_connected/.test(code ?? "")) {
+                throw new UserError("설정에서 ChatGPT 로그인과 플랜 사용 동의를 확인해 주세요.", 401);
+            }
+            throw new UserError("ChatGPT 응답을 처리하지 못했어요. 연결과 모델의 이미지·구조화 출력 지원을 확인해 주세요.", 502);
+        }
+    }
+    const { ai, model } = selected;
+    const fast = model === CLAUDE_MODEL && wantFast();
     try {
-        return await run(opts, fast);
+        return await run(opts, ai, model, fast);
     } catch (e) {
         // 빠른 모드를 못 쓰는 경우(권한·전용 한도) 표준 속도로 한 번 더.
         if (fast && e instanceof Anthropic.APIError && (e.status === 429 || e.status === 400 || e.status === 403)) {
             console.warn(`[claude] ${opts.label}: fast 모드 실패(${e.status}), 표준 속도로 재시도`);
-            return run(opts, false);
+            return run(opts, ai, model, false);
         }
         // 스트림 도중 연결이 끊기면(SDK 는 이 경우 다시 시도하지 않는다) 한 번 더
         if (isDropped(e) && !opts.signal?.aborted) {
             console.warn(`[claude] ${opts.label}: 연결 끊김, 다시 시도`);
-            return run(opts, fast);
+            return run(opts, ai, model, fast);
         }
         throw e;
     }
 }
 
-async function run<S extends z.ZodType>(opts: StructuredOpts<S>, fast: boolean): Promise<{ output: z.infer<S>; usage: CallUsage }> {
-    const ai = getAnthropic();
+async function run<S extends z.ZodType>(opts: StructuredOpts<S>, ai: Anthropic, model: string, fast: boolean): Promise<{ output: z.infer<S>; usage: CallUsage }> {
+
     const t0 = Date.now();
     const stream = ai.beta.messages.stream(
         {
-            model: CLAUDE_MODEL,
+            model,
             max_tokens: opts.maxTokens ?? 32000,
-            betas: ["server-side-fallback-2026-07-01"],
-            fallbacks: "default",
             ...(fast ? { speed: "fast" as const } : {}),
             system: [{ type: "text", text: opts.system, cache_control: { type: "ephemeral", ...(opts.cacheTtl === "1h" ? { ttl: "1h" as const } : {}) } }],
             output_config: {
-                effort: opts.effort ?? "medium",
+                ...(model === CLAUDE_MODEL ? { effort: opts.effort ?? "medium" } : {}),
                 format: betaZodOutputFormat(opts.schema),
             },
             messages: [{ role: "user", content: opts.content }],

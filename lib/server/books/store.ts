@@ -14,7 +14,7 @@ import { UserError } from "../claude";
 import { DATA_DIR } from "../data";
 import type { TextSource } from "../source";
 
-export const BOOKS_DIR = path.join(DATA_DIR, "books");
+export const BOOKS_DIR = path.join(process.env.HENGZOO_DATA || DATA_DIR, "books");
 export const BOOK_MAX_BYTES = 300 * 1024 * 1024;
 export const BOOK_MAX_PAGES = 600;
 

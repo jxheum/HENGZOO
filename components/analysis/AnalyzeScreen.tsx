@@ -8,7 +8,6 @@ import { errorText, generateFromBook, getBankQuestions, isAbort, isMock } from "
 import { circled, problemBookId, problemTitle, snippet } from "@/lib/client/format";
 import {
     appendToSet,
-    getProblems,
     putProblemSet,
     setCurrentProblem,
     useBank,
@@ -213,16 +212,6 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
     // 이 문제가 속한 세트(선택과목에서 만든 문제 묶음)와 앞뒤 문제
     const set = currentId ? (sets.sets.find((x) => x.problemIds.includes(currentId)) ?? null) : null;
     const setIndex = set && currentId ? set.problemIds.indexOf(currentId) : -1;
-    const nextId = set && setIndex >= 0 ? set.problemIds[setIndex + 1] : undefined;
-
-    // 지금 문제의 분석이 끝났으면 다음 문제를 미리 돌려 둔다(하나만).
-    const hasAnalysis = Boolean(current?.analysis);
-    useEffect(() => {
-        if (!hasAnalysis || !nextId) return;
-        const next = getProblems().items.find((i) => i.id === nextId);
-        if (next && !next.analysis) ensureAnalysis(next.problem);
-    }, [hasAnalysis, nextId]);
-
     if (!hydrated || !demoReady) return <Shell title="" />;
 
     if (!current) {
@@ -307,8 +296,8 @@ function Shell({
     return (
         <div className="flex h-dvh flex-col overflow-hidden bg-paper">
             {/* 좁은 화면에서는 두 줄: 윗줄에 이름과 단추, 아랫줄에 문제 이름. */}
-            <header className="relative z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-rule bg-paper px-4 py-2 split:h-14 split:flex-nowrap split:px-6 split:py-0">
-                <Wordmark />
+            <header className="analysis-header relative z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-rule bg-paper px-4 py-2 split:h-14 split:flex-nowrap split:px-6 split:py-0">
+                <Wordmark /><Link href="/history" className="text-sm font-semibold text-blue">문제은행</Link>
                 <div
                     className={cn(
                         "flex min-w-0 items-center gap-2 split:ml-2",
