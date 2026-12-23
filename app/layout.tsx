@@ -17,7 +17,22 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="ko">
+        <html lang="ko" suppressHydrationWarning>
+            <head><script dangerouslySetInnerHTML={{__html:`
+                (() => {
+                    const query = matchMedia("(prefers-color-scheme: dark)");
+                    const apply = () => {
+                        const mode = document.cookie.match(/(?:^|; *)hz-theme=(light|dark|system)/)?.[1] || "system";
+                        const root = document.documentElement;
+                        root.dataset.mode = mode;
+                        root.dataset.theme = mode === "system" ? (query.matches ? "dark" : "light") : mode;
+                        window.hengzoo?.theme?.(mode);
+                    };
+                    query.addEventListener("change", apply);
+                    addEventListener("theme-change", apply);
+                    apply();
+                })();
+            `}}/></head>
             <body>{children}</body>
         </html>
     );

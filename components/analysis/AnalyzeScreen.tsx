@@ -210,7 +210,7 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
     }, [currentId, needsAnalysis, demoReady]);
 
     // 이 문제가 속한 세트(선택과목에서 만든 문제 묶음)와 앞뒤 문제
-    const set = currentId ? (sets.sets.find((x) => x.problemIds.includes(currentId)) ?? null) : null;
+    const set = currentId ? (sets.sets.find((x) => !x.practice && x.problemIds.includes(currentId)) ?? null) : null;
     const setIndex = set && currentId ? set.problemIds.indexOf(currentId) : -1;
     if (!hydrated || !demoReady) return <Shell title="" />;
 
@@ -251,7 +251,7 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
 
     // "이 범위에서 한 문제 더": 세트를 만들 때의 범위·강조 내용으로 하나만 더 만든다(필기 사진은 다시 보내지 않는다).
     const onMore =
-        set && set.problemIds.length < 20
+        set && set.bookId && set.problemIds.length < 20
             ? async () => {
                   setMore({ busy: true, error: null });
                   try {

@@ -1,9 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useStartBatch } from "@/lib/client/batches";
+import { MAX_COUNT } from "@/lib/generation";
+import { Stepper } from "@/components/ui/Stepper";
+import { Plus, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { errorText, generateProblem, getToc, isAbort } from "@/lib/client/api";
-import { putCurrentProblem } from "@/lib/client/storage";
+import { errorText, getToc, isAbort } from "@/lib/client/api";
+
 import type { TocUnit } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { IconChevron } from "@/components/ui/icons";
@@ -12,14 +15,15 @@ type Toc = { status: "loading" } | { status: "error"; message: string } | { stat
 
 /** 단원(대단원 → 중단원, 둘 다 선택 사항)을 골라 문제를 생성한다. */
 export function GenerateForm() {
-    const router = useRouter();
+    const start = useStartBatch();
     const [toc, setToc] = useState<Toc>({ status: "loading" });
     const [attempt, setAttempt] = useState(0);
-    const [major, setMajor] = useState("");
-    const [minor, setMinor] = useState("");
-    const [busy, setBusy] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-
+    const blank = { major: "", minor: "", count: 1 };
+    const [rows, setRows] = useState([blank]);
+    const total = rows.reduce((n, r) => n + r.count, 0);
+    function change(i: number, patch: Partial<typeof blank>) {
+        setRows(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+    }
     useEffect(() => {
         const ctrl = new AbortController();
         getToc(ctrl.signal)
@@ -33,50 +37,73 @@ export function GenerateForm() {
 
     const units = toc.status === "ready" ? toc.units : [];
     const majors = units.filter((u) => u.level === 1);
-    const minors = units.filter((u) => u.level === 2 && u.parentId === major);
-
-    async function generate() {
-        setBusy(true);
-        setError(null);
-        try {
-            const problem = await generateProblem({ unitId: minor || major || undefined });
-            putCurrentProblem(problem);
-            router.push("/analyze");
-        } catch (err) {
-            setError(errorText(err, "문제를 만들지 못했어요. 다시 시도해 주세요."));
-            setBusy(false);
-        }
+    function generate() {
+        const items = rows.flatMap((row) => {
+            const unitId = row.minor || row.major || undefined;
+            const title = units.find((u) => u.id === unitId)?.title || "전체 단원";
+            return Array.from({ length: row.count }, () => ({ unitId, title }));
+        });
+        start({ items, title: [...new Set(items.map((i) => i.title))].join(" · ") });
     }
-
     return (
         <form
             onSubmit={(e) => {
                 e.preventDefault();
-                if (!busy) void generate();
+                generate();
             }}
         >
-            <div className="space-y-3">
-                <UnitSelect
-                    label="대단원"
-                    value={major}
-                    onChange={(v) => {
-                        setMajor(v);
-                        setMinor("");
-                    }}
-                    disabled={busy || toc.status !== "ready"}
-                    placeholder={toc.status === "loading" ? "불러오는 중" : "전체 단원"}
-                    options={majors}
-                />
-                <UnitSelect
-                    label="중단원"
-                    value={minor}
-                    onChange={setMinor}
-                    disabled={busy || !major || minors.length === 0}
-                    placeholder={major ? "대단원 전체" : "전체"}
-                    options={minors}
-                />
-            </div>
-
+            {rows.map((row, i) => {
+                const minors = units.filter((u) => u.level === 2 && u.parentId === row.major);
+                return (
+                    <fieldset key={i} className="mb-4 grid gap-3 border-b border-rule pb-4">
+                        {rows.length > 1 && (
+                            <div className="toolbar">
+                                <b>출제 범위 {i + 1}</b>
+                                <button
+                                    type="button"
+                                    aria-label={`범위 ${i + 1} 삭제`}
+                                    onClick={() => setRows(rows.filter((_, j) => i !== j))}
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
+                        )}
+                        <UnitSelect
+                            label="대단원"
+                            value={row.major}
+                            onChange={(major) => change(i, { major, minor: "" })}
+                            disabled={toc.status !== "ready"}
+                            placeholder="전체 단원"
+                            options={majors}
+                        />
+                        <UnitSelect
+                            label="중단원"
+                            value={row.minor}
+                            onChange={(minor) => change(i, { minor })}
+                            disabled={!minors.length}
+                            placeholder="대단원 전체"
+                            options={minors}
+                        />
+                        <Stepper
+                            value={row.count}
+                            min={1}
+                            max={MAX_COUNT - total + row.count}
+                            onChange={(count) => change(i, { count })}
+                            label={`범위 ${i + 1} 문항 수`}
+                            unit="문제"
+                        />
+                    </fieldset>
+                );
+            })}
+            <button
+                type="button"
+                className="control w-full"
+                disabled={total >= MAX_COUNT}
+                onClick={() => setRows([...rows, blank])}
+            >
+                <Plus size={16} />
+                단원 추가
+            </button>
             {toc.status === "error" && (
                 <p className="mt-3 text-[13.5px] text-ink-3" role="status">
                     {toc.message}{" "}
@@ -93,14 +120,9 @@ export function GenerateForm() {
                 </p>
             )}
 
-            <Button type="submit" size="lg" busy={busy} className="mt-5 w-full">
-                {busy ? "만들고 있어요" : "문제 만들기"}
+            <Button type="submit" size="lg" disabled={toc.status !== "ready"} className="mt-4 w-full">
+                문제 만들기 · 총 {total}문항
             </Button>
-            {error && (
-                <p role="alert" className="mt-3 rounded-md bg-red-soft px-3.5 py-2.5 text-[14px] font-medium text-red">
-                    {error}
-                </p>
-            )}
         </form>
     );
 }

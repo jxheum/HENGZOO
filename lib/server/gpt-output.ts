@@ -14,7 +14,7 @@ export async function gptOutput<S extends z.ZodType>(client: ChatGPTClient, mode
     });
     const result = await client.streamResponse({
         model, input: [{ role: "user", content }], instructions: opts.system,
-        format: zodTextFormat(opts.schema, "result"), signal: opts.signal,
+        format: zodTextFormat(opts.schema, "result"), signal: opts.signal, onDelta: opts.onDelta,
     });
     const u = result.usage;
     const usage: CallUsage = {

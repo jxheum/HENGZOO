@@ -57,8 +57,14 @@ test("provider selection keeps each model separate and never substitutes a missi
     process.env.ANTHROPIC_API_KEY = "fixture";
     try {
         assert.equal((await selection())?.model, "gpt-example");
+        prefs.set("ai-chatgpt-toc","luna");
+        prefs.set("ai-chatgpt-generate","astra");
+        assert.equal((await selection("toc"))?.model,"luna");
+        assert.equal((await selection("generate"))?.model,"astra");
+        assert.equal((await selection("ocr"))?.model,"gpt-example");
         prefs.set("ai-provider", "claude");
         assert.equal((await selection())?.model, "claude-example");
+        assert.equal((await selection("toc"))?.model,"claude-example");
         prefs.delete("ai-claude");
         assert.equal(await selection(), null);
     } finally {

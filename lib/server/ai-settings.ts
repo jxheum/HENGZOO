@@ -14,7 +14,7 @@ export function localClaude(key: string) {
     return new Anthropic({ apiKey: key, baseURL: "https://api.anthropic.com", maxRetries: 2, timeout: 180_000 });
 }
 
-export async function selection() {
+export async function selection(task?: import("@/lib/generation").Task) {
     let requestHeaders;
     try {
         requestHeaders = await headers();
@@ -28,7 +28,7 @@ export async function selection() {
     if (!localRequest(requestHeaders, true)) return null;
     const prefs = await cookies();
     const provider = prefs.get("ai-provider")?.value ?? defaultProvider();
-    const model = prefs.get("ai-" + provider)?.value;
+    const model = (task && prefs.get("ai-" + provider + "-" + task)?.value) || prefs.get("ai-" + provider)?.value;
     if (!model || !modelPattern.test(model)) return null;
     if (provider === "chatgpt") return { provider, model } as const;
     if (provider !== "claude") return null;

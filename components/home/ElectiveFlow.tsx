@@ -1,20 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useStartBatch } from "@/lib/client/batches";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import {
-    deleteBook,
-    errorText,
-    generateFromBook,
-    getBooks,
-    isAbort,
-    isMock,
-    uploadBook,
-    type UploadPhase,
-} from "@/lib/client/api";
-import { shrinkPhoto } from "@/lib/client/image";
-import { putProblemSet, setPrefs, usePrefs } from "@/lib/client/storage";
+import { deleteBook, errorText, getBooks, isAbort, isMock, uploadBook, type UploadPhase } from "@/lib/client/api";
+import { setPrefs, usePrefs } from "@/lib/client/storage";
 import type { Book, BookGenerateRequest, Difficulty, TocUnit } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Card";
@@ -50,7 +40,8 @@ interface Note {
  * 네 단계가 순서대로 이어지므로 번호를 붙인다.
  */
 export function ElectiveFlow({ demo }: { demo?: string }) {
-    const router = useRouter();
+    const start = useStartBatch();
+    const [picker, setPicker] = useState<"menu" | "upload" | "shelf" | null>(null);
     const prefs = usePrefs();
 
     // ── 1. 과목·교과서
@@ -82,11 +73,6 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
     // ── 4. 문제 수·난이도, 만들기
     const [count, setCount] = useState(5);
     const [level, setLevel] = useState<Difficulty | 0>(0);
-    const [making, setMaking] = useState(false);
-    const [makeError, setMakeError] = useState<string | null>(null);
-    const [hint, setHint] = useState(0);
-    const makeAbort = useRef<AbortController | null>(null);
-
     const realSubject = subject === CUSTOM ? customSubject.trim() : subject;
     const book = books?.find((b) => b.id === bookId) ?? null;
 
@@ -153,7 +139,6 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
     useEffect(
         () => () => {
             uploadAbort.current?.abort();
-            makeAbort.current?.abort();
         },
         [],
     );
@@ -184,6 +169,7 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
             );
             setBooks((prev) => [made, ...(prev ?? []).filter((b) => b.id !== made.id)]);
             chooseBook(made);
+            setPicker(null);
         } catch (err) {
             if (!isAbort(err)) setUploadError(errorText(err, "교과서를 올리지 못했어요. 다시 시도해 주세요."));
         } finally {
@@ -267,7 +253,11 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
         const names = selectedUnits.map((u) => u.title);
         if (pageRange) names.push(`${pageRange[0]}~${pageRange[1]}쪽`);
         const head =
-            names.length === 0 ? "책 전체" : names.length <= 2 ? names.join(", ") : `${names[0]} 외 ${names.length - 1}`;
+            names.length === 0
+                ? "책 전체"
+                : names.length <= 2
+                  ? names.join(", ")
+                  : `${names[0]} 외 ${names.length - 1}`;
         return `${head} · ${pagesSelected}쪽`;
     }
 
@@ -323,49 +313,23 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [book]);
 
-    // ── 문제 만들기
-    useEffect(() => {
-        if (!making) return;
-        setHint(0);
-        const t = window.setInterval(() => setHint((n) => Math.min(n + 1, 3)), 6000);
-        return () => window.clearInterval(t);
-    }, [making]);
-
-    async function make() {
-        if (!book || making) return;
+    function make() {
+        if (!book) return;
         const req: BookGenerateRequest = { count };
         if (units.size) req.unitIds = toc.filter((u) => units.has(u.id)).map((u) => u.id);
         if (pageRange) req.pageRange = pageRange;
         if (level) req.difficulty = level;
         if (emphasis.trim()) req.emphasis = emphasis.trim();
 
-        makeAbort.current?.abort();
-        const ctrl = new AbortController();
-        makeAbort.current = ctrl;
-        setMaking(true);
-        setMakeError(null);
-        try {
-            const photos = await Promise.all(
-                notes.filter((n) => n.file).map((n) => shrinkPhoto(n.file as File)),
-            );
-            const { setId, problems } = await generateFromBook(book.id, req, photos, ctrl.signal);
-            putProblemSet(
-                { id: setId, bookId: book.id, subject: book.subject, bookTitle: book.title, rangeLabel: rangeLabel(), request: req },
-                problems,
-            );
-            router.push("/analyze");
-        } catch (err) {
-            if (!isAbort(err)) setMakeError(errorText(err, "문제를 만들지 못했어요. 다시 시도해 주세요."));
-            setMaking(false);
-        }
+        const title = rangeLabel();
+        start({
+            title,
+            book,
+            request: req,
+            notes: notes.flatMap((n) => (n.file ? [n.file] : [])),
+            items: Array.from({ length: count }, () => ({ title: book.title })),
+        });
     }
-
-    const HINTS = [
-        "교과서에서 고른 범위를 읽고 있어요",
-        notes.length || emphasis.trim() ? "필기와 강조한 내용을 살펴보고 있어요" : "어떤 내용을 물을지 고르고 있어요",
-        "문제를 쓰고 있어요",
-        "거의 다 됐어요",
-    ];
 
     return (
         // 넓은 화면은 세 단(교과서 | 범위 | 필기·만들기), 중간은 두 단, 좁으면 한 줄로 쌓인다.
@@ -380,6 +344,7 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
                                 type="button"
                                 aria-pressed={subject === name}
                                 onClick={() => {
+                                    if (book && name !== subject) chooseBook(null);
                                     setSubject(name);
                                     setUploadError(null);
                                     if (name !== CUSTOM) setPrefs({ subject: name });
@@ -406,157 +371,229 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
                         />
                     )}
 
-                    <p className="mb-2 mt-5 text-[13.5px] font-semibold text-ink-2">내 교과서</p>
-                    {books === null ? (
-                        <p className="flex items-center gap-2 py-2 text-[14px] text-ink-3" role="status">
-                            <Spinner className="text-blue" />
-                            불러오고 있어요
-                        </p>
-                    ) : (
-                        <ul className="list-none space-y-2 p-0">
-                            {books.map((b) => {
-                                const on = b.id === bookId;
-                                return (
-                                    <li key={b.id} className="relative">
-                                        <button
-                                            type="button"
-                                            aria-pressed={on}
-                                            onClick={() => chooseBook(on ? null : b)}
-                                            className={cn(
-                                                "press flex w-full items-center gap-3 rounded-lg p-3 pr-12 text-left",
-                                                on
-                                                    ? "bg-blue-soft shadow-[0_0_0_2px_var(--color-blue)]"
-                                                    : "bg-wash hover:bg-canvas",
-                                            )}
-                                        >
-                                            <span
-                                                aria-hidden
-                                                className={cn(
-                                                    "grid size-10 shrink-0 place-items-center rounded-md",
-                                                    on ? "bg-blue text-paper" : "bg-paper text-ink-3 shadow-card",
-                                                )}
-                                            >
-                                                {on ? <IconCheck size={18} /> : <IconBook size={18} />}
-                                            </span>
-                                            <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-[15px] font-bold">{b.title}</span>
-                                                <span className="mt-0.5 block truncate text-[13px] text-ink-3">
-                                                    {b.subject} · {b.pageCount}쪽
-                                                    {b.status === "indexing" && " · 읽는 중"}
-                                                    {b.textSource === "none" && " · 쪽 단위 근거"}
-                                                </span>
-                                            </span>
-                                        </button>
-                                        {confirmDelete === b.id ? (
-                                            <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 rounded-md bg-paper p-1 shadow-card">
-                                                <Button size="sm" variant="danger" onClick={() => removeBook(b.id)}>
-                                                    삭제
-                                                </Button>
-                                                <Button size="sm" variant="quiet" onClick={() => setConfirmDelete(null)}>
-                                                    취소
-                                                </Button>
-                                            </span>
-                                        ) : (
-                                            <button
-                                                type="button"
-                                                onClick={() => setConfirmDelete(b.id)}
-                                                aria-label={`${b.title} 지우기`}
-                                                className="press absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink-4 hover:bg-paper hover:text-ink"
-                                            >
-                                                <IconClose size={13} />
-                                            </button>
-                                        )}
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    )}
-                    {booksError && (
-                        <p role="alert" className="mt-2 text-[13.5px] font-medium text-red">
-                            {booksError}{" "}
-                            <button type="button" className="rounded-xs font-semibold underline underline-offset-2" onClick={loadBooks}>
-                                다시 불러오기
-                            </button>
-                        </p>
-                    )}
-
-                    {/* 새 교과서 올리기 */}
-                    <div
-                        onDragOver={(e) => {
-                            e.preventDefault();
-                            setPdfDrag(true);
-                        }}
-                        onDragLeave={() => setPdfDrag(false)}
-                        onDrop={(e) => {
-                            e.preventDefault();
-                            setPdfDrag(false);
-                            const file = e.dataTransfer.files[0];
-                            if (file && !upload) void sendPdf(file);
-                        }}
-                        className={cn(
-                            "mt-2 rounded-lg border-2 border-dashed px-4 py-3.5 transition-colors",
-                            pdfDrag ? "border-blue bg-blue-soft" : "border-rule-2",
-                            upload && "border-transparent bg-blue-wash",
+                    <div className="mt-5 grid gap-3">
+                        {book && (
+                            <strong className="text-blue-strong">
+                                {book.title} · {book.pageCount}쪽
+                            </strong>
                         )}
-                    >
-                        {upload ? (
-                            <div role="status" aria-live="polite">
-                                <div className="flex items-center justify-between gap-3 text-[14.5px] font-semibold">
-                                    <span>
-                                        {upload.phase === "upload" ? "교과서를 올리고 있어요" : "쪽마다 읽고 있어요"}
-                                    </span>
-                                    {upload.phase === "upload" ? (
-                                        <span className="tabular-nums text-blue-strong">{upload.percent}%</span>
-                                    ) : (
-                                        <Spinner className="text-blue" />
-                                    )}
-                                </div>
-                                {upload.phase === "upload" ? (
-                                    <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-rule">
-                                        <div
-                                            className="h-full rounded-full bg-blue transition-[width] duration-200"
-                                            style={{ width: `${upload.percent}%` }}
-                                        />
-                                    </div>
-                                ) : (
-                                    <div className="sweep mt-2.5 h-1.5 rounded-full" />
-                                )}
-                                <div className="mt-2 flex justify-end">
-                                    <button
-                                        type="button"
-                                        onClick={() => uploadAbort.current?.abort()}
-                                        className="rounded-xs text-[13px] font-semibold text-ink-3 hover:text-ink"
-                                    >
-                                        취소
-                                    </button>
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                                {pdfDrag && <p className="text-[13.5px] text-ink-3">여기에 놓기</p>}
-                                <Button variant="soft" size="sm" className="flex-1" onClick={() => pdfRef.current?.click()}>
-                                    <IconPlus size={14} />새 교과서 올리기
-                                </Button>
+                        <Button
+                            variant="soft"
+                            disabled={!!upload}
+                            onClick={() => setPicker(picker ? null : "menu")}
+                        >
+                            교과서 선택
+                        </Button>
+                        {picker && (
+                            <div className="grid grid-cols-2 gap-2">
+                                <button
+                                    className="control"
+                                    aria-pressed={picker === "upload"}
+                                    onClick={() => setPicker("upload")}
+                                >
+                                    업로드
+                                </button>
+                                <button
+                                    className="control"
+                                    aria-pressed={picker === "shelf"}
+                                    onClick={() => setPicker("shelf")}
+                                >
+                                    보관함에서 선택
+                                </button>
                             </div>
                         )}
                     </div>
-                    <input
-                        ref={pdfRef}
-                        type="file"
-                        accept="application/pdf,.pdf"
-                        className="sr-only"
-                        tabIndex={-1}
-                        aria-label="교과서 PDF"
-                        onChange={(e) => {
-                            const file = e.target.files?.[0];
-                            e.target.value = "";
-                            if (file) void sendPdf(file);
-                        }}
-                    />
-                    {uploadError && (
-                        <p role="alert" className="mt-2 rounded-md bg-red-soft px-3.5 py-2.5 text-[14px] font-medium text-red">
-                            {uploadError}
-                        </p>
+                    {picker === "shelf" && (
+                        <div className="mt-3">
+                            {books?.length === 0 && (
+                                <p>보관함에 선택과목 교과서가 없어요. PDF를 업로드해 주세요.</p>
+                            )}
+                            {books === null ? (
+                                <p className="flex items-center gap-2 py-2 text-[14px] text-ink-3" role="status">
+                                    <Spinner className="text-blue" />
+                                    불러오고 있어요
+                                </p>
+                            ) : (
+                                <ul className="list-none space-y-2 p-0">
+                                    {books.map((b) => {
+                                        const on = b.id === bookId;
+                                        return (
+                                            <li key={b.id} className="relative">
+                                                <button
+                                                    type="button"
+                                                    aria-pressed={on}
+                                                    disabled={b.status !== "ready"}
+                                                    onClick={() => {
+                                                        chooseBook(b);
+                                                        setPicker(null);
+                                                    }}
+                                                    className={cn(
+                                                        "press flex w-full items-center gap-3 rounded-lg p-3 pr-12 text-left",
+                                                        on
+                                                            ? "bg-blue-soft shadow-[0_0_0_2px_var(--color-blue)]"
+                                                            : "bg-wash hover:bg-canvas",
+                                                    )}
+                                                >
+                                                    <span
+                                                        aria-hidden
+                                                        className={cn(
+                                                            "grid size-10 shrink-0 place-items-center rounded-md",
+                                                            on
+                                                                ? "bg-blue text-paper"
+                                                                : "bg-paper text-ink-3 shadow-card",
+                                                        )}
+                                                    >
+                                                        {on ? <IconCheck size={18} /> : <IconBook size={18} />}
+                                                    </span>
+                                                    <span className="min-w-0 flex-1">
+                                                        <span className="block truncate text-[15px] font-bold">
+                                                            {b.title}
+                                                        </span>
+                                                        <span className="mt-0.5 block truncate text-[13px] text-ink-3">
+                                                            {b.subject} · {b.pageCount}쪽
+                                                            {b.status === "indexing" && " · 읽는 중"}
+                                                            {b.textSource === "none" && " · 쪽 단위 근거"}
+                                                        </span>
+                                                    </span>
+                                                </button>
+                                                {confirmDelete === b.id ? (
+                                                    <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 rounded-md bg-paper p-1 shadow-card">
+                                                        <Button
+                                                            size="sm"
+                                                            variant="danger"
+                                                            onClick={() => removeBook(b.id)}
+                                                        >
+                                                            삭제
+                                                        </Button>
+                                                        <Button
+                                                            size="sm"
+                                                            variant="quiet"
+                                                            onClick={() => setConfirmDelete(null)}
+                                                        >
+                                                            취소
+                                                        </Button>
+                                                    </span>
+                                                ) : (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setConfirmDelete(b.id)}
+                                                        aria-label={`${b.title} 지우기`}
+                                                        className="press absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink-4 hover:bg-paper hover:text-ink"
+                                                    >
+                                                        <IconClose size={13} />
+                                                    </button>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            )}
+                            {booksError && (
+                                <p role="alert" className="mt-2 text-[13.5px] font-medium text-red">
+                                    {booksError}{" "}
+                                    <button
+                                        type="button"
+                                        className="rounded-xs font-semibold underline underline-offset-2"
+                                        onClick={loadBooks}
+                                    >
+                                        다시 불러오기
+                                    </button>
+                                </p>
+                            )}
+                        </div>
+                    )}
+                    {picker === "upload" && (
+                        <>
+                            <div
+                                onDragOver={(e) => {
+                                    e.preventDefault();
+                                    setPdfDrag(true);
+                                }}
+                                onDragLeave={() => setPdfDrag(false)}
+                                onDrop={(e) => {
+                                    e.preventDefault();
+                                    setPdfDrag(false);
+                                    const file = e.dataTransfer.files[0];
+                                    if (file && !upload) void sendPdf(file);
+                                }}
+                                className={cn(
+                                    "mt-2 rounded-lg border-2 border-dashed px-4 py-3.5 transition-colors",
+                                    pdfDrag ? "border-blue bg-blue-soft" : "border-rule-2",
+                                    upload && "border-transparent bg-blue-wash",
+                                )}
+                            >
+                                {upload ? (
+                                    <div role="status" aria-live="polite">
+                                        <div className="flex items-center justify-between gap-3 text-[14.5px] font-semibold">
+                                            <span>
+                                                {upload.phase === "upload"
+                                                    ? "교과서를 올리고 있어요"
+                                                    : "쪽마다 읽고 있어요"}
+                                            </span>
+                                            {upload.phase === "upload" ? (
+                                                <span className="tabular-nums text-blue-strong">
+                                                    {upload.percent}%
+                                                </span>
+                                            ) : (
+                                                <Spinner className="text-blue" />
+                                            )}
+                                        </div>
+                                        {upload.phase === "upload" ? (
+                                            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-rule">
+                                                <div
+                                                    className="h-full rounded-full bg-blue transition-[width] duration-200"
+                                                    style={{ width: `${upload.percent}%` }}
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className="sweep mt-2.5 h-1.5 rounded-full" />
+                                        )}
+                                        <div className="mt-2 flex justify-end">
+                                            <button
+                                                type="button"
+                                                onClick={() => uploadAbort.current?.abort()}
+                                                className="rounded-xs text-[13px] font-semibold text-ink-3 hover:text-ink"
+                                            >
+                                                취소
+                                            </button>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                                        {pdfDrag && <p className="text-[13.5px] text-ink-3">여기에 놓기</p>}
+                                        <Button
+                                            variant="soft"
+                                            size="sm"
+                                            className="flex-1"
+                                            onClick={() => pdfRef.current?.click()}
+                                        >
+                                            <IconPlus size={14} />새 교과서 올리기
+                                        </Button>
+                                    </div>
+                                )}
+                            </div>
+                            <input
+                                ref={pdfRef}
+                                type="file"
+                                accept="application/pdf,.pdf"
+                                className="sr-only"
+                                tabIndex={-1}
+                                aria-label="교과서 PDF"
+                                onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    e.target.value = "";
+                                    if (file) void sendPdf(file);
+                                }}
+                            />
+                            {uploadError && (
+                                <p
+                                    role="alert"
+                                    className="mt-2 rounded-md bg-red-soft px-3.5 py-2.5 text-[14px] font-medium text-red"
+                                >
+                                    {uploadError}
+                                </p>
+                            )}
+                        </>
                     )}
                 </StepCard>
 
@@ -570,7 +607,13 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
                     title="범위"
                     dim={!book}
                     done={Boolean(book)}
-                    aside={book ? <Pill tone="blue">{wholeBook ? `책 전체 ${pagesSelected}쪽` : `${pagesSelected}쪽 선택`}</Pill> : null}
+                    aside={
+                        book ? (
+                            <Pill tone="blue">
+                                {wholeBook ? `책 전체 ${pagesSelected}쪽` : `${pagesSelected}쪽 선택`}
+                            </Pill>
+                        ) : null
+                    }
                 >
                     {!book ? (
                         <p className="text-[14.5px] text-ink-3">교과서 미선택</p>
@@ -636,10 +679,22 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
                                     tops.length > 0 && "mt-3 border-t border-rule pt-3.5",
                                 )}
                             >
-                                <span className="font-semibold">{tops.length > 0 ? "쪽으로 더하기" : "쪽 범위"}</span>
-                                <PageInput value={pageFrom} onChange={setPageFrom} max={book.pageCount} label="시작 쪽" />
+                                <span className="font-semibold">
+                                    {tops.length > 0 ? "쪽으로 더하기" : "쪽 범위"}
+                                </span>
+                                <PageInput
+                                    value={pageFrom}
+                                    onChange={setPageFrom}
+                                    max={book.pageCount}
+                                    label="시작 쪽"
+                                />
                                 <span aria-hidden>~</span>
-                                <PageInput value={pageTo} onChange={setPageTo} max={book.pageCount} label="끝 쪽" />
+                                <PageInput
+                                    value={pageTo}
+                                    onChange={setPageTo}
+                                    max={book.pageCount}
+                                    label="끝 쪽"
+                                />
                                 <span className="text-ink-3">/ {book.pageCount}쪽</span>
                             </div>
                             {rangeHalf && (
@@ -650,144 +705,126 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
                 </StepCard>
 
                 <div className="space-y-4">
-                <StepCard
-                    n={3}
-                    title="필기와 수업 강조"
-                    dim={!book}
-                    optional
-                    done={notes.length > 0 || Boolean(emphasis.trim())}
-                    aside={notes.length > 0 ? <Pill tone="amber">사진 {notes.length}장</Pill> : null}
-                >
-                    <div
-                        onDragOver={(e) => {
-                            e.preventDefault();
-                            setNoteDrag(true);
-                        }}
-                        onDragLeave={() => setNoteDrag(false)}
-                        onDrop={(e) => {
-                            e.preventDefault();
-                            setNoteDrag(false);
-                            addNotes(Array.from(e.dataTransfer.files));
-                        }}
-                        className={cn(
-                            "flex flex-wrap items-center gap-2 rounded-lg border-2 border-dashed p-2.5 transition-colors",
-                            noteDrag ? "border-blue bg-blue-soft" : "border-rule-2",
-                        )}
+                    <StepCard
+                        n={3}
+                        title="필기와 수업 강조"
+                        dim={!book}
+                        optional
+                        done={notes.length > 0 || Boolean(emphasis.trim())}
+                        aside={notes.length > 0 ? <Pill tone="amber">사진 {notes.length}장</Pill> : null}
                     >
-                        {notes.map((n, i) => (
-                            <span key={n.id} className="relative">
-                                {/* 방금 고른 사진의 미리보기 */}
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={n.url}
-                                    alt={`필기 사진 ${i + 1}`}
-                                    className="size-16 rounded-md object-cover shadow-card"
-                                />
+                        <div
+                            onDragOver={(e) => {
+                                e.preventDefault();
+                                setNoteDrag(true);
+                            }}
+                            onDragLeave={() => setNoteDrag(false)}
+                            onDrop={(e) => {
+                                e.preventDefault();
+                                setNoteDrag(false);
+                                addNotes(Array.from(e.dataTransfer.files));
+                            }}
+                            className={cn(
+                                "flex flex-wrap items-center gap-2 rounded-lg border-2 border-dashed p-2.5 transition-colors",
+                                noteDrag ? "border-blue bg-blue-soft" : "border-rule-2",
+                            )}
+                        >
+                            {notes.map((n, i) => (
+                                <span key={n.id} className="relative">
+                                    {/* 방금 고른 사진의 미리보기 */}
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        src={n.url}
+                                        alt={`필기 사진 ${i + 1}`}
+                                        className="size-16 rounded-md object-cover shadow-card"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => removeNote(n.id)}
+                                        aria-label={`필기 사진 ${i + 1} 빼기`}
+                                        className="press absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-ink text-paper"
+                                    >
+                                        <IconClose size={10} />
+                                    </button>
+                                </span>
+                            ))}
+                            {notes.length < MAX_NOTES && (
                                 <button
                                     type="button"
-                                    onClick={() => removeNote(n.id)}
-                                    aria-label={`필기 사진 ${i + 1} 빼기`}
-                                    className="press absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-ink text-paper"
+                                    onClick={() => noteRef.current?.click()}
+                                    className={cn(
+                                        "press flex items-center gap-2 rounded-md text-[14px] font-semibold text-blue-strong hover:bg-blue-soft",
+                                        notes.length > 0
+                                            ? "size-16 flex-col justify-center gap-1 bg-blue-wash text-[12.5px]"
+                                            : "h-16 flex-1 justify-center",
+                                    )}
                                 >
-                                    <IconClose size={10} />
+                                    <IconImage size={notes.length > 0 ? 18 : 20} />
+                                    {notes.length > 0 ? "더 넣기" : "필기·판서 사진 넣기"}
                                 </button>
-                            </span>
-                        ))}
-                        {notes.length < MAX_NOTES && (
-                            <button
-                                type="button"
-                                onClick={() => noteRef.current?.click()}
-                                className={cn(
-                                    "press flex items-center gap-2 rounded-md text-[14px] font-semibold text-blue-strong hover:bg-blue-soft",
-                                    notes.length > 0 ? "size-16 flex-col justify-center gap-1 bg-blue-wash text-[12.5px]" : "h-16 flex-1 justify-center",
-                                )}
-                            >
-                                <IconImage size={notes.length > 0 ? 18 : 20} />
-                                {notes.length > 0 ? "더 넣기" : "필기·판서 사진 넣기"}
-                            </button>
+                            )}
+                        </div>
+                        {noteError && (
+                            <p role="alert" className="mt-1 text-[13px] font-medium text-red">
+                                {noteError}
+                            </p>
                         )}
-                    </div>
-                    {noteError && (
-                        <p role="alert" className="mt-1 text-[13px] font-medium text-red">
-                            {noteError}
-                        </p>
-                    )}
-                    <input
-                        ref={noteRef}
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        className="sr-only"
-                        tabIndex={-1}
-                        aria-label="필기 사진"
-                        onChange={(e) => {
-                            addNotes(Array.from(e.target.files ?? []));
-                            e.target.value = "";
-                        }}
-                    />
-                    <textarea
-                        value={emphasis}
-                        onChange={(e) => setEmphasis(e.target.value.slice(0, 1000))}
-                        rows={2}
-                        aria-label="수업에서 강조한 내용"
-                        placeholder="수업에서 강조한 내용"
-                        className="mt-3 block w-full resize-y rounded-md border border-transparent bg-canvas px-3.5 py-3 text-[15px] leading-[1.6] placeholder:text-ink-3 focus-visible:border-blue focus-visible:bg-paper"
-                    />
-                </StepCard>
+                        <input
+                            ref={noteRef}
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            className="sr-only"
+                            tabIndex={-1}
+                            aria-label="필기 사진"
+                            onChange={(e) => {
+                                addNotes(Array.from(e.target.files ?? []));
+                                e.target.value = "";
+                            }}
+                        />
+                        <textarea
+                            value={emphasis}
+                            onChange={(e) => setEmphasis(e.target.value.slice(0, 1000))}
+                            rows={2}
+                            aria-label="수업에서 강조한 내용"
+                            placeholder="수업에서 강조한 내용"
+                            className="mt-3 block w-full resize-y rounded-md border border-transparent bg-canvas px-3.5 py-3 text-[15px] leading-[1.6] placeholder:text-ink-3 focus-visible:border-blue focus-visible:bg-paper"
+                        />
+                    </StepCard>
 
-                <StepCard n={4} title="문제 수와 난이도" dim={!book} done={false}>
-                    {making ? (
-                        <div className="rounded-xl bg-blue-wash px-5 py-5" role="status" aria-live="polite">
-                            <p className="text-[17px] font-bold tracking-[-0.02em]">문제 {count}개를 만들고 있어요</p>
-                            <div className="sweep mt-3 h-1.5 rounded-full" />
-                            <div className="mt-3 flex items-center justify-between gap-3">
-                                <p className="text-[14px] text-ink-2">{HINTS[hint]}</p>
-                                <Button
-                                    variant="quiet"
-                                    size="sm"
-                                    onClick={() => {
-                                        makeAbort.current?.abort();
-                                        setMaking(false);
-                                    }}
-                                >
-                                    취소
-                                </Button>
+                    <StepCard n={4} title="문제 수와 난이도" dim={!book} done={false}>
+                        <div className="space-y-3">
+                            <Stepper
+                                value={count}
+                                min={1}
+                                max={10}
+                                onChange={setCount}
+                                label="문제 수"
+                                unit="문제"
+                            />
+                            <div role="group" aria-label="난이도" className="flex flex-wrap gap-1.5">
+                                {LEVELS.map((l) => (
+                                    <button
+                                        key={l.value}
+                                        type="button"
+                                        aria-pressed={level === l.value}
+                                        onClick={() => setLevel(l.value)}
+                                        className={cn(
+                                            "press h-9 rounded-full px-3 text-[13.5px] font-semibold",
+                                            level === l.value
+                                                ? "bg-blue text-paper"
+                                                : "bg-canvas text-ink-2 hover:bg-rule hover:text-ink",
+                                        )}
+                                    >
+                                        {l.label}
+                                    </button>
+                                ))}
                             </div>
                         </div>
-                    ) : (
-                        <>
-                            <div className="space-y-3">
-                                <Stepper value={count} min={1} max={10} onChange={setCount} label="문제 수" unit="문제" />
-                                <div role="group" aria-label="난이도" className="flex flex-wrap gap-1.5">
-                                    {LEVELS.map((l) => (
-                                        <button
-                                            key={l.value}
-                                            type="button"
-                                            aria-pressed={level === l.value}
-                                            onClick={() => setLevel(l.value)}
-                                            className={cn(
-                                                "press h-9 rounded-full px-3 text-[13.5px] font-semibold",
-                                                level === l.value
-                                                    ? "bg-blue text-paper"
-                                                    : "bg-canvas text-ink-2 hover:bg-rule hover:text-ink",
-                                            )}
-                                        >
-                                            {l.label}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                            <Button size="lg" className="mt-4 w-full" disabled={!book || rangeHalf} onClick={make}>
-                                문제 {count}개 만들기
-                            </Button>
-                            {makeError && (
-                                <p role="alert" className="mt-3 rounded-md bg-red-soft px-3.5 py-2.5 text-[14px] font-medium text-red">
-                                    {makeError}
-                                </p>
-                            )}
-                        </>
-                    )}
-                </StepCard>
+                        <Button size="lg" className="mt-4 w-full" disabled={!book || rangeHalf} onClick={make}>
+                            문제 {count}개 만들기
+                        </Button>
+                    </StepCard>
                 </div>
             </div>
             {/* 좁은 화면에서는 번호 붙은 단계가 끊기지 않게 맨 아래에 둔다. */}
@@ -884,9 +921,18 @@ function UnitRow({
                     checked || mixed ? "border-blue bg-blue text-paper" : "border-rule-2 bg-paper",
                 )}
             >
-                {checked ? <IconCheck size={13} /> : mixed ? <span className="h-0.5 w-2.5 rounded-full bg-paper" /> : null}
+                {checked ? (
+                    <IconCheck size={13} />
+                ) : mixed ? (
+                    <span className="h-0.5 w-2.5 rounded-full bg-paper" />
+                ) : null}
             </span>
-            <span className={cn("min-w-0 flex-1 truncate text-[15px]", bold ? "font-bold" : "font-medium text-ink-2")}>
+            <span
+                className={cn(
+                    "min-w-0 flex-1 truncate text-[15px]",
+                    bold ? "font-bold" : "font-medium text-ink-2",
+                )}
+            >
                 {unit.title}
             </span>
             <span className="shrink-0 text-[13px] tabular-nums text-ink-3">

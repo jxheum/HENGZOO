@@ -122,7 +122,7 @@ export async function tocFromClaude(pages: TextbookPage[], printedOffset: number
     if (cps.length) parts.push("## 차례로 보이는 쪽\n" + cps.map((p) => `<page pdf="${p.pdfPage}">\n${p.lines.map((l) => l.text).join("\n")}\n</page>`).join("\n"));
     if (heads.length) parts.push("## 제목 같은 줄\n" + heads.join("\n"));
     const { output } = await structured({
-        label: "book-toc",
+        task: "toc", label: "book-toc",
         system: SYSTEM,
         schema: TocOut,
         effort: "low",

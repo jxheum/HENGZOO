@@ -1,5 +1,6 @@
 "use client";
 
+import {LibraryTabs} from "@/components/bank/LibraryTabs";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Camera, FileText, Folder, FolderPlus, PenLine, Search, Star, Trash2, X, BookOpen } from "lucide-react";
@@ -33,7 +34,7 @@ interface Row {
 
 function useRows() {
     const { items } = useProblems();
-    const sets = useSets().sets;
+    const sets = useSets().sets.filter(s=>!s.practice);
     const ranges = new Map(sets.flatMap((s) => s.problemIds.map((id) => [id, s.rangeLabel] as const)));
     const bank = useBank();
     const meta = useBankMeta();
@@ -118,10 +119,9 @@ export default function History() {
         <>
             <AppHeader current="history" />
             <main className="desk-main">
+                <LibraryTabs tab="history"/>
                 <div className="toolbar">
-                    <h1>
-                        문제은행 <small>{rows.length}</small>
-                    </h1>
+                    <h2 className="text-lg font-bold">문제은행 · {rows.length}문항</h2>
                     <button className="control primary" onClick={() => edit()}>
                         <FolderPlus size={17} />새 폴더
                     </button>
