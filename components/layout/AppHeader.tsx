@@ -1,6 +1,5 @@
 "use client";
 
-import {usePendingBatch} from "@/lib/client/batches";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FileStack, Library, PenLine, Settings2, HardDrive } from "lucide-react";
@@ -32,7 +31,6 @@ const nav = [
 
 export function AppHeader({ current }: { current: (typeof nav)[number][0]; widthClass?: string }) {
     const [failed, setFailed] = useState(false);
-    const pending=usePendingBatch();
     const count = useProblems().items.length + bankQuestionIds(useBank()).length;
     useEffect(() => {
         const report = () => setFailed(true);
@@ -51,7 +49,6 @@ export function AppHeader({ current }: { current: (typeof nav)[number][0]; width
                     </Link>
                 ))}
             </nav>
-            {pending && <Link className="control text-sm" href={"/results/"+pending.id}>출제 중 · {pending.slots.filter(s=>s.problem).length}/{pending.slots.length}</Link>}
             <span className="local-indicator">
                 <HardDrive size={15} /> 이 기기에 저장
             </span>

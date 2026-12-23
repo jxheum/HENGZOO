@@ -43,9 +43,31 @@ function subscribe(fn: () => void) {
         listeners.delete(fn);
     };
 }
+// The request and its snapshots live outside the route that started them.
+const empty: Job[] = [];
+let notices = empty;
+const dismissed = new WeakSet<AbortController>();
+
+function notify() {
+    notices = Array.from(jobs.values()).filter((job) => !dismissed.has(job.controller));
+    listeners.forEach((fn) => fn());
+}
+
+export function dismissBatch(id: string) {
+    const job = jobs.get(id);
+    if (!job || job.running || dismissed.has(job.controller)) return;
+    dismissed.add(job.controller);
+    notify();
+}
+
 function publish(job: Job) {
     jobs.set(job.id, { ...job, slots: [...job.slots] });
-    listeners.forEach((fn) => fn());
+    if (!job.running) {
+        for (const [id, old] of jobs) {
+            if (jobs.size > 8 && !old.running && id !== job.id) jobs.delete(id);
+        }
+    }
+    notify();
 }
 export function useBatch(id: string) {
     return useSyncExternalStore(
@@ -54,11 +76,11 @@ export function useBatch(id: string) {
         () => undefined,
     );
 }
-export function usePendingBatch() {
+export function useBatchNotices() {
     return useSyncExternalStore(
         subscribe,
-        () => Array.from(jobs.values()).find((j) => j.running),
-        () => undefined,
+        () => notices,
+        () => empty,
     );
 }
 export function useStartBatch() {
@@ -209,6 +231,5 @@ async function run(job: Job, input: Input, autoAnalyze = false) {
                 : { ...s, error: signal.aborted ? "출제를 취소했어요." : "출제 도중 연결이 끊겼어요." },
         );
         publish(job);
-        for (const [id, old] of jobs) if (jobs.size > 8 && !old.running && id !== job.id) jobs.delete(id);
     }
 }

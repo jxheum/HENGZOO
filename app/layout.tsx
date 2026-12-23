@@ -1,3 +1,4 @@
+import { GenerationDock } from "@/components/layout/GenerationDock";
 import type { Metadata, Viewport } from "next";
 import "@fontsource/noto-serif-kr/400.css";
 import "@fontsource/noto-serif-kr/600.css";
@@ -34,7 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     apply();
                 })();
             `}}/></head>
-            <body>{children}</body>
+            <body>
+                {children}
+                <GenerationDock />
+            </body>
         </html>
     );
 }

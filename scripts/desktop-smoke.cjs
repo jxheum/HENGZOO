@@ -149,6 +149,15 @@ async function launch() {
         await p.locator('input[aria-label="문제 사진 파일"]').setInputFiles("public/textbook/p-001.jpg");
         await button("하나 늘리기").first().click();
         await button("문제 만들기 · 총 2문항").click();
+        await p.locator(".wave").waitFor();
+        const photoUrl = p.url();
+        await p.getByRole("link", { name: "설정", exact: true }).click();
+        const notice = p.getByRole("complementary", { name: "백그라운드 출제" });
+        await notice.getByRole("link", { name: /출제 중/ }).waitFor();
+        await notice.getByRole("link", { name: /출제 완료.*2\/2문항/ }).click();
+        await p.waitForURL(photoUrl);
+        await notice.waitFor({ state: "hidden" });
+        console.log("background completion and return from settings OK");
         await p.getByText("2 / 2문항 완료").waitFor();
         await p.getByText(/선지 분석 2 \/ 2 완료/).waitFor();
         await p.goto(origin + "/?subject=elective");
@@ -159,6 +168,13 @@ async function launch() {
             .first()
             .click();
         await button("문제 5개 만들기").click();
+        await p.locator(".wave").waitFor();
+        const electiveUrl = p.url();
+        await p.getByRole("link", { name: "문제은행.ZOO 처음으로" }).click();
+        const dock = p.getByRole("complementary", { name: "백그라운드 출제" });
+        await dock.getByRole("link", { name: /출제 중/ }).click();
+        await p.waitForURL(electiveUrl);
+        await dock.waitFor({ state: "hidden" });
         await p.getByText("5 / 5문항 완료").waitFor();
         await p.getByText(/선지 분석 5 \/ 5 완료/).waitFor();
         await p.getByText("저장된 분석 보기").click();
