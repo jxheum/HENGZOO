@@ -2,6 +2,7 @@
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { downloadExam, errorText } from "@/lib/client/api";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AnalysisPicker } from "@/components/analysis/AnalysisPicker";
 import { LiveSheet } from "@/components/problem/LiveSheet";
@@ -28,6 +29,21 @@ function ResultSet({ id }: { id: string }) {
             problem: set?.examQuestions?.[key] ?? items.find((i) => i.id === key)?.problem,
             error: "삭제된 문제입니다.",
         }));
+    const [saving, setSaving] = useState("");
+    const [notice, setNotice] = useState("");
+    async function download(format: "docx" | "pdf") {
+        setSaving(format);
+        setNotice("");
+        try {
+            const problems = slots.flatMap(s => s.problem ? [items.find(i => i.id === s.problem?.id)?.problem ?? s.problem] : []);
+            const fallback = await downloadExam(id, job?.title || set?.rangeLabel || "모의고사", problems, format);
+            if (fallback) setNotice("AI 문구를 생성하지 못해 기본 필적 확인 문구를 사용했어요.");
+        } catch (error) {
+            setNotice(errorText(error));
+        } finally {
+            setSaving("");
+        }
+    }
     const complete = slots.filter((s) => s.problem).length;
     const page =
         selected ??
@@ -66,6 +82,21 @@ function ResultSet({ id }: { id: string }) {
                         {complete} / {slots.length}문항 완료
                     </span>
                 </div>
+                {!job?.running && complete > 0 && (
+                    <section className="panel mb-4 p-4" aria-label="시험지 다운로드">
+                        <div className="toolbar flex-wrap gap-3">
+                            <span>시험지 다운로드 · {complete}문항{complete < slots.length && " (완료된 문항만)"}</span>
+                            <div className="flex gap-2">
+                                {(["docx", "pdf"] as const).map(format => (
+                                    <button className="control" key={format} disabled={!!saving} onClick={() => download(format)}>
+                                        {format.toUpperCase()}{saving === format && " 만드는 중…"}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                        {notice && <p className="mt-2 text-sm" role="status">{notice}</p>}
+                    </section>
+                )}
                 <section className="panel p-6 sm:p-9">
                     {problem ? (
                         <div className="mx-auto max-w-[640px]" key={problem.id}>

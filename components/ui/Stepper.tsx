@@ -32,33 +32,45 @@ export function Stepper({
             >
                 <IconMinus size={18} />
             </button>
-            <div
-                role="spinbutton"
-                tabIndex={0}
-                aria-label={label}
-                aria-valuenow={value}
-                aria-valuemin={min}
-                aria-valuemax={max}
-                aria-valuetext={`${value}${unit ?? ""}`}
-                onKeyDown={(e) => {
-                    if (e.key === "ArrowUp" || e.key === "ArrowRight") {
-                        e.preventDefault();
-                        onChange(clamp(value + 1));
-                    } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
-                        e.preventDefault();
-                        onChange(clamp(value - 1));
-                    } else if (e.key === "Home") {
-                        e.preventDefault();
-                        onChange(min);
-                    } else if (e.key === "End") {
-                        e.preventDefault();
-                        onChange(max);
-                    }
-                }}
-                className="min-w-[6rem] rounded-md px-2 text-center tabular-nums"
-            >
-                <span className="text-[32px] font-bold leading-none tracking-tight">{value}</span>
-                {unit && <span className="ml-1 text-[15px] font-semibold text-ink-2">{unit}</span>}
+            <div className="text-center">
+                <div
+                    role="spinbutton"
+                    tabIndex={0}
+                    aria-label={label}
+                    aria-valuenow={value}
+                    aria-valuemin={min}
+                    aria-valuemax={max}
+                    aria-valuetext={`${value}${unit ?? ""}`}
+                    onKeyDown={(e) => {
+                        if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+                            e.preventDefault();
+                            onChange(clamp(value + 1));
+                        } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+                            e.preventDefault();
+                            onChange(clamp(value - 1));
+                        } else if (e.key === "Home") {
+                            e.preventDefault();
+                            onChange(min);
+                        } else if (e.key === "End") {
+                            e.preventDefault();
+                            onChange(max);
+                        }
+                    }}
+                    className="min-w-[6rem] rounded-md px-2 text-center tabular-nums"
+                >
+                    <span className="text-[32px] font-bold leading-none tracking-tight">{value}</span>
+                    {unit && <span className="ml-1 text-[15px] font-semibold text-ink-2">{unit}</span>}
+                </div>
+                {max > 1 && unit === "문제" && (
+                    <button
+                        type="button"
+                        className="mt-1 text-sm font-medium text-blue-strong disabled:text-ink-3"
+                        disabled={value >= max}
+                        onClick={() => onChange(max)}
+                    >
+                        최대 {max}개
+                    </button>
+                )}
             </div>
             <button
                 type="button"

@@ -3,7 +3,8 @@
  * 범위를 몇 조각으로 나눠 동시에 만들고(빠르고, 범위 전체에 고르게 퍼진다), 정답이 하나인지 스스로 점검하게 한다.
  */
 import { parallelQuestions, type Progress } from "../generation";
-import type { Emit } from "@/lib/generation";
+import { questionStyle } from "../question-style";
+import { MAX_COUNT, type Emit } from "@/lib/generation";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type Anthropic from "@anthropic-ai/sdk";
@@ -102,10 +103,11 @@ export async function generateBookSet(
     notes: NoteImage[],
     signal?: AbortSignal,
     emit?: Emit,
+    offset = 0,
 ): Promise<{ setId: string; problems: Problem[] }> {
     const book = readyBook(bookId);
-    const count = Math.round(Number(req.count));
-    if (!Number.isInteger(count) || count < 1 || count > 10) throw new UserError("문제 수는 1~10개로 골라 주세요.", 400);
+    const count = Number(req.count);
+    if (!Number.isInteger(count) || count < 1 || count > MAX_COUNT) throw new UserError(`문제 수는 1~${MAX_COUNT}개로 골라 주세요.`, 400);
     if (req.difficulty != null && !(Number.isInteger(req.difficulty) && req.difficulty >= 1 && req.difficulty <= 5)) {
         throw new UserError("난이도는 1~5 중에서 골라 주세요.", 400);
     }
@@ -165,7 +167,7 @@ export async function generateBookSet(
         const start = Math.floor(i * pages.length / count);
         const end = Math.ceil((i+1) * pages.length / count);
         const chunk = {pages: pages.slice(Math.max(0,start-1), end+1), count: 1};
-        const hint = `세트의 ${i+1}번. ${pages[start].pdfPage}쪽을 중심으로 ${["상황 적용","자료 분석","개념 비교","오류 찾기"][i%4]} 유형을 우선한다.`;
+        const hint = `${pages[start].pdfPage}쪽을 중심으로 출제한다. ${questionStyle(offset + i)}`;
         let it: GenItem | undefined;
         for (let attempt = 0; attempt < 2 && !it; attempt++) {
             progress.stage(attempt ? "정답 오류 수정 중" : "문항 설계 중");

@@ -41,17 +41,25 @@ export async function POST(req: Request) {
         emit({ event: "stage", data: { index: -1, label: "출제 대기 중" } });
         const ids = form?.has("references") ? form.getAll("references").map(String).filter(Boolean) : undefined;
         let prepared: ReturnType<typeof prepareReferences> | undefined;
+        // Mixed practice sets can include electives, which have their own difficulty settings.
+        let careerCount = 0;
+        const plan = items.data.map(item => {
+            const reference = source ?? (item.reference ? parseProblem(item.reference) : undefined);
+            const src = reference?.source;
+            const bookId = src && src.type !== "kice" ? src.bookId : undefined;
+            return { reference, bookId, careerIndex: reference === null || bookId ? undefined : careerCount++ };
+        });
         await parallelQuestions(
             items.data.length,
             async (index, progress) => {
                 const item = items.data[index];
-                const reference = source ?? (item.reference ? parseProblem(item.reference) : undefined);
+                const { reference, bookId, careerIndex } = plan[index];
                 if (reference === null) throw new UserError("참고 문항을 읽을 수 없어요.");
                 const src = reference?.source;
-                if (reference && src && src.type !== "kice" && src.bookId) {
+                if (reference && src && bookId) {
                     progress.stage("선택과목 변형 문항 작성 중");
                     const { problems } = await generateBookSet(
-                        src.bookId,
+                        bookId,
                         {
                             count: 1,
                             unitIds: src.type === "generated" && src.unitId ? [src.unitId] : undefined,
@@ -64,6 +72,7 @@ export async function POST(req: Request) {
                         (ev) => {
                             if (ev.event === "draft") emit({ event: "draft", data: { ...ev.data, index } });
                         },
+                        index,
                     );
                     return problems[0];
                 }
@@ -73,6 +82,7 @@ export async function POST(req: Request) {
                     unitId: item.unitId,
                     reference,
                     index,
+                    careerIndex,
                     progress,
                     signal,
                 });

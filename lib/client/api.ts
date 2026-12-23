@@ -425,3 +425,21 @@ export function errorText(err: unknown, fallback = "문제가 생겼어요. 다�
 export function isAbort(err: unknown): boolean {
     return err instanceof DOMException && err.name === "AbortError";
 }
+
+export async function downloadExam(id: string, title: string, problems: Problem[], format: "docx" | "pdf") {
+    const key = "exam-phrase:" + id;
+    const res = await request("/api/exam", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            problems: problems.map(({stem, materials, choices, points}) => ({stem, materials, choices, points})),
+            format,
+            phrase: localStorage.getItem(key) ?? undefined,
+        }),
+    });
+    const phrase = decodeURIComponent(res.headers.get("X-Exam-Phrase") ?? "");
+    const fallback = res.headers.get("X-Exam-Fallback") === "1";
+    saveBlob(await res.blob(), title.replace(/[\\/:*?"<>|]/g, "_").slice(0, 60) + "." + format);
+    if (phrase) localStorage.setItem(key, phrase);
+    return fallback;
+}

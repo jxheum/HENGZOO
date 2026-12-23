@@ -10,6 +10,7 @@ files:
   - .next/**/*
   - "!.next/{dev,cache,standalone}/**/*"
   - public/**/*
+  - data/exam.docx
   - data/{clusters.json,exams/**,laws/**,textbook/**,raw/exams/**}
   - 천재_고등_성공적인직업생활(강상욱)_교과서.pdf
   - vendor/siwc/{LICENSE,THIRD_PARTY_NOTICES.md}

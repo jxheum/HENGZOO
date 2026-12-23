@@ -1,3 +1,4 @@
+import { MAX_COUNT } from "@/lib/generation";
 import type { Analysis, BBox, Book, Choice, Problem, TextbookEvidence, TocUnit } from "@/lib/types";
 import { BOOK_LINES } from "./bookLines";
 import { J } from "./helpers";
@@ -402,7 +403,7 @@ export const MOCK_BOOK_ANALYSES: Analysis[] = [
 
 /** 세트 id 를 받아 문제 다섯 개(또는 count 개)를 만든다. id 끝의 번호로 분석을 찾는다. */
 export function mockBookProblems(setId: string, count: number, bookId = MOCK_BOOK_ID): Problem[] {
-    return Array.from({ length: Math.max(1, Math.min(10, count)) }, (_, i) => {
+    return Array.from({ length: Math.max(1, Math.min(MAX_COUNT, count)) }, (_, i) => {
         const { unitId, note, ...rest } = MOCK_DRAFTS[i % MOCK_DRAFTS.length];
         return {
             ...rest,

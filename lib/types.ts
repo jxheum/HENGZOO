@@ -323,7 +323,7 @@ export interface BookGenerateRequest {
     unitIds?: string[];
     /** 범위: PDF 쪽 [시작, 끝] (양끝 포함). unitIds 와 같이 오면 합친다. */
     pageRange?: [number, number];
-    /** 만들 문제 수 (1~10). */
+    /** 만들 문제 수 (1~25). */
     count: number;
     /** 원하는 난이도 1~5. 없으면 섞어서. */
     difficulty?: Difficulty;

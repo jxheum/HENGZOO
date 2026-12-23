@@ -7,8 +7,9 @@ export type GenerationEvent =
     | { event: "failed"; data: { index: number; message: string } }
     | { event: "done"; data: null };
 export type Emit = (event: GenerationEvent) => void;
-export const MAX_COUNT = 10;
+export const MAX_COUNT = 25;
 export const AI_TASKS = {
+    handwriting: "모의고사 필적 확인 문구",
     generate: "성공적인 직업생활 출제",
     book: "선택과목 출제",
     extract: "문제 사진 인식",

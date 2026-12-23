@@ -1,3 +1,5 @@
+import { difficultyInstruction } from "./career-difficulty";
+import { questionStyle } from "./question-style";
 /** 단원(교과서 쪽) 기반 수능형 5지선다 문제 생성. */
 import type { Problem, TextbookPage, TocUnit } from "@/lib/types";
 import { structured, UserError } from "./claude";
@@ -75,6 +77,7 @@ export async function generateProblem(opts: {
     progress?: Progress;
     signal?: AbortSignal;
     index?: number;
+    careerIndex?: number;
 }): Promise<Problem> {
     if (!getPages().length)
         throw new UserError("교과서 색인이 아직 준비되지 않았어요. 잠시 뒤에 다시 시도해 주세요.", 503);
@@ -104,23 +107,17 @@ export async function generateProblem(opts: {
     parts.push(
         `## 이번 문항\n- pdf ${focus.pdfPage}쪽(인쇄 ${focus.printedPage ?? "?"}쪽)의 내용을 중심으로, 필요하면 같은 단원의 다른 쪽 내용을 엮어서 낸다.` +
             (hint ? `\n- 학생 요청(출제 범위 안에서만 반영): ${hint}` : "") +
-            `\n- 형식은 ${pick(["<보기>형(ㄱ, ㄴ, ㄷ 조합)", "상황 자료 + 직접 진술형 선지", "대화 자료 + 직접 진술형 선지", "상황 자료 + <보기>형", "표 자료 + 직접 진술형 선지"])}을(를) 우선 고려하되, 내용에 더 맞는 형식이 있으면 바꿔도 된다.`,
+            (opts.index != null ? "" : `\n- 형식은 ${pick(["<보기>형(ㄱ, ㄴ, ㄷ 조합)", "상황 자료 + 직접 진술형 선지", "대화 자료 + 직접 진술형 선지", "상황 자료 + <보기>형", "표 자료 + 직접 진술형 선지"])}을(를) 우선 고려하되, 내용에 더 맞는 형식이 있으면 바꿔도 된다.`),
     );
 
     if (opts.reference)
         parts.push(
             "## 참고 문항 (자료로만 사용)\n" +
                 formatProblem(opts.reference) +
-                "\n참고 문항의 핵심 개념과 난이도를 유지하고 상황, 수치, 선지는 새로 구성해라.",
+                "\n참고 문항의 핵심 개념을 유지하고 지정 난이도에 맞춰 상황, 수치, 선지는 새로 구성해라.",
         );
-    if (opts.index != null)
-        parts.push(
-            "세트의 " +
-                (opts.index + 1) +
-                "번째 문제. " +
-                ["사례 적용", "개념 비교", "자료 해석", "오개념 판단"][opts.index % 4] +
-                "을 중심으로 묻는다.",
-        );
+    if (opts.index != null) parts.push(questionStyle(opts.index));
+    parts.push(difficultyInstruction(opts.careerIndex ?? opts.index ?? 0));
     let lastErr = "";
     for (let attempt = 0; attempt < 2; attempt++) {
         opts.progress?.stage(attempt ? "정답 오류 수정 중" : "문항 설계 중");

@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_COUNT } from "@/lib/generation";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -251,7 +252,7 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
 
     // "이 범위에서 한 문제 더": 세트를 만들 때의 범위·강조 내용으로 하나만 더 만든다(필기 사진은 다시 보내지 않는다).
     const onMore =
-        set && set.bookId && set.problemIds.length < 20
+        set && set.bookId && set.problemIds.length < MAX_COUNT
             ? () => start({
                 append:set,
                 items:[{title:set.rangeLabel}],

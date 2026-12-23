@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_COUNT } from "@/lib/generation";
 import { useStartBatch } from "@/lib/client/batches";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -797,7 +798,7 @@ export function ElectiveFlow({ demo }: { demo?: string }) {
                             <Stepper
                                 value={count}
                                 min={1}
-                                max={10}
+                                max={MAX_COUNT}
                                 onChange={setCount}
                                 label="문제 수"
                                 unit="문제"
