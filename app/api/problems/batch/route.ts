@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { MAX_COUNT } from "@/lib/generation";
 import { prepareReferences } from "@/lib/server/career";
+import { CareerSet } from "@/lib/server/career-set";
+import { getToc } from "@/lib/server/data";
 import { generateProblem } from "@/lib/server/generate";
 import { extractProblem, EXTRACT_MAX_BYTES } from "@/lib/server/extract";
 import { generationResponse, parallelQuestions } from "@/lib/server/generation";
@@ -42,18 +44,19 @@ export async function POST(req: Request) {
         const ids = form?.has("references") ? form.getAll("references").map(String).filter(Boolean) : undefined;
         let prepared: ReturnType<typeof prepareReferences> | undefined;
         // Mixed practice sets can include electives, which have their own difficulty settings.
+        const set = new CareerSet();
         let careerCount = 0;
         const plan = items.data.map(item => {
             const reference = source ?? (item.reference ? parseProblem(item.reference) : undefined);
             const src = reference?.source;
             const bookId = src && src.type !== "kice" ? src.bookId : undefined;
-            return { reference, bookId, careerIndex: reference === null || bookId ? undefined : careerCount++ };
+            const unitId = reference === undefined ? set.chooseUnit(getToc(), item.unitId) : item.unitId;
+            return { unitId, reference, bookId, careerIndex: reference === null || bookId ? undefined : careerCount++ };
         });
         await parallelQuestions(
             items.data.length,
             async (index, progress) => {
-                const item = items.data[index];
-                const { reference, bookId, careerIndex } = plan[index];
+                const { unitId, reference, bookId, careerIndex } = plan[index];
                 if (reference === null) throw new UserError("참고 문항을 읽을 수 없어요.");
                 const src = reference?.source;
                 if (reference && src && bookId) {
@@ -79,10 +82,11 @@ export async function POST(req: Request) {
                 prepared ??= prepareReferences(ids, signal);
                 return generateProblem({
                     references: await prepared,
-                    unitId: item.unitId,
+                    unitId,
+                    set,
                     reference,
                     index,
-                    careerIndex,
+                    careerIndex: careerCount === 1 ? undefined : careerIndex,
                     progress,
                     signal,
                 });

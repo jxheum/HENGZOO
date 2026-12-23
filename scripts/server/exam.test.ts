@@ -4,6 +4,7 @@ import test from "node:test";
 import { strFromU8, unzipSync } from "fflate";
 import { POST } from "../../app/api/exam/route";
 import { MAX_COUNT } from "../../lib/generation";
+import { careerSlot } from "../../lib/server/career-difficulty";
 import { questionStyle } from "../../lib/server/question-style";
 
 const phrase = "산길을 따라 새벽빛이 번진다";
@@ -13,7 +14,7 @@ const request = (count: number) => new Request("http://localhost/api/exam", {
     body: JSON.stringify({
         format: "docx", phrase,
         problems: Array.from({length:count}, (_, i) => ({
-            stem: `문항${i + 1} <보기> & <u>밑줄</u>`, points: 2,
+            stem: `문항${i + 1} <보기> & <u>밑줄</u>`, points: careerSlot(i).points,
             materials: [{id:"m1",blocks:[{kind:"table",table:{rows:[["갑","을"]]}}]}],
             choices: [{no:1,text:"선택 가"},{no:2,text:"선택 나"}],answer:1,
         })),
@@ -41,5 +42,8 @@ test("exam download validates the count and retains the supplied template", asyn
     assert.equal(xml.match(/선택 나/g)?.length,25);
     assert.ok(xml.includes("문항25 &lt;보기&gt; &amp;"));
     assert.ok(xml.includes('<w:u w:val="single"/>'));
+    const scores = [...xml.matchAll(/\[([\d.]+)점\]/g)].map(m => Number(m[1]));
+    assert.equal(scores.length, 25);
+    assert.equal(scores.reduce((sum, n) => sum + n, 0), 50);
     assert.ok(!xml.includes("정답 및 해설"));
 });

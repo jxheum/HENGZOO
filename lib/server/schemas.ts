@@ -44,7 +44,7 @@ export const ProblemOut = z.object({
     materials: z.array(MaterialOut),
     /** 선지 다섯 개의 내용(①~⑤ 기호 없이) */
     choices: z.array(Rich),
-    points: z.number().int().nullable(),
+    points: z.number().nullable(),
 });
 export type ProblemOut = z.infer<typeof ProblemOut>;
 
@@ -57,6 +57,7 @@ export const ExtractOut = z.object({
 });
 
 export const GenerateOut = z.object({
+    concept: z.string(),
     /** 출제 의도: 어떤 교과서 내용(쪽·줄)을 묻는지 */
     plan: z.string(),
     problem: ProblemOut,

@@ -47,7 +47,7 @@ export async function toProblem(out: ProblemOut, source: ProblemSource, crop?: I
     // 발문 끝의 "[3점]" 은 points 로 옮긴다(화면이 따로 붙인다).
     let stem = cleanRich(out.stem).replace(/^\s*\d+\s*\.\s*/, "");
     let points = out.points ?? undefined;
-    const pm = /\s*\[\s*(\d)\s*점\s*\]\s*$/.exec(stem);
+    const pm = /\s*\[\s*(\d+(?:\.\d+)?)\s*점\s*\]\s*$/.exec(stem);
     if (pm) {
         stem = stem.slice(0, pm.index).trim();
         points = points ?? Number(pm[1]);

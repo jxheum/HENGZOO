@@ -1,4 +1,5 @@
-import { difficultyInstruction } from "./career-difficulty";
+import { CareerSet } from "./career-set";
+import { careerSlot, difficultyInstruction } from "./career-difficulty";
 import { questionStyle } from "./question-style";
 /** 단원(교과서 쪽) 기반 수능형 5지선다 문제 생성. */
 import type { Problem, TextbookPage, TocUnit } from "@/lib/types";
@@ -64,7 +65,8 @@ const SYSTEM = `너는 대학수학능력시험 직업탐구 영역 「성공적
 - 정답은 정확히 하나. 정답·오답 판정은 오로지 주어진 교과서 줄로 가려져야 한다(교과서 밖 지식이나 시사 상식이 필요하면 안 된다).
 - 법·제도 내용은 교과서에 서술된 범위 안에서만 묻는다. 숫자(나이, 시간, 금액)는 교과서에 나온 값만 쓴다.
 - problem.materials 의 label 은 꺾쇠 없이("보기"), 상자에 이름표가 없으면 null. 그림(image 블록)은 쓰지 않는다. 표는 table 블록.
-- problem.choices 는 선지 다섯 개의 내용만(①~⑤ 기호 없이). points 는 2 또는 3.
+- problem.choices 는 선지 다섯 개의 내용만(①~⑤ 기호 없이). points는 지정된 1.5, 2, 2.5 중 하나다.
+- concept에는 정답을 가르는 세부 개념과 판단 기준을 교과서 용어로 짧게 쓴다. 인물·상황·문항 유형은 제외한다.
 - answer 는 정답 선지 번호(1~5). 정답 번호가 늘 같은 자리에 오지 않게 한다.
 - plan 에는 어느 쪽 몇 번째 줄의 어떤 내용을 묻는지 적는다.
 - check 에는 선지 1~5 각각에 대해 정답 여부(isAnswer)와 그 근거(교과서 몇 쪽 몇 번째 줄 내용 때문인지)를 짧게 쓴다. isAnswer 가 true 인 선지는 정확히 하나여야 하고 answer 와 같아야 한다.`;
@@ -78,6 +80,7 @@ export async function generateProblem(opts: {
     signal?: AbortSignal;
     index?: number;
     careerIndex?: number;
+    set?: CareerSet;
 }): Promise<Problem> {
     if (!getPages().length)
         throw new UserError("교과서 색인이 아직 준비되지 않았어요. 잠시 뒤에 다시 시도해 주세요.", 503);
@@ -117,10 +120,12 @@ export async function generateProblem(opts: {
                 "\n참고 문항의 핵심 개념을 유지하고 지정 난이도에 맞춰 상황, 수치, 선지는 새로 구성해라.",
         );
     if (opts.index != null) parts.push(questionStyle(opts.index));
-    parts.push(difficultyInstruction(opts.careerIndex ?? opts.index ?? 0));
+    const index = opts.careerIndex;
+    const set = opts.set ?? new CareerSet();
+    parts.push(difficultyInstruction(index));
     let lastErr = "";
-    for (let attempt = 0; attempt < 2; attempt++) {
-        opts.progress?.stage(attempt ? "정답 오류 수정 중" : "문항 설계 중");
+    for (let attempt = 0; attempt < 3; attempt++) {
+        opts.progress?.stage(attempt ? "문항 검토 후 다시 작성 중" : "문항 설계 중");
         const { output } = await structured({
             task: "generate",
             signal: opts.signal,
@@ -134,7 +139,7 @@ export async function generateProblem(opts: {
                 {
                     type: "text",
                     text:
-                        parts.join("\n\n") +
+                        [...parts, set.exclusions()].join("\n\n") +
                         (lastErr ? `\n\n## 이전 시도의 문제\n${lastErr}\n다시 만들어라.` : ""),
                 },
             ],
@@ -152,8 +157,13 @@ export async function generateProblem(opts: {
         }
         const problem = await toProblem(problemOut, { type: "generated", ...(unit ? { unitId: unit.id } : {}) });
         problem.answer = output.answer;
-        if (!problem.points) problem.points = 2;
+        problem.points = careerSlot(index).points;
+        const issue = set.accept(index, problem, output.concept);
+        if (issue) {
+            lastErr = issue;
+            continue;
+        }
         return problem;
     }
-    throw new UserError("정답이 하나뿐인 문제를 만들지 못했어요. 다시 시도해 주세요.", 502);
+    throw new UserError("문항이 정답·분량·중복 검사를 통과하지 못했어요. 다시 시도해 주세요.", 502);
 }

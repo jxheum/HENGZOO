@@ -35,7 +35,6 @@ function ResultSet({ id }: { id: string }) {
         setSaving(format);
         setNotice("");
         try {
-            const problems = slots.flatMap(s => s.problem ? [items.find(i => i.id === s.problem?.id)?.problem ?? s.problem] : []);
             const fallback = await downloadExam(id, job?.title || set?.rangeLabel || "모의고사", problems, format);
             if (fallback) setNotice("AI 문구를 생성하지 못해 기본 필적 확인 문구를 사용했어요.");
         } catch (error) {
@@ -44,7 +43,11 @@ function ResultSet({ id }: { id: string }) {
             setSaving("");
         }
     }
-    const complete = slots.filter((s) => s.problem).length;
+    const problems = slots.flatMap(s => s.problem ? [items.find(i => i.id === s.problem?.id)?.problem ?? s.problem] : []);
+    const complete = problems.length;
+    const totalPoints = problems.every(p => p.points != null)
+        ? problems.reduce((sum, p) => sum + (p.points ?? 0), 0)
+        : null;
     const page =
         selected ??
         (job?.offset || null) ??
@@ -85,7 +88,11 @@ function ResultSet({ id }: { id: string }) {
                 {!job?.running && complete > 0 && (
                     <section className="panel mb-4 p-4" aria-label="시험지 다운로드">
                         <div className="toolbar flex-wrap gap-3">
-                            <span>시험지 다운로드 · {complete}문항{complete < slots.length && " (완료된 문항만)"}</span>
+                            <span>
+                                시험지 다운로드 · {complete}문항
+                                {totalPoints != null && ` · 총 ${totalPoints}점`}
+                                {complete < slots.length && " (완료된 문항만)"}
+                            </span>
                             <div className="flex gap-2">
                                 {(["docx", "pdf"] as const).map(format => (
                                     <button className="control" key={format} disabled={!!saving} onClick={() => download(format)}>
