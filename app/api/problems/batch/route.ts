@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MAX_COUNT } from "@/lib/generation";
+import { prepareReferences } from "@/lib/server/career";
 import { generateProblem } from "@/lib/server/generate";
 import { extractProblem, EXTRACT_MAX_BYTES } from "@/lib/server/extract";
 import { generationResponse, parallelQuestions } from "@/lib/server/generation";
@@ -38,6 +39,8 @@ export async function POST(req: Request) {
             ? await extractProblem(Buffer.from(await photo.arrayBuffer()), photo.type, photo.name, { signal })
             : null;
         emit({ event: "stage", data: { index: -1, label: "출제 대기 중" } });
+        const ids = form?.has("references") ? form.getAll("references").map(String).filter(Boolean) : undefined;
+        let prepared: ReturnType<typeof prepareReferences> | undefined;
         await parallelQuestions(
             items.data.length,
             async (index, progress) => {
@@ -58,10 +61,21 @@ export async function POST(req: Request) {
                         },
                         [],
                         signal,
+                        (ev) => {
+                            if (ev.event === "draft") emit({ event: "draft", data: { ...ev.data, index } });
+                        },
                     );
                     return problems[0];
                 }
-                return generateProblem({ unitId: item.unitId, reference, index, progress, signal });
+                prepared ??= prepareReferences(ids, signal);
+                return generateProblem({
+                    references: await prepared,
+                    unitId: item.unitId,
+                    reference,
+                    index,
+                    progress,
+                    signal,
+                });
             },
             signal,
             emit,

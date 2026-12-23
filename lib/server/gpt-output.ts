@@ -12,6 +12,7 @@ export async function gptOutput<S extends z.ZodType>(client: ChatGPTClient, mode
         }
         throw new Error("Unsupported input");
     });
+    opts.onDelta?.("");
     const result = await client.streamResponse({
         model, input: [{ role: "user", content }], instructions: opts.system,
         format: zodTextFormat(opts.schema, "result"), signal: opts.signal, onDelta: opts.onDelta,

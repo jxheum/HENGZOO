@@ -1,6 +1,7 @@
 import type { Problem } from "./types";
 
 export type GenerationEvent =
+    | { event: "draft"; data: { index: number; draft: Problem | null } }
     | { event: "stage"; data: { index: number; label: string } }
     | { event: "problem"; data: { index: number; problem: Problem } }
     | { event: "failed"; data: { index: number; message: string } }

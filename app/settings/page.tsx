@@ -2,9 +2,10 @@
 import { useState, useEffect } from "react";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AISettings } from "@/components/home/AISettings";
-import { backupStudy, importStudy } from "@/lib/client/storage";
+import { usePrefs, setPrefs, backupStudy, importStudy } from "@/lib/client/storage";
 
 export default function SettingsPage() {
+    const prefs = usePrefs();
     const [mode, setMode] = useState("system");
     useEffect(() => setMode(document.documentElement.dataset.mode || "system"), []);
     const [message, setMessage] = useState("");
@@ -37,6 +38,22 @@ export default function SettingsPage() {
                         ))}
                     </div>
                 </section>
+                <label className="panel toolbar mt-5 p-5 cursor-pointer">
+                    <span>
+                        <strong className="block">출제 후 선지 자동 분석</strong>
+                        <span className="text-sm text-ink-3">
+                            완성된 문항부터 최대 4개씩 병렬로 분석합니다. AI 사용량이 추가로 발생합니다.
+                        </span>
+                    </span>
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        aria-label="출제 후 선지 자동 분석"
+                        checked={!!prefs.autoAnalyze}
+                        onChange={(e) => setPrefs({ autoAnalyze: e.target.checked })}
+                        className="size-5 accent-blue"
+                    />
+                </label>
                 <AISettings />
                 <section className="panel mt-6 p-6">
                     <h2 className="mb-2 text-lg font-bold">문제 기록 옮기기</h2>

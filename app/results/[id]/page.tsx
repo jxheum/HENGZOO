@@ -3,6 +3,8 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/layout/AppHeader";
+import { AnalysisPicker } from "@/components/analysis/AnalysisPicker";
+import { LiveSheet } from "@/components/problem/LiveSheet";
 import { ProblemSheet } from "@/components/problem/ProblemSheet";
 import { useBatch, type Slot } from "@/lib/client/batches";
 import { setCurrentProblem, useProblems, useSets, useHydrated } from "@/lib/client/storage";
@@ -29,7 +31,8 @@ function ResultSet({ id }: { id: string }) {
     const complete = slots.filter((s) => s.problem).length;
     const page =
         selected ??
-        (slots[0]?.problem
+        (job?.offset || null) ??
+        (slots[0]?.problem || slots[0]?.draft
             ? 0
             : Math.max(
                   0,
@@ -83,15 +86,15 @@ function ResultSet({ id }: { id: string }) {
                                     >
                                         기출 분석 보기
                                     </Link>
-                                ) : (
+                                ) : saved?.analysis ? (
                                     <Link
                                         className="control primary"
                                         href="/analyze"
                                         onClick={() => setCurrentProblem(problem.id)}
                                     >
-                                        {saved?.analysis ? "저장된 분석 보기" : "AI로 분석하기"}
+                                        저장된 분석 보기
                                     </Link>
-                                )}
+                                ) : null}
                             </div>
                         </div>
                     ) : slot?.error ? (
@@ -102,6 +105,8 @@ function ResultSet({ id }: { id: string }) {
                                 다시 만들기
                             </Link>
                         </div>
+                    ) : slot?.draft ? (
+                        <LiveSheet problem={slot.draft} number={page + 1} stage={slot.stage} />
                     ) : slot ? (
                         <div className="empty-view" role="status">
                             <div className="wave" aria-hidden>
@@ -118,6 +123,7 @@ function ResultSet({ id }: { id: string }) {
                         <p>{hydrated ? "저장된 문제를 찾지 못했어요." : "불러오는 중…"}</p>
                     )}
                 </section>
+                {complete > 0 && <AnalysisPicker slots={slots} running={!!job?.running} />}
                 {slots.length > 1 && (
                     <nav className="pagination panel" aria-label="문제 페이지">
                         <button disabled={page === 0} aria-label="이전 문제" onClick={() => select(page - 1)}>

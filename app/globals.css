@@ -459,3 +459,7 @@ html[data-theme=dark] .marker-text {background:var(--color-marker)}
 html[data-theme=dark] .cover {background:linear-gradient(135deg,#293b55,#172338)}
 html[data-theme=dark] .text-red-700 {color:var(--color-red)}
 @media(prefers-reduced-transparency:reduce){html[data-theme=dark][data-platform] body:has(.study-sidebar) .study-sidebar{background:#141b27}}
+.live-caret {position:absolute;left:0;top:0;height:1em;width:2px;background:var(--color-blue);pointer-events:none;transition:transform 55ms ease-out;animation:live-blink .85s steps(2) infinite}
+.live-dot {width:7px;height:7px;border-radius:50%;background:currentColor;animation:live-blink 1.2s infinite}
+@keyframes live-blink {50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.live-caret,.live-dot{animation:none;transition:none}}

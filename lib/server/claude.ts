@@ -101,6 +101,7 @@ export async function structured<S extends z.ZodType>(opts: StructuredOpts<S>): 
 async function run<S extends z.ZodType>(opts: StructuredOpts<S>, ai: Anthropic, model: string, fast: boolean): Promise<{ output: z.infer<S>; usage: CallUsage }> {
 
     const t0 = Date.now();
+    opts.onDelta?.("");
     const stream = ai.beta.messages.stream(
         {
             model,

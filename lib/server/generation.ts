@@ -1,3 +1,4 @@
+import { visibleDraft } from "./draft";
 import type { Emit } from "@/lib/generation";
 import type { Problem } from "@/lib/types";
 import { encodeSSE } from "@/lib/sse";
@@ -59,19 +60,36 @@ export async function parallelQuestions(
         while (cursor < count && !signal?.aborted) {
             const index = cursor++;
             const stage = (label: string) => emit?.({ event: "stage", data: { index, label } });
-            let chars = 0,
-                last = 0;
+            let json = "",
+                last = 0,
+                sent = "";
+            function preview() {
+                const draft = visibleDraft(json);
+                if (!draft) return;
+                const next = JSON.stringify(draft);
+                if (next === sent) return;
+                sent = next;
+                emit?.({ event: "draft", data: { index, draft } });
+            }
             try {
                 stage("교과서 근거 찾는 중");
                 const problem = await build(index, {
                     stage,
                     delta(text) {
-                        chars += text.length;
-                        if (Date.now() - last < 400) return;
+                        if (!emit) return;
+                        if (!text) {
+                            if (sent) emit({ event: "draft", data: { index, draft: null } });
+                            json = sent = "";
+                            last = 0;
+                            return;
+                        }
+                        json += text;
+                        if (Date.now() - last < 48) return;
                         last = Date.now();
-                        stage("문항과 선지 작성 중 · " + chars.toLocaleString("ko-KR") + "자 수신");
+                        preview();
                     },
                 });
+                if (json) preview();
                 results[index] = problem;
                 emit?.({ event: "problem", data: { index, problem } });
             } catch (error) {

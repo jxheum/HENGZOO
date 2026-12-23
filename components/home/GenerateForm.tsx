@@ -14,7 +14,7 @@ import { IconChevron } from "@/components/ui/icons";
 type Toc = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; units: TocUnit[] };
 
 /** 단원(대단원 → 중단원, 둘 다 선택 사항)을 골라 문제를 생성한다. */
-export function GenerateForm() {
+export function GenerateForm({references}:{references?:string[]}) {
     const start = useStartBatch();
     const [toc, setToc] = useState<Toc>({ status: "loading" });
     const [attempt, setAttempt] = useState(0);
@@ -43,7 +43,7 @@ export function GenerateForm() {
             const title = units.find((u) => u.id === unitId)?.title || "전체 단원";
             return Array.from({ length: row.count }, () => ({ unitId, title }));
         });
-        start({ items, title: [...new Set(items.map((i) => i.title))].join(" · ") });
+        start({ references,items, title: [...new Set(items.map((i) => i.title))].join(" · ") });
     }
     return (
         <form

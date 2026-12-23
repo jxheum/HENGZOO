@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { setPrefs, useHydrated, usePrefs, type Prefs } from "@/lib/client/storage";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { ElectiveFlow } from "./ElectiveFlow";
+import {ReferencePicker} from "./ReferencePicker";
 import { GenerateForm } from "./GenerateForm";
 import { PhotoDrop } from "./PhotoDrop";
 import { RecentProblems } from "./RecentProblems";
@@ -25,6 +26,7 @@ const MODES: { id: Mode; label: string }[] = [
  * 마지막으로 고른 쪽을 기억한다. 주소의 ?subject=elective 가 있으면 그쪽을 먼저 연다.
  */
 export function HomeScreen({ initialMode, demo }: { initialMode?: Mode; demo?: string }) {
+    const [references,setReferences]=useState<string[]>();
     const hydrated = useHydrated();
     const prefs = usePrefs();
     const [picked, setPicked] = useState<Mode | null>(initialMode ?? null);
@@ -74,6 +76,7 @@ export function HomeScreen({ initialMode, demo }: { initialMode?: Mode; demo?: s
                     <ElectiveFlow demo={demo} />
                 ) : (
                     <>
+                        <ReferencePicker value={references} onChange={setReferences}/>
                         <div className="grid gap-4 split:grid-cols-2">
                             <section
                                 aria-labelledby="h-photo"
@@ -83,7 +86,7 @@ export function HomeScreen({ initialMode, demo }: { initialMode?: Mode; demo?: s
                                     <Images size={20} className="mr-2 inline text-blue" />
                                     사진으로 올리기
                                 </h2>
-                                <PhotoDrop />
+                                <PhotoDrop references={references} />
                             </section>
                             <section
                                 aria-labelledby="h-generate"
@@ -93,7 +96,7 @@ export function HomeScreen({ initialMode, demo }: { initialMode?: Mode; demo?: s
                                     <PenLine size={20} className="mr-2 inline text-blue" />
                                     단원으로 만들기
                                 </h2>
-                                <GenerateForm />
+                                <GenerateForm references={references} />
                             </section>
                         </div>
                     </>

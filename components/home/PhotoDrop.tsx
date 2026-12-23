@@ -17,12 +17,14 @@ import { IconCamera, IconImage } from "@/components/ui/icons";
  * 사진에서 문제를 읽어 오면 분석 화면으로 넘어간다.
  */
 export function PhotoDrop({
+    references,
     bookId,
     meta,
     scope = "window",
     compact,
 }: {
     /** 선택과목: 이 교과서를 근거로 분석한다. */
+    references?:string[];
     bookId?: string;
     meta?: ProblemMeta;
     /** window: 창 어디에 놓아도, 붙여넣어도 받는다. self: 이 상자에 놓은 것만 받는다(다른 놓는 곳과 같이 쓸 때). */
@@ -257,7 +259,7 @@ export function PhotoDrop({
                             if (photo)
                                 start({
                                     title: "사진 기반 변형 문제",
-                                    photo,
+                                    photo,references,
                                     items: Array.from({ length: count }, () => ({ title: "사진 기반 변형 문제" })),
                                 });
                         }}

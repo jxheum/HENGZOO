@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ensureAnalysis, getAnalysisRun, watchAnalysis } from "@/lib/client/analysisRunner";
-import { errorText, generateFromBook, getBankQuestions, isAbort, isMock } from "@/lib/client/api";
+import {useStartBatch} from "@/lib/client/batches";
+import { errorText, getBankQuestions, isAbort, isMock } from "@/lib/client/api";
 import { circled, problemBookId, problemTitle, snippet } from "@/lib/client/format";
 import {
-    appendToSet,
     putProblemSet,
     setCurrentProblem,
     useBank,
@@ -163,7 +163,7 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
     const sets = useSets();
     const current = problems.items.find((i) => i.id === problems.currentId) ?? null;
     const [, bump] = useState(0);
-    const [more, setMore] = useState<{ busy: boolean; error: string | null }>({ busy: false, error: null });
+    const start=useStartBatch();
 
     // 시연용 바로가기(mock 모드에서만): ?demo=ds&n=2 → 예시 자료구조 세트를 분석까지 넣어 두고 n번째 문제를 연다.
     const [demoReady, setDemoReady] = useState(!demo);
@@ -252,16 +252,13 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
     // "이 범위에서 한 문제 더": 세트를 만들 때의 범위·강조 내용으로 하나만 더 만든다(필기 사진은 다시 보내지 않는다).
     const onMore =
         set && set.bookId && set.problemIds.length < 20
-            ? async () => {
-                  setMore({ busy: true, error: null });
-                  try {
-                      const { problems: made } = await generateFromBook(set.bookId, { ...set.request, count: 1 });
-                      appendToSet(set.id, made[0]);
-                      setMore({ busy: false, error: null });
-                  } catch (err) {
-                      setMore({ busy: false, error: errorText(err, "문제를 만들지 못했어요. 다시 시도해 주세요.") });
-                  }
-              }
+            ? () => start({
+                append:set,
+                items:[{title:set.rangeLabel}],
+                title:set.rangeLabel,
+                book:{id:set.bookId,title:set.bookTitle,subject:set.subject},
+                request:{...set.request,count:1}
+            })
             : undefined;
 
     return (
@@ -275,7 +272,7 @@ function UserAnalyze({ demo, demoIndex }: { demo?: string; demoIndex?: number })
             pendingKind={current.analysis ? undefined : error ? "error" : "progress"}
             nav={nav}
             fromLabel={`${title} 「${snippet(current.problem.stem, 24)}」`}
-            book={bookId ? { onMore, moreBusy: more.busy, moreError: more.error } : undefined}
+            book={bookId ? { onMore } : undefined}
         />
     );
 }
@@ -352,7 +349,7 @@ function Workspace({
     nav?: { index: number; total: number; prev: NavTarget | null; next: NavTarget | null } | null;
     fromLabel: string;
     /** 선택과목(올린 교과서) 문제일 때만. 기출 받기 대신 "한 문제 더" 를 낸다. */
-    book?: { onMore?: () => void; moreBusy: boolean; moreError: string | null };
+    book?: { onMore?: () => void };
 }) {
     const [selection, setSelection] = useState<Selection | null>(null);
     const [visited, setVisited] = useState<Set<string>>(() => new Set());
@@ -574,7 +571,6 @@ function Workspace({
                             <Button
                                 size="sm"
                                 className="h-10 rounded-full px-4 text-[14.5px]"
-                                busy={book.moreBusy}
                                 onClick={book.onMore}
                             >
                                 <span className="max-sm:hidden">이 범위에서</span>한 문제 더
@@ -603,14 +599,6 @@ function Workspace({
             }
         >
             <div className="relative flex min-h-0 flex-1">
-                {book?.moreError && (
-                    <p
-                        role="alert"
-                        className="absolute right-4 top-3 z-30 max-w-[340px] rounded-lg bg-red-soft px-4 py-3 text-[14px] font-medium text-red shadow-card"
-                    >
-                        {book.moreError}
-                    </p>
-                )}
                 {/* 왼쪽: 문제 */}
                 <main
                     ref={mainRef}

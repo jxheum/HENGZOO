@@ -474,6 +474,7 @@ export function removeSet(setId: string): void {
 // ───────────────────────── 시작 화면에서 고른 것 ─────────────────────────
 
 export interface Prefs {
+    autoAnalyze?: boolean;
     version: 1;
     /** career: 성공적인 직업생활, elective: 선택과목 */
     mode: "career" | "elective";
