@@ -1,0 +1,108 @@
+{
+  "original": {
+    "stem": "다음 대화 장면에서 교사의 답변에 포함되는 직업의 요건으로 적절한 것만을 <보기>에서 고른 것은?",
+    "materials": [
+      {
+        "id": "m1",
+        "blocks": [
+          {
+            "kind": "dialog",
+            "lines": [
+              {"speaker": "교사", "text": "오늘은 직업의 특징에 대해 학습해 봅시다. 여러분은 직업이 무엇이라고 생각하나요?"},
+              {"speaker": "학생", "text": "자기가 원해서 하는 활동은 모두 직업이 아닌가요?"},
+              {"speaker": "교사", "text": "아니에요. 본인이 원해서 하는 활동이라도 직업이 되기 위해서 만족해야 하는 요건들이 있어요. 그러한 요건으로는 …"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "label": "보기",
+        "blocks": [
+          {
+            "kind": "items",
+            "items": [
+              {"label": "ㄱ", "text": "주기적으로 행해지는 것"},
+              {"label": "ㄴ", "text": "사회 공동체적인 맥락에서 의미 있는 것"},
+              {"label": "ㄷ", "text": "법적 테두리 안에서 행해지는 비윤리적인 것"},
+              {"label": "ㄹ", "text": "노동이 전제되지 않는 자연 발생적인 이득을 얻는 것"}
+            ]
+          }
+        ]
+      }
+    ],
+    "choices": [
+      {"no": 1, "text": "ㄱ, ㄴ"},
+      {"no": 2, "text": "ㄱ, ㄷ"},
+      {"no": 3, "text": "ㄴ, ㄷ"},
+      {"no": 4, "text": "ㄴ, ㄹ"},
+      {"no": 5, "text": "ㄷ, ㄹ"}
+    ]
+  },
+  "issues": [],
+  "analysis": {
+    "focus": "직업이 되기 위한 네 가지 요건(계속성, 사회성, 경제성, 윤리성)의 뜻을 알고 <보기>의 진술과 맞춰 봐야 한다.",
+    "concepts": [
+      {
+        "id": "c1",
+        "term": "계속성",
+        "definition": "매일, 매주, 매월처럼 주기적으로 하거나, 주기가 없어도 계속해서 하는 활동이어야 직업이 된다.",
+        "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 16, "lineEnd": 20, "quote": "계속성 매일, 매주, 매월 등 주기적으로 행하거나, 주기가 없어도 계속적으로 행하는 것"}]
+      },
+      {
+        "id": "c2",
+        "term": "사회성",
+        "definition": "사회 공동체적인 관점에서 사회 발전에 기여하는 활동이어야 직업이 된다.",
+        "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 21, "lineEnd": 24, "quote": "사회성 사회 공동체적인 관점에서 사회 발전에 기여함."}]
+      },
+      {
+        "id": "c3",
+        "term": "경제성",
+        "definition": "수입과 노동력을 주고받는 경제적 거래 관계가 성립해야 직업이 된다. 노동 없이 생기는 이득은 해당하지 않는다.",
+        "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 26, "lineEnd": 30, "quote": "경제성 수입과 노동력의 교환이라는 경제적인 거래 관계가 성립하는 활동"}]
+      },
+      {
+        "id": "c4",
+        "term": "윤리성",
+        "definition": "비윤리적이거나 반사회적인 활동은 직업으로 인정되지 않는다.",
+        "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 31, "lineEnd": 34, "quote": "윤리성 비윤리적이거나 반사회적인 활동은 인정되지 않음."}]
+      }
+    ],
+    "choices": {
+      "1": {"verdict": "true", "summary": "정답: ㄱ(계속성), ㄴ(사회성)이 직업의 요건이다.", "explanation": "주기적으로 행해지는 것은 계속성, 사회 공동체적인 맥락에서 의미 있는 것은 사회성에 해당한다. ㄷ은 윤리성, ㄹ은 경제성에 어긋난다.", "evidence": []},
+      "2": {"verdict": "false", "summary": "오답: ㄷ은 윤리성에 어긋난다.", "explanation": "법적 테두리 안이라도 비윤리적인 활동은 직업으로 인정되지 않으므로 ㄷ은 직업의 요건이 아니다.", "evidence": []},
+      "3": {"verdict": "false", "summary": "오답: ㄷ은 요건이 아니고 ㄱ이 빠졌다.", "explanation": "ㄷ은 윤리성에 어긋나는 진술이다. 계속성을 말하는 ㄱ이 빠져 있다.", "evidence": []},
+      "4": {"verdict": "false", "summary": "오답: ㄹ은 경제성에 어긋난다.", "explanation": "직업은 수입과 노동력의 교환이 이루어지는 활동이어야 한다. 노동이 전제되지 않는 자연 발생적 이득은 직업의 요건이 아니다.", "evidence": []},
+      "5": {"verdict": "false", "summary": "오답: ㄷ, ㄹ 모두 요건이 아니다.", "explanation": "ㄷ은 윤리성, ㄹ은 경제성에 어긋나는 진술로, 둘 다 직업의 요건과 반대이다.", "evidence": []}
+    },
+    "items": [
+      {
+        "materialId": "m2", "label": "ㄱ",
+        "judgement": {"verdict": "true", "summary": "옳음: 계속성에 해당한다.", "explanation": "직업은 매일, 매주, 매월처럼 주기적으로 하거나 주기가 없어도 계속해서 하는 활동이어야 한다.", "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 16, "lineEnd": 20, "quote": "계속성 매일, 매주, 매월 등 주기적으로 행하거나, 주기가 없어도 계속적으로 행하는 것"}]}
+      },
+      {
+        "materialId": "m2", "label": "ㄴ",
+        "judgement": {"verdict": "true", "summary": "옳음: 사회성에 해당한다.", "explanation": "직업은 사회 공동체적인 관점에서 사회 발전에 기여하는 활동이어야 한다.", "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 21, "lineEnd": 24, "quote": "사회성 사회 공동체적인 관점에서 사회 발전에 기여함."}]}
+      },
+      {
+        "materialId": "m2", "label": "ㄷ",
+        "judgement": {"verdict": "false", "summary": "틀림: 비윤리적인 활동은 직업이 아니다.", "explanation": "윤리성 요건에 따라 비윤리적이거나 반사회적인 활동은 직업으로 인정되지 않는다. 법적 테두리 안에서 행해지더라도 마찬가지이다.", "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 31, "lineEnd": 34, "quote": "윤리성 비윤리적이거나 반사회적인 활동은 인정되지 않음."}]}
+      },
+      {
+        "materialId": "m2", "label": "ㄹ",
+        "judgement": {"verdict": "false", "summary": "틀림: 직업은 노동과 수입의 교환이어야 한다.", "explanation": "경제성 요건에 따라 직업은 수입과 노동력의 교환이라는 거래 관계가 성립해야 한다. 노동 없이 얻는 이자, 배당금 같은 수입은 직업으로 보지 않는다.", "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 26, "lineEnd": 30, "quote": "경제성 수입과 노동력의 교환이라는 경제적인 거래 관계가 성립하는 활동"}, {"type": "textbook", "pdfPage": 12, "lineStart": 50, "lineEnd": 50, "quote": "•이자, 주식 배당, 임대료(전세금, 월세금) 등과 같은 자산 수입이 있는 경우"}]}
+      }
+    ],
+    "materials": [
+      {"materialId": "m1", "summary": "교사가 원해서 하는 활동이라도 직업이 되려면 요건을 갖춰야 한다고 설명하는 장면이다.", "points": ["교사가 말하려는 것은 직업의 요건(계속성, 사회성, 경제성, 윤리성)이다.", "<보기>의 각 진술이 네 요건 중 어느 것과 맞는지, 아니면 반대인지 따진다."], "evidence": [{"type": "textbook", "pdfPage": 11, "lineStart": 13, "lineEnd": 15, "quote": "직업은 사회 구성원이 생계를 유지하기 위하여 자신의 적성과 능력에 따라 일정 기간 지속해서 종사하며 보수를 받는 일을 말한다. 직업의 의미를 갖게 되려면 다음과 같은 요건이 필요하다."}]},
+      {"materialId": "m2", "summary": "직업의 요건 후보 네 가지이다.", "points": ["ㄱ은 계속성, ㄴ은 사회성을 풀어 쓴 말이다.", "ㄷ은 ‘비윤리적’, ㄹ은 ‘노동이 전제되지 않는’이라는 말에 주목한다."], "evidence": []}
+    ],
+    "answer": 1,
+    "answerReason": "주기적으로 행해지는 것(계속성)과 사회 공동체적 맥락에서 의미 있는 것(사회성)만 직업의 요건에 해당한다.",
+    "clusterIds": [],
+    "difficulty": 1,
+    "difficultyReason": "직업의 요건 네 가지를 그대로 묻는 개념 확인 문제이다."
+  },
+  "unitIds": ["1-1-1"],
+  "tags": ["직업의 요건", "계속성", "사회성", "경제성", "윤리성", "개념 확인형"]
+}

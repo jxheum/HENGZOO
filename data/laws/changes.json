@@ -1,0 +1,565 @@
+{
+ "note": "2021-01-01 이후 시행된 개정 중 시험 내용(숫자·기간·나이·금액·기관/제도 이름·대상)을 바꾼 것. verified 는 국가법령정보센터의 연혁 본문(직전 버전↔시행일 버전) 또는 제정·개정문(부칙)과 기계 대조를 통과한 것만. before/after 는 조문 원문 조각. 기준일 2026-11-23. 앞으로 시행될 개정은 upcoming.json 참고.",
+ "verified": [
+  {
+   "lawId": "labor-standards-act",
+   "article": "제17조제2항",
+   "effectiveDate": "2021-01-05",
+   "before": "명시된 서면을 근로자에게 교부하여야 한다",
+   "after": "명시된 서면(「전자문서 및 전자거래 기본법」 제2조제1호에 따른 전자문서를 포함한다)을 근로자에게 교부하여야 한다",
+   "topic": "근로조건 명시 서면에 전자문서 포함",
+   "sourceNote": "법률 제17862호, 2021. 1. 5., 일부개정, 시행 2021-01-05. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228171&efYd=20210105&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제51조의2",
+   "effectiveDate": "2021-04-06",
+   "before": "(해당 규정 없음)",
+   "after": "3개월을 초과하고 6개월 이내의 단위기간을 평균하여",
+   "topic": "3개월 초과 6개월 이내 탄력적 근로시간제 신설",
+   "sourceNote": "법률 제17862호, 2021. 1. 5., 일부개정, 시행 2021-04-06. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228171&efYd=20210406&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제52조",
+   "effectiveDate": "2021-04-06",
+   "before": "1개월 이내의 정산기간을 평균하여",
+   "after": "1개월(신상품 또는 신기술의 연구개발 업무의 경우에는 3개월로 한다) 이내의 정산기간을 평균하여",
+   "topic": "선택적 근로시간제 정산기간(연구개발 3개월)",
+   "sourceNote": "법률 제17862호, 2021. 1. 5., 일부개정, 시행 2021-04-06. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228171&efYd=20210406&ancYnChk=0)"
+  },
+  {
+   "lawId": "national-technical-qualifications-act",
+   "article": "제20조",
+   "effectiveDate": "2021-05-18",
+   "before": "한국직업능력개발원의 원장",
+   "after": "한국직업능력연구원의 원장",
+   "topic": "기관명 한국직업능력개발원 → 한국직업능력연구원",
+   "sourceNote": "법률 제18189호, 2021. 5. 18., 타법개정, 시행 2021-05-18. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232247&efYd=20210518&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제2조제1항제7호(1주 = 휴일 포함 7일, 주 최대 52시간)",
+   "effectiveDate": "2021-07-01",
+   "before": "(부칙상 적용 전)",
+   "after": "주 52시간제 5명 이상 50명 미만 사업장 적용",
+   "topic": "주 52시간제 5명 이상 50명 미만 사업장 적용",
+   "sourceNote": "법률 제15513호, 2018. 3. 20., 일부개정 제정·개정문(부칙)에서 확인: “3. 상시 5명 이상 50명 미만의 근로자를 사용하는 사업 또는 사업장: 2021년 7월 1일” (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=202870&efYd=20210701&ancYnChk=0)"
+  },
+  {
+   "lawId": "trade-union-act",
+   "article": "제32조",
+   "effectiveDate": "2021-07-06",
+   "before": "단체협약에는 2년을 초과하는 유효기간을 정할 수 없다",
+   "after": "단체협약의 유효기간은 3년을 초과하지 않는 범위에서 노사가 합의하여 정할 수 있다",
+   "topic": "단체협약 유효기간 상한 2년→3년",
+   "sourceNote": "법률 제17864호, 2021. 1. 5., 일부개정, 시행 2021-07-06. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228175&efYd=20210706&ancYnChk=0)"
+  },
+  {
+   "lawId": "trade-union-act",
+   "article": "제5조제2항·제3항",
+   "effectiveDate": "2021-07-06",
+   "before": "(해당 규정 없음)",
+   "after": "종사근로자인 조합원이 해고되어 노동위원회에 부당노동행위의 구제신청을 한 경우에는 중앙노동위원회의 재심판정이 있을 때까지는 종사근로자로 본다",
+   "topic": "해고자·실업자 등 비종사근로자의 노조 가입·활동 허용(종사근로자 개념)",
+   "sourceNote": "법률 제17864호, 2021. 1. 5., 일부개정, 시행 2021-07-06. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228175&efYd=20210706&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제7조제2항",
+   "effectiveDate": "2021-08-19",
+   "before": "사업주는 여성 근로자를 모집ㆍ채용할 때",
+   "after": "사업주는 근로자를 모집ㆍ채용할 때",
+   "topic": "모집·채용 시 직무와 무관한 신체조건·미혼 조건 요구 금지 대상을 여성→모든 근로자로",
+   "sourceNote": "법률 제18178호, 2021. 5. 18., 일부개정, 시행 2021-08-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232225&efYd=20210819&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제76조의3제2항",
+   "effectiveDate": "2021-10-14",
+   "before": "지체 없이 그 사실 확인을 위한 조사를 실시하여야 한다",
+   "after": "당사자 등을 대상으로 그 사실 확인을 위하여 객관적으로 조사를 실시하여야 한다",
+   "topic": "직장 내 괴롭힘: 객관적 조사 의무",
+   "sourceNote": "법률 제18037호, 2021. 4. 13., 일부개정, 시행 2021-10-14. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=231471&efYd=20211014&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제116조제1항",
+   "effectiveDate": "2021-10-14",
+   "before": "(해당 규정 없음)",
+   "after": "제76조의2를 위반하여 직장 내 괴롭힘을 한 경우에는 1천만원 이하의 과태료를 부과한다",
+   "topic": "직장 내 괴롭힘을 한 사용자(친족 포함) 1천만원 이하 과태료 신설",
+   "sourceNote": "법률 제18037호, 2021. 4. 13., 일부개정, 시행 2021-10-14. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=231471&efYd=20211014&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조제1항",
+   "effectiveDate": "2021-11-19",
+   "before": "사업주는 근로자가 만 8세 이하 또는 초등학교 2학년 이하의 자녀",
+   "after": "사업주는 임신 중인 여성 근로자가 모성을 보호하거나 근로자가 만 8세 이하",
+   "topic": "임신 중 여성 근로자도 육아휴직 가능",
+   "sourceNote": "법률 제18178호, 2021. 5. 18., 일부개정, 시행 2021-11-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232225&efYd=20211119&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제48조제2항",
+   "effectiveDate": "2021-11-19",
+   "before": "(해당 규정 없음)",
+   "after": "임금명세서를 서면(「전자문서 및 전자거래 기본법」 제2조제1호에 따른 전자문서를 포함한다)으로 교부하여야 한다",
+   "topic": "임금명세서 교부 의무 신설",
+   "sourceNote": "법률 제18176호, 2021. 5. 18., 일부개정, 시행 2021-11-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232199&efYd=20211119&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제33조제1항",
+   "effectiveDate": "2021-11-19",
+   "before": "2천만원 이하의 이행강제금",
+   "after": "3천만원 이하의 이행강제금",
+   "topic": "부당해고 구제명령 불이행 이행강제금 상한",
+   "sourceNote": "법률 제18176호, 2021. 5. 18., 일부개정, 시행 2021-11-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232199&efYd=20211119&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제30조제4항",
+   "effectiveDate": "2021-11-19",
+   "before": "(해당 규정 없음)",
+   "after": "근로계약기간의 만료, 정년의 도래 등으로 근로자가 원직복직(해고 이외의 경우는 원상회복을 말한다)이 불가능한 경우에도",
+   "topic": "원직복직이 불가능해진 경우에도 부당해고 구제명령(금품 지급) 가능",
+   "sourceNote": "법률 제18176호, 2021. 5. 18., 일부개정, 시행 2021-11-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232199&efYd=20211119&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제74조제9항",
+   "effectiveDate": "2021-11-19",
+   "before": "(해당 규정 없음)",
+   "after": "임신 중인 여성 근로자가 1일 소정근로시간을 유지하면서 업무의 시작 및 종료 시각의 변경을 신청하는 경우 이를 허용하여야 한다",
+   "topic": "임신 근로자 출퇴근 시각 변경 신청권",
+   "sourceNote": "법률 제18176호, 2021. 5. 18., 일부개정, 시행 2021-11-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232199&efYd=20211119&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act-decree",
+   "article": "제27조의2",
+   "effectiveDate": "2021-11-19",
+   "before": "(해당 규정 없음)",
+   "after": "사용자는 법 제48조제2항에 따른 임금명세서에 다음 각 호의 사항을 적어야 한다",
+   "topic": "임금명세서 기재사항(성명·지급일·총액·구성항목별 금액·계산방법·공제내역)",
+   "sourceNote": "대통령령 제32130호, 2021. 11. 19., 일부개정, 시행 2021-11-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=236819&efYd=20211119&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act-decree",
+   "article": "제95조제1항",
+   "effectiveDate": "2022-01-01",
+   "before": "육아휴직 4개월째부터 육아휴직 종료일까지: 육아휴직 시작일을 기준으로 한 월 통상임금의 100분의 50",
+   "after": "육아휴직 시작일을 기준으로 한 월 통상임금의 100분의 80에 해당하는 금액을 월별 지급액으로 한다. 다만, 해당 금액이 150만원을 넘는 경우에는 150만원으로 하고",
+   "topic": "육아휴직 급여: 4개월째부터 50%(상한 120만원) → 전 기간 80%(상한 150만원)",
+   "sourceNote": "대통령령 제32301호, 2021. 12. 31., 일부개정, 시행 2022-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=238715&efYd=20220101&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제55조제2항(관공서 공휴일 유급휴일)",
+   "effectiveDate": "2022-01-01",
+   "before": "(부칙상 적용 전)",
+   "after": "관공서 공휴일 유급휴일: 30명 이상 300명 미만은 2021. 1. 1., 5명 이상 30명 미만은 2022. 1. 1.부터",
+   "topic": "관공서 공휴일 유급휴일: 30명 이상 300명 미만은 2021. 1. 1., 5명 이상 30명 미만은 2022. 1. 1.부터",
+   "sourceNote": "법률 제15513호, 2018. 3. 20., 일부개정 제정·개정문(부칙)에서 확인: “3. 상시 5인 이상 30명 미만의 근로자를 사용하는 사업 또는 사업장: 2022년 1월 1일” (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=202870&efYd=20210701&ancYnChk=0)"
+  },
+  {
+   "lawId": "vocational-skills-development-act",
+   "article": "법률 제명",
+   "effectiveDate": "2022-02-18",
+   "before": "(부칙상 적용 전)",
+   "after": "「근로자직업능력 개발법」 → 「국민 평생 직업능력 개발법」(지원 대상 근로자→국민)",
+   "topic": "「근로자직업능력 개발법」 → 「국민 평생 직업능력 개발법」(지원 대상 근로자→국민)",
+   "sourceNote": "법률 제18425호, 2021. 8. 17., 일부개정 제정·개정문(부칙)에서 확인: “법률 제명을 「근로자직업능력 개발법」에서 「국민 평생 직업능력 개발법」으로 변경” (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=234691&efYd=20220218&ancYnChk=0)"
+  },
+  {
+   "lawId": "retirement-benefit-act",
+   "article": "제9조제2항",
+   "effectiveDate": "2022-04-14",
+   "before": "(해당 규정 없음)",
+   "after": "근로자가 지정한 개인형퇴직연금제도의 계정 또는 제23조의8에 따른 계정",
+   "topic": "퇴직금은 원칙적으로 개인형퇴직연금(IRP) 계정으로 이전하여 지급",
+   "sourceNote": "법률 제18038호, 2021. 4. 13., 일부개정, 시행 2022-04-14. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=231473&efYd=20220414&ancYnChk=0)"
+  },
+  {
+   "lawId": "retirement-benefit-act",
+   "article": "제2조제14호",
+   "effectiveDate": "2022-04-14",
+   "before": "(해당 규정 없음)",
+   "after": "“중소기업퇴직연금기금제도”란 중소기업(상시 30명 이하의 근로자를 사용하는 사업에 한정한다",
+   "topic": "중소기업퇴직연금기금제도 신설(30명 이하)",
+   "sourceNote": "법률 제18038호, 2021. 4. 13., 일부개정, 시행 2022-04-14. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=231473&efYd=20220414&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제26조",
+   "effectiveDate": "2022-05-19",
+   "before": "제26조 삭제",
+   "after": "노동위원회법」 제1조에 따른 노동위원회(이하 “노동위원회”라 한다)에 그 시정을 신청할 수 있다",
+   "topic": "고용상 성차별·성희롱 조치 미이행 등에 대한 노동위원회 시정신청 제도 신설",
+   "sourceNote": "법률 제18178호, 2021. 5. 18., 일부개정, 시행 2022-05-19. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232225&efYd=20220519&ancYnChk=0)"
+  },
+  {
+   "lawId": "worker-participation-act",
+   "article": "제6조제2항",
+   "effectiveDate": "2022-12-11",
+   "before": "근로자위원”이라 한다)은 근로자가 선출하되",
+   "after": "근로자 과반수가 참여하여 직접ㆍ비밀ㆍ무기명 투표로 선출한다",
+   "topic": "노사협의회 근로자위원 선출 방식(직접·비밀·무기명 투표)",
+   "sourceNote": "법률 제18927호, 2022. 6. 10., 일부개정, 시행 2022-12-11. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=243063&efYd=20221211&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제53조제3항",
+   "effectiveDate": "2022-12-31",
+   "before": "(부칙상 적용 전)",
+   "after": "30명 미만 사업장 특별연장근로(주 8시간 추가) 2022. 12. 31.까지만 효력(일몰)",
+   "topic": "30명 미만 사업장 특별연장근로(주 8시간 추가) 2022. 12. 31.까지만 효력(일몰)",
+   "sourceNote": "법률 제15513호, 2018. 3. 20., 일부개정 제정·개정문(부칙)에서 확인: “제2조(유효기간 등) 제53조제3항 및 제6항의 개정규정은 2022년 12월 31일까지 효력을 가진다.” (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=202870&efYd=20210701&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act",
+   "article": "제40조제1항제5호가목",
+   "effectiveDate": "2023-07-01",
+   "before": "수급자격 인정신청일 이전 1개월 동안의 근로일수가 10일 미만일 것",
+   "after": "수급자격 인정신청일이 속한 달의 직전 달 초일부터 수급자격 인정신청일까지의 근로일 수의 합이 같은 기간 동안의 총 일수의 3분의 1 미만일 것",
+   "topic": "일용근로자 구직급여 근로일수 요건",
+   "sourceNote": "법률 제19210호, 2022. 12. 31., 일부개정, 시행 2023-07-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=247483&efYd=20230701&ancYnChk=0)"
+  },
+  {
+   "lawId": "industrial-accident-act",
+   "article": "제91조의15(제125조 특수형태근로종사자 특례 대체)",
+   "effectiveDate": "2023-07-01",
+   "before": "주로 하나의 사업에 그 운영에 필요한 노무를 상시적으로 제공하고 보수를 받아 생활할 것",
+   "after": "“노무제공자”란 자신이 아닌 다른 사람의 사업을 위하여",
+   "topic": "산재보험 특수형태근로종사자(전속성 요건) → 노무제공자(전속성 요건 폐지, 플랫폼 종사자 포함)",
+   "sourceNote": "법률 제18928호, 2022. 6. 10., 일부개정, 시행 2023-07-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=243043&efYd=20230701&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act-decree",
+   "article": "제95조의3",
+   "effectiveDate": "2024-01-01",
+   "before": "출생 후 12개월 이내의 자녀에 대한 육아휴직 급여 등의 특례",
+   "after": "출생 후 18개월 이내의 자녀에 대한 육아휴직 급여 등의 특례",
+   "topic": "부모 모두 육아휴직 특례: 생후 12개월·3개월 → 18개월·6개월(월 상한 최대 450만원)",
+   "sourceNote": "대통령령 제34048호, 2023. 12. 26., 일부개정, 시행 2024-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=257249&efYd=20240101&ancYnChk=0)"
+  },
+  {
+   "lawId": "serious-accidents-act",
+   "article": "부칙 제1조(적용 범위)",
+   "effectiveDate": "2024-01-27",
+   "before": "(부칙상 적용 전)",
+   "after": "중대재해처벌법 50명 미만 사업장(건설업 공사금액 50억원 미만) 적용: 공포(2021. 1. 26.) 후 3년 경과한 날(2024. 1. 27.)부터",
+   "topic": "중대재해처벌법 50명 미만 사업장(건설업 공사금액 50억원 미만) 적용: 공포(2021. 1. 26.) 후 3년 경과한 날(2024. 1. 27.)부터",
+   "sourceNote": "법률 제17907호, 2021. 1. 26., 제정 제정·개정문(부칙)에서 확인: “상시 근로자가 50명 미만인 사업 또는 사업장(건설업의 경우에는 공사금액 50억원 미만의 공사)에 대해서는 공포 후 3년이 경과한 날부터 시행한다” (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228817&efYd=20220127&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제60조제6항",
+   "effectiveDate": "2024-10-22",
+   "before": "3. 「남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률」 제19조제1항에 따른 육아휴직으로 휴업한 기간",
+   "after": "5. 제74조제7항에 따른 임신기 근로시간 단축을 사용하여 단축된 근로시간",
+   "topic": "연차휴가 산정 시 육아기·임신기 근로시간 단축으로 줄어든 시간도 출근으로 봄",
+   "sourceNote": "법률 제20520호, 2024. 10. 22., 일부개정, 시행 2024-10-22. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265959&efYd=20241022&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act-decree",
+   "article": "제95조제1항",
+   "effectiveDate": "2025-01-01",
+   "before": "월 통상임금의 100분의 80에 해당하는 금액을 월별 지급액으로 한다",
+   "after": "1. 육아휴직 시작일부터 3개월까지: 육아휴직 시작일을 기준으로 한 월 통상임금에 해당하는 금액. 다만, 해당 금액이 250만원을 넘는 경우에는 250만원으로 하고",
+   "topic": "육아휴직 급여: 1~3개월 100%(상한 250만), 4~6개월 100%(상한 200만), 7개월~ 80%(상한 160만)",
+   "sourceNote": "대통령령 제35100호, 2024. 12. 24., 일부개정, 시행 2025-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267179&efYd=20250101&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act-decree",
+   "article": "제95조제4항",
+   "effectiveDate": "2025-01-01",
+   "before": "그 나머지 금액은 육아휴직 종료 후 해당 사업장에 복직하여 6개월 이상 계속 근무한 경우에 합산하여 일시불로 지급한다",
+   "after": "④ 삭제 <2024. 12. 24.>",
+   "topic": "육아휴직 급여 사후지급(25%를 복직 6개월 후 지급) 폐지",
+   "sourceNote": "대통령령 제35100호, 2024. 12. 24., 일부개정, 시행 2025-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267179&efYd=20250101&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act",
+   "article": "제76조제1항",
+   "effectiveDate": "2025-02-23",
+   "before": "배우자 출산휴가 기간 중 최초 5일",
+   "after": "제18조의2에 따른 배우자 출산휴가 기간. 다만, 피보험자가 속한 사업장이 우선지원 대상기업인 경우로 한정한다",
+   "topic": "배우자 출산휴가 급여 지급 기간 최초 5일 → 휴가 전체(우선지원 대상기업)",
+   "sourceNote": "법률 제20519호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265957&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제18조의2제1항",
+   "effectiveDate": "2025-02-23",
+   "before": "청구하는 경우에 10일의 휴가를 주어야 한다",
+   "after": "고지하는 경우에 20일의 휴가를 주어야 한다",
+   "topic": "배우자 출산휴가 10일→20일(유급)",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제18조의2제3항·제4항",
+   "effectiveDate": "2025-02-23",
+   "before": "출산한 날부터 90일이 지나면 청구할 수 없다",
+   "after": "출산한 날부터 120일이 지나면 사용할 수 없다",
+   "topic": "배우자 출산휴가 사용 기한 90일→120일, 분할 1회→3회",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제18조의2제4항",
+   "effectiveDate": "2025-02-23",
+   "before": "배우자 출산휴가는 1회에 한정하여 나누어 사용할 수 있다",
+   "after": "배우자 출산휴가는 3회에 한정하여 나누어 사용할 수 있다",
+   "topic": "배우자 출산휴가 분할 사용 1회→3회",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제18조의3제1항",
+   "effectiveDate": "2025-02-23",
+   "before": "연간 3일 이내의 휴가를 주어야 하며, 이 경우 최초 1일은 유급으로 한다",
+   "after": "연간 6일 이내의 휴가를 주어야 하며, 이 경우 최초 2일은 유급으로 한다",
+   "topic": "난임치료휴가 3일(1일 유급)→6일(2일 유급)",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조제2항",
+   "effectiveDate": "2025-02-23",
+   "before": "② 육아휴직의 기간은 1년 이내로 한다.",
+   "after": "6개월 이내에서 추가로 육아휴직을 사용할 수 있다",
+   "topic": "육아휴직 1년 + 6개월 추가(부모 각 3개월 이상 사용, 한부모, 장애아동 부모)",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조의2제1항",
+   "effectiveDate": "2025-02-23",
+   "before": "만 8세 이하 또는 초등학교 2학년 이하의 자녀를 양육하기 위하여 근로시간의 단축",
+   "after": "만 12세 이하 또는 초등학교 6학년 이하의 자녀를 양육하기 위하여 근로시간의 단축",
+   "topic": "육아기 근로시간 단축 대상 자녀 나이(8세·초2→12세·초6)",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조의2제4항",
+   "effectiveDate": "2025-02-23",
+   "before": "사용하지 아니한 기간이 있으면 그 기간을 가산한 기간 이내로 한다",
+   "after": "사용하지 아니한 기간이 있으면 그 기간의 두 배를 가산한 기간 이내로 한다",
+   "topic": "육아기 근로시간 단축 기간에 미사용 육아휴직 기간의 2배 가산",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조의4",
+   "effectiveDate": "2025-02-23",
+   "before": "근로자는 육아휴직을 2회에 한정하여 나누어 사용할 수 있다",
+   "after": "근로자는 육아휴직을 3회에 한정하여 나누어 사용할 수 있다",
+   "topic": "육아휴직 분할 2회→3회",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조의4제2항",
+   "effectiveDate": "2025-02-23",
+   "before": "나누어 사용하는 1회의 기간은 3개월",
+   "after": "나누어 사용하는 1회의 기간은 1개월",
+   "topic": "육아기 근로시간 단축 최소 사용 단위 3개월→1개월",
+   "sourceNote": "법률 제20521호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265999&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제74조제1항",
+   "effectiveDate": "2025-02-23",
+   "before": "90일(한 번에 둘 이상 자녀를 임신한 경우에는 120일)의 출산전후휴가",
+   "after": "90일(미숙아를 출산한 경우에는 100일, 한 번에 둘 이상 자녀를 임신한 경우에는 120일)의 출산전후휴가",
+   "topic": "출산전후휴가: 미숙아 출산 시 100일",
+   "sourceNote": "법률 제20520호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265959&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "labor-standards-act",
+   "article": "제74조제7항",
+   "effectiveDate": "2025-02-23",
+   "before": "임신 후 12주 이내 또는 36주 이후에 있는 여성 근로자가",
+   "after": "임신 후 12주 이내 또는 32주 이후에 있는 여성 근로자(고용노동부령으로 정하는 유산, 조산 등 위험이 있는 여성 근로자의 경우 임신 전 기간)가",
+   "topic": "임신기 근로시간 단축 시기(36주→32주 이후, 고위험 임신은 전 기간)",
+   "sourceNote": "법률 제20520호, 2024. 10. 22., 일부개정, 시행 2025-02-23. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265959&efYd=20250223&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제17조의3 등(적극적 고용개선조치)",
+   "effectiveDate": "2025-10-01",
+   "before": "① 고용노동부장관은 다음 각 호의 어느 하나에 해당하는 사업주로서",
+   "after": "① 성평등가족부장관은 다음 각 호의 어느 하나에 해당하는 사업주로서",
+   "topic": "적극적 고용개선조치 소관 고용노동부장관→성평등가족부장관(정부조직법 개정)",
+   "sourceNote": "법률 제21065호, 2025. 10. 1., 타법개정, 시행 2025-10-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276851&efYd=20251001&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act-decree",
+   "article": "제68조제1항",
+   "effectiveDate": "2026-01-01",
+   "before": "11만원을 초과하는 경우에는 11만원을 해당 임금일액으로 한다",
+   "after": "11만3500원을 초과하는 경우에는 11만3500원을 해당 임금일액으로 한다",
+   "topic": "구직급여 기초 임금일액 상한 11만원→11만3500원",
+   "sourceNote": "대통령령 제35934호, 2025. 12. 23., 일부개정, 시행 2026-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280525&efYd=20260101&ancYnChk=0)"
+  },
+  {
+   "lawId": "national-pension-act",
+   "article": "제88조제3항·제4항 및 부칙 제4조",
+   "effectiveDate": "2026-01-01",
+   "before": "각각 기준소득월액의 1천분의 45에 해당하는 금액",
+   "after": "각각 기준소득월액의 1천분의 65에 해당하는 금액",
+   "topic": "연금보험료율 9% → 13%(부칙 제4조: 2026년 9.5%부터 매년 0.5%p 인상, 2033년 13%)",
+   "sourceNote": "법률 제21203호, 2025. 12. 16., 일부개정, 시행 2026-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280269&efYd=20260101&ancYnChk=0)"
+  },
+  {
+   "lawId": "national-pension-act",
+   "article": "부칙 제4조(연금보험료 특례)",
+   "effectiveDate": "2026-01-01",
+   "before": "(부칙상 적용 전)",
+   "after": "2026년 연금보험료율 9.5%(사업장가입자 본인·사용자 각 4.75%), 이후 매년 0.5%p씩 2032년 12.5%",
+   "topic": "2026년 연금보험료율 9.5%(사업장가입자 본인·사용자 각 4.75%), 이후 매년 0.5%p씩 2032년 12.5%",
+   "sourceNote": "법률 제20903호, 2025. 4. 2., 일부개정 제정·개정문(부칙)에서 확인: “1. 2026년은 1만분의 475” (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270511&efYd=20260101&ancYnChk=0)"
+  },
+  {
+   "lawId": "national-pension-act",
+   "article": "제51조제1항",
+   "effectiveDate": "2026-01-01",
+   "before": "1천분의 1천200을 곱한 금액",
+   "after": "1천분의 1천290을 곱한 금액",
+   "topic": "기본연금액 산식 상향(명목 소득대체율 43%)",
+   "sourceNote": "법률 제21203호, 2025. 12. 16., 일부개정, 시행 2026-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280269&efYd=20260101&ancYnChk=0)"
+  },
+  {
+   "lawId": "national-pension-act",
+   "article": "제19조제1항",
+   "effectiveDate": "2026-01-01",
+   "before": "2 이상의 자녀가 있는 가입자",
+   "after": "1. 자녀가 2명 이하인 경우 : 자녀 1명마다 12개월을 더한 개월 수",
+   "topic": "출산크레딧: 둘째부터 → 첫째부터 12개월",
+   "sourceNote": "법률 제21203호, 2025. 12. 16., 일부개정, 시행 2026-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280269&efYd=20260101&ancYnChk=0)"
+  },
+  {
+   "lawId": "national-pension-act",
+   "article": "제18조제1항",
+   "effectiveDate": "2026-01-01",
+   "before": "6개월을 가입기간에 추가로 산입한다",
+   "after": "복무기간(12개월을 초과하면 12개월로 한다)을 가입기간에 추가로 산입한다",
+   "topic": "군복무크레딧 6개월 → 복무기간(최대 12개월)",
+   "sourceNote": "법률 제21203호, 2025. 12. 16., 일부개정, 시행 2026-01-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280269&efYd=20260101&ancYnChk=0)"
+  },
+  {
+   "lawId": "trade-union-act",
+   "article": "제2조제2호",
+   "effectiveDate": "2026-03-10",
+   "before": "사업주를 위하여 행동하는 자를 말한다.",
+   "after": "근로계약 체결 당사자가 아니더라도 근로자의 근로조건에 대하여 실질적이고 구체적으로 지배ㆍ결정할 수 있는 지위에 있는 자도 그 범위에 있어서는 사용자로 본다",
+   "topic": "사용자 범위 확대(원청 등 실질적 지배·결정자)",
+   "sourceNote": "법률 제21045호, 2025. 9. 9., 일부개정, 시행 2026-03-10. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273667&efYd=20260310&ancYnChk=0)"
+  },
+  {
+   "lawId": "trade-union-act",
+   "article": "제2조제5호",
+   "effectiveDate": "2026-03-10",
+   "before": "근로조건의 결정에 관한 주장의 불일치로 인하여 발생한 분쟁상태",
+   "after": "근로조건의 결정과 근로조건에 영향을 미치는 사업경영상의 결정에 관한 주장의 불일치",
+   "topic": "노동쟁의 대상 확대(사업경영상 결정 등)",
+   "sourceNote": "법률 제21045호, 2025. 9. 9., 일부개정, 시행 2026-03-10. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273667&efYd=20260310&ancYnChk=0)"
+  },
+  {
+   "lawId": "trade-union-act",
+   "article": "제3조",
+   "effectiveDate": "2026-03-10",
+   "before": "단체교섭 또는 쟁의행위로 인하여 손해를 입은 경우에 노동조합 또는 근로자에 대하여 그 배상을 청구할 수 없다",
+   "after": "법원은 단체교섭, 쟁의행위, 그 밖의 노동조합의 활동으로 인한 손해배상책임을 근로자에게 인정하는 경우",
+   "topic": "손해배상 청구 제한 확대·책임비율 산정",
+   "sourceNote": "법률 제21045호, 2025. 9. 9., 일부개정, 시행 2026-03-10. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273667&efYd=20260310&ancYnChk=0)"
+  },
+  {
+   "lawId": "retirement-benefit-act",
+   "article": "제2조제14호",
+   "effectiveDate": "2026-07-01",
+   "before": "중소기업(상시 30명 이하의 근로자를 사용하는 사업에 한정한다",
+   "after": "중소기업(상시 100명 미만의 근로자를 사용하는 사업에 한정한다",
+   "topic": "중소기업퇴직연금기금제도 대상 30명 이하→100명 미만",
+   "sourceNote": "법률 제21475호, 2026. 3. 17., 일부개정, 시행 2026-07-01. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284455&efYd=20260701&ancYnChk=0)"
+  },
+  {
+   "lawId": "employment-insurance-act",
+   "article": "제70조제1항",
+   "effectiveDate": "2026-08-20",
+   "before": "제19조에 따른 육아휴직을 30일",
+   "after": "같은 법 제19조제6항에 따른 육아휴직을 7일",
+   "topic": "단기 육아휴직(7일 이상)도 육아휴직 급여 대상",
+   "sourceNote": "법률 제21372호, 2026. 2. 19., 일부개정, 시행 2026-08-20. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283373&efYd=20260820&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조제6항·제7항",
+   "effectiveDate": "2026-08-20",
+   "before": "(해당 규정 없음)",
+   "after": "1년에 1회에 한정하여 주 단위로 사용할 수 있고, 그 기간은 1주 또는 2주로 한다",
+   "topic": "방학·휴원 등 돌봄 공백 시 단기 육아휴직(1주 또는 2주, 연 1회)",
+   "sourceNote": "법률 제21373호, 2026. 2. 19., 일부개정, 시행 2026-08-20. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283455&efYd=20260820&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제18조의2",
+   "effectiveDate": "2026-09-18",
+   "before": "배우자 출산휴가는 근로자의 배우자가 출산한 날부터 120일이 지나면 사용할 수 없다",
+   "after": "배우자 출산전후휴가는 근로자의 배우자 출산예정일 50일 전부터 사용할 수 있고",
+   "topic": "배우자 출산휴가 → '배우자 출산전후휴가'(출산예정일 50일 전부터 사용)",
+   "sourceNote": "법률 제21476호, 2026. 3. 17., 일부개정, 시행 2026-09-18. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284457&efYd=20260918&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제18조의4",
+   "effectiveDate": "2026-09-18",
+   "before": "(해당 규정 없음)",
+   "after": "5일의 범위에서 휴가를 주어야 하며, 이 경우 사용한 휴가기간 중 최초 3일은 유급으로 한다",
+   "topic": "배우자 유산·사산휴가 신설(5일, 최초 3일 유급)",
+   "sourceNote": "법률 제21476호, 2026. 3. 17., 일부개정, 시행 2026-09-18. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284457&efYd=20260918&ancYnChk=0)"
+  },
+  {
+   "lawId": "equal-employment-act",
+   "article": "제19조제1항",
+   "effectiveDate": "2026-09-18",
+   "before": "임신 중인 여성 근로자가 모성을 보호하거나 근로자가",
+   "after": "남성 근로자가 고용노동부령으로 정하는 유산, 조산 등 위험이 있는 임신 중인 배우자를 돌보려고 하는 경우",
+   "topic": "고위험 임신 배우자를 돌보는 남성 근로자도 육아휴직 가능",
+   "sourceNote": "법률 제21476호, 2026. 3. 17., 일부개정, 시행 2026-09-18. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284457&efYd=20260918&ancYnChk=0)"
+  },
+  {
+   "lawId": "youth-employment-act",
+   "article": "제2조제1호",
+   "effectiveDate": "2026-09-18",
+   "before": "“청년”이란 취업을 원하는 사람으로서 대통령령으로 정하는 나이에 해당하는 사람을 말한다",
+   "after": "“청년”이란 취업을 원하는 사람으로서 15세 이상 34세 이하인 사람을 말한다",
+   "topic": "청년 나이를 법률에 15세 이상 34세 이하로 명시(종전 시행령 위임)",
+   "sourceNote": "법률 제21477호, 2026. 3. 17., 일부개정, 시행 2026-09-18. 직전 버전과 시행일 버전 조문을 국가법령정보센터에서 불러와 대조함 (https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284459&efYd=20260918&ancYnChk=0)"
+  }
+ ],
+ "unverified": [
+  {
+   "lawId": "minimum-wage-act",
+   "article": "제6조제4항(산입범위)",
+   "effectiveDate": "2024-01-01",
+   "before": "정기상여금·현금성 복리후생비 중 최저임금 월 환산액의 일정 비율 초과분만 산입",
+   "after": "2024년부터 전액 산입(단계적 축소 비율 0%)",
+   "sourceNote": "기억에 근거. 2018. 6. 12. 개정(법률 제15666호) 부칙의 연도별 비율로, 2021년 이후 본문 개정이 아니어서 이 도구로 신구 조문을 확인하지 못함.",
+   "reason": "unverified"
+  },
+  {
+   "lawId": "youth-employment-act",
+   "article": "시행령 제2조(청년 나이)",
+   "effectiveDate": "2026-09-18",
+   "before": "청년 = 15세 이상 29세 이하(공공기관·지방공기업 의무고용은 15세 이상 34세 이하)",
+   "after": "법률 제2조제1호에 15세 이상 34세 이하 명시",
+   "sourceNote": "종전 시행령 수치는 기억에 근거(청년고용촉진 특별법 시행령은 수집하지 않음). 법률 쪽 변경은 verified 에 있음.",
+   "reason": "unverified"
+  }
+ ]
+}

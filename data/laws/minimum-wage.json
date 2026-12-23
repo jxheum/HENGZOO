@@ -1,0 +1,140 @@
+{
+ "source": "최저임금위원회 「연도별 최저임금 결정현황」",
+ "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do",
+ "fetchedAt": "2026-11-23T03:36:34+09:00",
+ "note": "시간급(원). 일급은 8시간, 월급은 주 40시간·유급 주휴 포함 월 209시간 기준(고시 기준). 적용연도 최저임금은 전년도 8월 5일까지 고용노동부장관이 결정·고시한다(최저임금법 제8조).",
+ "items": [
+  {
+   "year": 2017,
+   "period": "2017-01-01 ~ 2017-12-31",
+   "hourly": 6470,
+   "daily8h": 51760,
+   "monthly209h": 1352230,
+   "increaseRate": 7.3,
+   "increaseAmount": 440,
+   "decidedAt": "2016-07-16",
+   "noticedAt": "2016-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2018,
+   "period": "2018-01-01 ~ 2018-12-31",
+   "hourly": 7530,
+   "daily8h": 60240,
+   "monthly209h": 1573770,
+   "increaseRate": 16.4,
+   "increaseAmount": 1060,
+   "decidedAt": "2017-07-15",
+   "noticedAt": "2017-08-04",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2019,
+   "period": "2019-01-01 ~ 2019-12-31",
+   "hourly": 8350,
+   "daily8h": 66800,
+   "monthly209h": 1745150,
+   "increaseRate": 10.9,
+   "increaseAmount": 820,
+   "decidedAt": "2018-07-14",
+   "noticedAt": "2018-08-03",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2020,
+   "period": "2020-01-01 ~ 2020-12-31",
+   "hourly": 8590,
+   "daily8h": 68720,
+   "monthly209h": 1795310,
+   "increaseRate": 2.87,
+   "increaseAmount": 240,
+   "decidedAt": "2019-07-12",
+   "noticedAt": "2019-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2021,
+   "period": "2021-01-01 ~ 2021-12-31",
+   "hourly": 8720,
+   "daily8h": 69760,
+   "monthly209h": 1822480,
+   "increaseRate": 1.5,
+   "increaseAmount": 130,
+   "decidedAt": "2020-07-14",
+   "noticedAt": "2020-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2022,
+   "period": "2022-01-01 ~ 2022-12-31",
+   "hourly": 9160,
+   "daily8h": 73280,
+   "monthly209h": 1914440,
+   "increaseRate": 5.05,
+   "increaseAmount": 440,
+   "decidedAt": "2021-07-12",
+   "noticedAt": "2021-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2023,
+   "period": "2023-01-01 ~ 2023-12-31",
+   "hourly": 9620,
+   "daily8h": 76960,
+   "monthly209h": 2010580,
+   "increaseRate": 5.0,
+   "increaseAmount": 460,
+   "decidedAt": "2022-06-29",
+   "noticedAt": "2022-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2024,
+   "period": "2024-01-01 ~ 2024-12-31",
+   "hourly": 9860,
+   "daily8h": 78880,
+   "monthly209h": 2060740,
+   "increaseRate": 2.5,
+   "increaseAmount": 240,
+   "decidedAt": "2023-07-19",
+   "noticedAt": "2023-08-04",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2025,
+   "period": "2025-01-01 ~ 2025-12-31",
+   "hourly": 10030,
+   "daily8h": 80240,
+   "monthly209h": 2096270,
+   "increaseRate": 1.7,
+   "increaseAmount": 170,
+   "decidedAt": "2024-07-12",
+   "noticedAt": "2024-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2026,
+   "period": "2026-01-01 ~ 2026-12-31",
+   "hourly": 10320,
+   "daily8h": 82560,
+   "monthly209h": 2156880,
+   "increaseRate": 2.9,
+   "increaseAmount": 290,
+   "decidedAt": "2025-07-10",
+   "noticedAt": "2025-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  },
+  {
+   "year": 2027,
+   "period": "2027-01-01 ~ 2027-12-31",
+   "hourly": 10700,
+   "daily8h": 85600,
+   "monthly209h": 2236300,
+   "increaseRate": 3.7,
+   "increaseAmount": 380,
+   "decidedAt": "2026-07-14",
+   "noticedAt": "2026-08-05",
+   "sourceUrl": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+  }
+ ]
+}

@@ -1,0 +1,424 @@
+[
+ {
+  "id": "constitution",
+  "name": "대한민국헌법",
+  "short": "헌법",
+  "effectiveDate": "1988-02-25",
+  "promulgation": "헌법 제10호, 1987. 10. 29., 전부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=61603&efYd=19880225&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:35:17+09:00",
+  "articleCount": 130
+ },
+ {
+  "id": "labor-standards-act",
+  "name": "근로기준법",
+  "short": "근기법",
+  "effectiveDate": "2026-10-08",
+  "promulgation": "법률 제21533호, 2026. 4. 7., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285279&efYd=20261008&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:35:19+09:00",
+  "articleCount": 132
+ },
+ {
+  "id": "labor-standards-act-decree",
+  "name": "근로기준법 시행령",
+  "short": "근기법 시행령",
+  "effectiveDate": "2025-10-23",
+  "promulgation": "대통령령 제35436호, 2025. 4. 8., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270551&efYd=20251023&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:35:49+09:00",
+  "articleCount": 80
+ },
+ {
+  "id": "minimum-wage-act",
+  "name": "최저임금법",
+  "effectiveDate": "2020-05-26",
+  "promulgation": "법률 제17326호, 2020. 5. 26., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=218303&efYd=20200526&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:36:00+09:00",
+  "articleCount": 34
+ },
+ {
+  "id": "minimum-wage-act-decree",
+  "name": "최저임금법 시행령",
+  "effectiveDate": "2019-01-01",
+  "promulgation": "대통령령 제29469호, 2018. 12. 31., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=206564&efYd=20190101&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:36:05+09:00",
+  "articleCount": 27
+ },
+ {
+  "id": "retirement-benefit-act",
+  "name": "근로자퇴직급여 보장법",
+  "short": "퇴직급여법",
+  "effectiveDate": "2026-09-18",
+  "promulgation": "법률 제21475호, 2026. 3. 17., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284455&efYd=20260918&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:36:10+09:00",
+  "articleCount": 68
+ },
+ {
+  "id": "equal-employment-act",
+  "name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+  "short": "남녀고용평등법",
+  "effectiveDate": "2026-09-18",
+  "promulgation": "법률 제21476호, 2026. 3. 17., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284457&efYd=20260918&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:36:19+09:00",
+  "articleCount": 72
+ },
+ {
+  "id": "equal-employment-act-decree",
+  "name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+  "short": "남녀고용평등법 시행령",
+  "effectiveDate": "2026-09-18",
+  "promulgation": "대통령령 제36589호, 2026. 8. 18., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288719&efYd=20260918&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:36:30+09:00",
+  "articleCount": 41
+ },
+ {
+  "id": "employment-insurance-act",
+  "name": "고용보험법",
+  "effectiveDate": "2026-09-18",
+  "promulgation": "법률 제21473호, 2026. 3. 17., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284449&efYd=20260918&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:36:46+09:00",
+  "articleCount": 147
+ },
+ {
+  "id": "employment-insurance-act-decree",
+  "name": "고용보험법 시행령",
+  "effectiveDate": "2026-09-18",
+  "promulgation": "대통령령 제36588호, 2026. 8. 18., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288717&efYd=20260918&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:37:06+09:00",
+  "articleCount": 208
+ },
+ {
+  "id": "industrial-accident-act",
+  "name": "산업재해보상보험법",
+  "short": "산재보험법",
+  "effectiveDate": "2026-07-01",
+  "promulgation": "법률 제21375호, 2026. 2. 19., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283459&efYd=20260701&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:37:42+09:00",
+  "articleCount": 161
+ },
+ {
+  "id": "industrial-accident-act-decree",
+  "name": "산업재해보상보험법 시행령",
+  "short": "산재보험법 시행령",
+  "effectiveDate": "2026-07-01",
+  "promulgation": "대통령령 제36473호, 2026. 6. 30., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287491&efYd=20260701&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:38:07+09:00",
+  "articleCount": 160
+ },
+ {
+  "id": "occupational-safety-act",
+  "name": "산업안전보건법",
+  "short": "산안법",
+  "effectiveDate": "2026-10-27",
+  "promulgation": "법률 제22122호, 2026. 10. 27., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291447&efYd=20261027&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:38:28+09:00",
+  "articleCount": 184
+ },
+ {
+  "id": "occupational-safety-act-rule",
+  "name": "산업안전보건법 시행규칙",
+  "short": "산안법 시행규칙",
+  "effectiveDate": "2026-08-01",
+  "promulgation": "고용노동부령 제477호, 2026. 7. 28., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288431&efYd=20260801&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:38:50+09:00",
+  "articleCount": 252
+ },
+ {
+  "id": "occupational-safety-standards-rule",
+  "name": "산업안전보건기준에 관한 규칙",
+  "short": "안전보건규칙",
+  "effectiveDate": "2026-03-02",
+  "promulgation": "고용노동부령 제450호, 2025. 9. 1., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273603&efYd=20260302&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:39:13+09:00",
+  "articleCount": 690
+ },
+ {
+  "id": "serious-accidents-act",
+  "name": "중대재해 처벌 등에 관한 법률",
+  "short": "중대재해처벌법",
+  "effectiveDate": "2022-01-27",
+  "promulgation": "법률 제17907호, 2021. 1. 26., 제정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=228817&efYd=20220127&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:39:31+09:00",
+  "articleCount": 16
+ },
+ {
+  "id": "trade-union-act",
+  "name": "노동조합 및 노동관계조정법",
+  "short": "노동조합법",
+  "effectiveDate": "2026-03-10",
+  "promulgation": "법률 제21045호, 2025. 9. 9., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273667&efYd=20260310&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:39:36+09:00",
+  "articleCount": 108
+ },
+ {
+  "id": "worker-participation-act",
+  "name": "근로자참여 및 협력증진에 관한 법률",
+  "short": "근로자참여법",
+  "effectiveDate": "2022-12-11",
+  "promulgation": "법률 제18927호, 2022. 6. 10., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=243063&efYd=20221211&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:39:42+09:00",
+  "articleCount": 34
+ },
+ {
+  "id": "labor-commission-act",
+  "name": "노동위원회법",
+  "effectiveDate": "2022-05-19",
+  "promulgation": "법률 제18179호, 2021. 5. 18., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232203&efYd=20220519&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:39:48+09:00",
+  "articleCount": 45
+ },
+ {
+  "id": "fixed-term-act",
+  "name": "기간제 및 단시간근로자 보호 등에 관한 법률",
+  "short": "기간제법",
+  "effectiveDate": "2021-05-18",
+  "promulgation": "법률 제18177호, 2021. 5. 18., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232201&efYd=20210518&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:39:54+09:00",
+  "articleCount": 26
+ },
+ {
+  "id": "dispatched-workers-act",
+  "name": "파견근로자 보호 등에 관한 법률",
+  "short": "파견법",
+  "effectiveDate": "2026-05-26",
+  "promulgation": "법률 제21701호, 2026. 5. 26., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286257&efYd=20260526&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:00+09:00",
+  "articleCount": 50
+ },
+ {
+  "id": "fair-hiring-act",
+  "name": "채용절차의 공정화에 관한 법률",
+  "short": "채용절차법",
+  "effectiveDate": "2020-05-26",
+  "promulgation": "법률 제17326호, 2020. 5. 26., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=218301&efYd=20200526&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:06+09:00",
+  "articleCount": 19
+ },
+ {
+  "id": "employment-security-act",
+  "name": "직업안정법",
+  "effectiveDate": "2024-07-24",
+  "promulgation": "법률 제20121호, 2024. 1. 23., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=259231&efYd=20240724&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:10+09:00",
+  "articleCount": 65
+ },
+ {
+  "id": "employment-security-act-decree",
+  "name": "직업안정법 시행령",
+  "effectiveDate": "2026-03-24",
+  "promulgation": "대통령령 제36220호, 2026. 3. 24., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284877&efYd=20260324&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:18+09:00",
+  "articleCount": 50
+ },
+ {
+  "id": "employment-policy-act",
+  "name": "고용정책 기본법",
+  "effectiveDate": "2026-01-02",
+  "promulgation": "법률 제21065호, 2025. 10. 1., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276847&efYd=20260102&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:26+09:00",
+  "articleCount": 51
+ },
+ {
+  "id": "youth-employment-act",
+  "name": "청년고용촉진 특별법",
+  "short": "청년고용법",
+  "effectiveDate": "2026-09-18",
+  "promulgation": "법률 제21477호, 2026. 3. 17., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284459&efYd=20260918&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:38+09:00",
+  "articleCount": 24
+ },
+ {
+  "id": "national-technical-qualifications-act",
+  "name": "국가기술자격법",
+  "effectiveDate": "2022-06-10",
+  "promulgation": "법률 제18925호, 2022. 6. 10., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=243041&efYd=20220610&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:47+09:00",
+  "articleCount": 42
+ },
+ {
+  "id": "national-technical-qualifications-act-decree",
+  "name": "국가기술자격법 시행령",
+  "effectiveDate": "2026-01-02",
+  "promulgation": "대통령령 제35947호, 2025. 12. 30., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281223&efYd=20260102&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:40:56+09:00",
+  "articleCount": 46
+ },
+ {
+  "id": "framework-act-on-qualifications",
+  "name": "자격기본법",
+  "effectiveDate": "2023-06-28",
+  "promulgation": "법률 제19095호, 2022. 12. 27., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=246585&efYd=20230628&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:41:12+09:00",
+  "articleCount": 47
+ },
+ {
+  "id": "vocational-skills-development-act",
+  "name": "국민 평생 직업능력 개발법",
+  "short": "평생직업능력법",
+  "effectiveDate": "2023-07-04",
+  "promulgation": "법률 제19174호, 2023. 1. 3., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=247245&efYd=20230704&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:41:19+09:00",
+  "articleCount": 86
+ },
+ {
+  "id": "national-pension-act",
+  "name": "국민연금법",
+  "effectiveDate": "2026-10-20",
+  "promulgation": "법률 제22096호, 2026. 10. 20., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291347&efYd=20261020&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:41:25+09:00",
+  "articleCount": 163
+ },
+ {
+  "id": "national-health-insurance-act",
+  "name": "국민건강보험법",
+  "effectiveDate": "2026-10-08",
+  "promulgation": "법률 제21522호, 2026. 4. 7., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285273&efYd=20261008&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:41:52+09:00",
+  "articleCount": 149
+ },
+ {
+  "id": "wage-claim-guarantee-act",
+  "name": "임금채권보장법",
+  "effectiveDate": "2026-08-20",
+  "promulgation": "법률 제21376호, 2026. 2. 19., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283451&efYd=20260820&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:42:20+09:00",
+  "articleCount": 41
+ },
+ {
+  "id": "labor-welfare-act",
+  "name": "근로복지기본법",
+  "effectiveDate": "2023-06-11",
+  "promulgation": "법률 제18926호, 2022. 6. 10., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=243061&efYd=20230611&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:42:32+09:00",
+  "articleCount": 120
+ },
+ {
+  "id": "disabled-employment-act",
+  "name": "장애인고용촉진 및 직업재활법",
+  "short": "장애인고용법",
+  "effectiveDate": "2026-05-12",
+  "promulgation": "법률 제21138호, 2025. 11. 11., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279737&efYd=20260512&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:42:40+09:00",
+  "articleCount": 107
+ },
+ {
+  "id": "age-discrimination-act",
+  "name": "고용상 연령차별금지 및 고령자고용촉진에 관한 법률",
+  "short": "고령자고용법",
+  "effectiveDate": "2022-06-10",
+  "promulgation": "법률 제18921호, 2022. 6. 10., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=243057&efYd=20220610&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:42:52+09:00",
+  "articleCount": 41
+ },
+ {
+  "id": "foreign-workers-act",
+  "name": "외국인근로자의 고용 등에 관한 법률",
+  "short": "외국인고용법",
+  "effectiveDate": "2025-10-01",
+  "promulgation": "법률 제21065호, 2025. 10. 1., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276857&efYd=20251001&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:42:59+09:00",
+  "articleCount": 44
+ },
+ {
+  "id": "whistleblower-protection-act",
+  "name": "공익신고자 보호법",
+  "effectiveDate": "2026-10-01",
+  "promulgation": "법률 제21503호, 2026. 3. 31., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285175&efYd=20261001&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:43:07+09:00",
+  "articleCount": 43
+ },
+ {
+  "id": "anti-graft-act",
+  "name": "부정청탁 및 금품등 수수의 금지에 관한 법률",
+  "short": "청탁금지법",
+  "effectiveDate": "2025-01-21",
+  "promulgation": "법률 제20712호, 2025. 1. 21., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268655&efYd=20250121&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:43:46+09:00",
+  "articleCount": 26
+ },
+ {
+  "id": "vocational-education-training-act",
+  "name": "직업교육훈련 촉진법",
+  "short": "직업교육훈련법",
+  "effectiveDate": "2025-10-01",
+  "promulgation": "법률 제21065호, 2025. 10. 1., 타법개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276195&efYd=20251001&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:43:57+09:00",
+  "articleCount": 37
+ },
+ {
+  "id": "lifelong-education-act",
+  "name": "평생교육법",
+  "effectiveDate": "2026-05-12",
+  "promulgation": "법률 제21080호, 2025. 11. 11., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279615&efYd=20260512&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:44:10+09:00",
+  "articleCount": 71
+ },
+ {
+  "id": "sme-startup-act",
+  "name": "중소기업창업 지원법",
+  "short": "중소기업창업법",
+  "effectiveDate": "2026-07-01",
+  "promulgation": "법률 제21293호, 2025. 12. 30., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281995&efYd=20260701&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:44:26+09:00",
+  "articleCount": 67
+ },
+ {
+  "id": "industrial-education-act",
+  "name": "산업교육진흥 및 산학연협력촉진에 관한 법률",
+  "short": "산학협력법",
+  "effectiveDate": "2025-06-21",
+  "promulgation": "법률 제20563호, 2024. 12. 20., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267351&efYd=20250621&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:44:46+09:00",
+  "articleCount": 67
+ },
+ {
+  "id": "civil-act",
+  "name": "민법",
+  "effectiveDate": "2026-03-17",
+  "promulgation": "법률 제21454호, 2026. 3. 17., 일부개정",
+  "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284415&efYd=20260317&ancYnChk=0",
+  "fetchedAt": "2026-11-23T03:44:55+09:00",
+  "articleCount": 1193
+ }
+]

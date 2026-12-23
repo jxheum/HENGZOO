@@ -1,0 +1,522 @@
+/* 행ZOO 포스터 — A1 세로 594 × 841 mm. 길이는 mm, 글자는 pt (실제 인쇄 크기). */
+
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+/* D2Coding 은 | 를 끊어진 막대(¦)로 그린다. 그 글자만 Menlo 로. */
+@font-face { font-family: "CodePipe"; src: local("Menlo-Regular"), local("Menlo"); unicode-range: U+7C; }
+
+@page { size: 594mm 841mm; margin: 0; }
+
+:root {
+    --ink: #191f28;
+    --ink-2: #333d4b;
+    --sub: #4e5968;
+    --mute: #8b95a1;
+    --line: #e5e8eb;
+    --card: #f2f4f6;
+    --blue: #2a6fed;      /* 사이트의 파란색과 같은 값 */
+    --blue-soft: #e9f1ff;
+    --blue-deep: #1c56c9;
+    --red: #f04452;
+    --marker: #ffe45c;
+
+    --side: 28mm;
+    --gap: 6mm;          /* 구역 사이 */
+    --g: 5mm;            /* 카드 사이 */
+    --r: 6mm;            /* 카드 모서리 */
+
+    /* 글자 크기 (코드 말고는 14pt 아래로 내려가지 않는다) */
+    --t-body: 23pt;      /* 본문 */
+    --t-cap: 22pt;       /* 화면 설명, 수치 설명 */
+    --t-note: 17pt;      /* 덧붙이는 말 */
+    --t-chart: 14pt;     /* 도표 글자 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    width: 594mm;
+    height: 841mm;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    font-size: var(--t-body);
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+}
+
+.poster {
+    position: relative;
+    width: 594mm;
+    height: 841mm;
+    padding: 11mm var(--side) 12mm;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    overflow: hidden;
+}
+
+ul, ol { list-style: none; }
+b { font-weight: 700; }
+i { font-style: normal; }
+.nb { white-space: nowrap; }
+p, li, figcaption, dd { text-wrap: pretty; }
+
+h2 {
+    font-size: 34pt;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 2.4mm;
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--r);
+}
+
+.tag {
+    font-size: var(--t-note);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--blue);
+}
+
+/* 자리 표시 (config.json 을 채우면 사라진다) */
+.todo {
+    display: inline-block;
+    color: var(--blue);
+    font-size: calc(18pt * var(--m, 1));
+    font-weight: 600;
+    line-height: 1.45;
+    background: var(--blue-soft);
+    border: 0.5mm dashed var(--blue);
+    border-radius: 2.5mm;
+    padding: 0 2.6mm;
+}
+
+/* ───────────────── 머리 ───────────────── */
+
+.head {
+    display: grid;
+    grid-template-columns: auto 1fr 178mm;
+    column-gap: 12mm;
+    align-items: end;
+}
+
+.wordmark {
+    font-size: 98pt;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--blue);
+    margin: 1mm 0 -1.4mm -1.2mm;
+    white-space: nowrap;
+}
+
+.title { padding-bottom: 0.6mm; }
+h1 {
+    font-size: 37pt;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+.title p {
+    margin-top: 2mm;
+    font-size: 19pt;
+    line-height: 1.3;
+    color: var(--sub);
+    letter-spacing: -0.02em;
+}
+
+/* --m: 줄이 많으면(학교 추가, 팀원이 많을 때) poster.js 가 줄여서 로고 높이에 맞춘다 */
+.meta { --m: 1; }
+.meta div {
+    display: grid;
+    grid-template-columns: 27mm 1fr;
+    align-items: baseline;
+    padding: calc(1.2mm * var(--m)) 0;
+}
+.meta div + div { border-top: 0.35mm solid var(--line); }
+.meta dt {
+    font-size: calc(17pt * var(--m));
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--mute);
+}
+.meta dd {
+    font-size: calc(21pt * var(--m));
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+/* ───────────────── 요약 · 제작동기 ───────────────── */
+
+.intro {
+    display: grid;
+    grid-template-columns: 268mm 1fr;
+    column-gap: 12mm;
+    padding-top: 3.2mm;
+    border-top: 0.5mm solid var(--ink);
+}
+.intro-left { display: flex; flex-direction: column; gap: 4mm; min-width: 0; }
+
+/* 차별성: 일반 AI 챗봇의 기본 답변과 비교 */
+.diff { display: flex; flex-direction: column; min-width: 0; }
+.diff table { flex: 1; width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 19pt; line-height: 1.32; letter-spacing: -0.025em; }
+.diff thead th:nth-child(1) { width: 37mm; }
+.diff thead th:nth-child(2) { width: 80mm; }
+.diff th, .diff td { text-align: left; vertical-align: middle; padding: 1.5mm 3.4mm 1.7mm; border-bottom: 0.35mm solid var(--line); }
+.diff thead th { font-size: 18pt; font-weight: 700; color: var(--sub); border-bottom: 0.5mm solid var(--ink); padding-top: 0; white-space: nowrap; }
+.diff thead th:last-child { color: var(--blue-deep); font-weight: 800; }
+.diff tbody th { font-weight: 800; color: var(--ink); white-space: nowrap; padding-left: 0; }
+.diff thead th:first-child { padding-left: 0; }
+.diff tbody td { color: var(--sub); }
+.diff tbody td:last-child { color: var(--ink); font-weight: 600; background: var(--blue-soft); }
+.diff tbody tr:last-child th, .diff tbody tr:last-child td { border-bottom: 0; }
+.diff tbody tr:first-child td:last-child { border-radius: 3mm 3mm 0 0; }
+.diff tbody tr:last-child td:last-child { border-radius: 0 0 3mm 3mm; }
+.summary p { line-height: 1.48; color: var(--ink-2); }
+
+.why-body {
+    display: grid;
+    grid-template-columns: 1fr 92mm;
+    column-gap: 8mm;
+    align-items: start;
+}
+.facts li { padding-left: 5mm; position: relative; }
+.facts li + li { margin-top: 1mm; }
+.facts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3.6mm;
+    width: 2.2mm;
+    height: 2.2mm;
+    border-radius: 0.5mm;
+    background: var(--blue);
+}
+.facts b { display: block; font-size: 22pt; font-weight: 800; line-height: 1.32; letter-spacing: -0.03em; white-space: nowrap; }
+.facts span { display: block; font-size: 19pt; line-height: 1.3; color: var(--sub); letter-spacing: -0.02em; }
+
+.wage figcaption {
+    margin-top: 1mm;
+    font-size: var(--t-note);
+    line-height: 1.32;
+    color: var(--sub);
+    letter-spacing: -0.02em;
+}
+
+svg { display: block; overflow: visible; }
+svg text { font-family: "Pretendard", sans-serif; letter-spacing: -0.01em; }
+
+/* ───────────────── 구현과정 ───────────────── */
+
+.sub {
+    font-size: 24pt;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--blue);
+    margin-bottom: 2mm;
+}
+.sub span { font-size: 18pt; font-weight: 600; color: var(--sub); margin-left: 1.6mm; letter-spacing: -0.02em; }
+
+/* 데이터셋 */
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr 1fr;
+    gap: var(--g);
+    margin-bottom: 4.2mm;
+}
+.data { padding: 4mm 7mm 4.4mm; }
+.data-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; }
+.data-name { font-size: 19pt; line-height: 1.25; color: var(--sub); font-weight: 700; letter-spacing: -0.02em; }
+.num {
+    font-size: 40pt;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+.num small { font-size: 21pt; font-weight: 700; margin-left: 0.8mm; letter-spacing: -0.03em; }
+.mini { flex: 1; min-width: 0; display: flex; justify-content: flex-end; }
+.data-desc {
+    margin-top: 2mm;
+    font-size: var(--t-cap);
+    line-height: 1.32;
+    color: var(--ink-2);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+}
+
+/* 모델·알고리즘 | 선택과목 | 핵심코드 */
+.how-cols {
+    display: grid;
+    grid-template-columns: 200mm 1fr 176mm;
+    column-gap: 8mm;
+    align-items: stretch;
+}
+.engine, .elective, .codes { display: flex; flex-direction: column; min-width: 0; }
+
+.model {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 7mm;
+    align-items: center;
+    padding: 3mm 7mm 3.4mm;
+    margin-bottom: 3mm;
+}
+.model-name { font-size: 26pt; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; white-space: nowrap; }
+.model li { font-size: 18pt; line-height: 1.36; color: var(--ink-2); letter-spacing: -0.02em; white-space: nowrap; }
+
+.pipe { display: flex; flex-direction: column; gap: 2.5mm; position: relative; flex: 1; }
+.pipe::before {
+    content: "";
+    position: absolute;
+    left: 5.5mm;
+    top: 6mm;
+    bottom: 6mm;
+    width: 0.9mm;
+    margin-left: -0.45mm;
+    background: var(--line);
+}
+.pipe li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 11mm 1fr;
+    column-gap: 4mm;
+    align-items: center;
+    flex: 1;
+}
+.pipe li > div {
+    background: var(--card);
+    border-radius: 5mm;
+    padding: 1.4mm 6mm 1.8mm;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.step {
+    width: 11mm;
+    height: 11mm;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 18pt;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+.pipe-name {
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+}
+.pipe li p + p { font-size: 19pt; line-height: 1.34; color: var(--ink-2); letter-spacing: -0.02em; white-space: nowrap; }
+.by {
+    font-style: normal;
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+    padding: 1.3mm 2.6mm 1.4mm;
+    border-radius: 99mm;
+}
+.by-ai { background: var(--blue-soft); color: var(--blue-deep); }
+.by-code { background: #fff; color: var(--sub); box-shadow: inset 0 0 0 0.35mm #d1d6db; }
+
+.pipe-key .step { background: var(--blue); }
+.pipe .pipe-key > div { background: var(--blue); color: #fff; }
+.pipe .pipe-key p + p { color: #fff; }
+.pipe-key .by-code { background: rgba(255, 255, 255, 0.22); color: #fff; box-shadow: none; }
+
+/* 선택과목: 카드 없이 번호 목록 */
+.pipe-plain { flex: 0 0 auto; gap: 2.2mm; }
+.pipe-plain li { align-items: start; flex: 0 0 auto; }
+.pipe-plain li > div { background: none; padding: 0; border-radius: 0; height: auto; display: block; }
+.pipe-plain .step { background: var(--blue); width: 10mm; height: 10mm; font-size: 16pt; margin-top: 0.4mm; }
+.pipe-plain .pipe-name { font-size: 21pt; }
+.pipe-plain li p + p { font-size: 18pt; color: var(--sub); }
+
+.extras { margin-top: auto; padding-top: 3.5mm; }
+.extras li { font-size: var(--t-note); line-height: 1.4; color: var(--sub); letter-spacing: -0.02em; white-space: nowrap; }
+.extras b { color: var(--ink); margin-right: 2mm; }
+.extras code { font-family: "D2Coding", Menlo, monospace; font-size: 15pt; letter-spacing: 0; color: var(--blue-deep); margin-right: 1.6mm; }
+.elective .extras { margin-top: 2.2mm; padding-top: 0; padding-left: 14mm; }
+.sub-small { margin-top: auto; padding-top: 4mm; margin-bottom: 1.2mm; font-size: 20pt; }
+.elective .extras-plain { margin-top: auto; padding-top: 2.2mm; padding-left: 0; border-top: 0.35mm solid var(--line); }
+
+/* 핵심코드 */
+.code {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--r);
+    padding: 3.8mm 7mm 4.2mm;
+    min-width: 0;
+    overflow: hidden;   /* D2Coding 이 없는 컴퓨터에서 코드가 옆으로 넘치지 않게 */
+}
+.code + .code { margin-top: 3mm; }
+.codes .code { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.code-cap { font-size: 17pt; line-height: 1.3; color: #c9d1da; letter-spacing: -0.02em; white-space: nowrap; display: flex; align-items: baseline; }
+.code-cap i { margin-left: auto; font-family: "D2Coding", Menlo, monospace; font-size: 14pt; letter-spacing: 0; color: #7b8694; }
+.code-cap b { font-size: 20pt; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-right: 2.2mm; }
+.code pre {
+    margin-top: 2.6mm;
+    font-family: "CodePipe", "D2Coding", Menlo, monospace;
+    font-size: 13pt;
+    line-height: 1.36;
+    letter-spacing: 0;
+    white-space: pre;
+    color: #e6eaee;
+}
+.code pre code { font: inherit; }
+.code .c { color: #8b95a1; }
+.code .k { color: #7db4ff; }
+.code .s { color: #ffd98a; }
+
+/* 결과 수치 */
+.results {
+    margin-top: 4mm;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    background: var(--blue-soft);
+    border-radius: var(--r);
+    padding: 2.8mm 8mm 3.2mm;
+}
+.results div { display: flex; align-items: baseline; gap: 2.6mm; white-space: nowrap; }
+.results dt {
+    font-size: 25pt;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--blue-deep);
+}
+.results dd { font-size: var(--t-cap); line-height: 1.2; color: var(--ink-2); letter-spacing: -0.03em; }
+
+/* ───────────────── 산출물 ───────────────── */
+
+.out-top {
+    display: grid;
+    grid-template-columns: 330mm 1fr;
+    column-gap: 10mm;
+    align-items: start;
+    margin-bottom: 5mm;
+}
+.frame {
+    position: relative;
+    border-radius: 4mm;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 0 0.4mm #d9dde2;
+}
+.frame > img { display: block; width: 100%; }
+
+/* 화면의 일부만 보여 주는 틀: --x --y --w --h 는 잘라 낼 영역(CSS px), --iw 는 화면 너비 */
+.crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
+.crop > img {
+    position: absolute;
+    width: calc(100% * var(--iw) / var(--w));
+    left: calc(-100% * var(--x) / var(--w));
+    top: calc(-100% * var(--y) / var(--h));
+    max-width: none;
+}
+
+.shot figcaption {
+    margin-top: 3mm;
+    font-size: var(--t-cap);
+    line-height: 1.36;
+    color: var(--sub);
+    letter-spacing: -0.02em;
+}
+.shot figcaption b { color: var(--ink); font-weight: 800; margin-right: 2.2mm; }
+.shot-main figcaption b { display: block; margin: 0 0 0.6mm; }
+
+/* 번호 표식: 화면의 빈 곳에만 두고, 설명은 화면 아래에 적는다 */
+.mark, .legend i {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 800;
+    line-height: 1;
+    font-feature-settings: "tnum";
+}
+.mark {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 8.4mm;
+    height: 8.4mm;
+    font-size: 16pt;
+    box-shadow: 0 0 0 0.9mm #fff, 0 0.8mm 3mm rgba(25, 31, 40, 0.25);
+}
+.legend { display: flex; flex-wrap: wrap; column-gap: 7mm; row-gap: 0.6mm; font-size: 21pt; line-height: 1.38; color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 2mm; white-space: nowrap; }
+.legend i { width: 7mm; height: 7mm; font-size: 14pt; flex: none; }
+
+/* 선택과목 설정: 화면의 카드 네 장을 한 줄로 */
+.setup-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 3mm;
+    align-items: start;
+    background: var(--card);       /* 사이트의 회색 바탕과 같은 색 */
+    border-radius: var(--r);
+    padding: 4mm 40mm;             /* 좌우 여백으로 카드 크기(=높이)를 정한다 */
+}
+.setup-cards .crop { grid-row: 1; }
+.setup-cards .crop:nth-child(1) { grid-column: 1; }
+.setup-cards .crop:nth-child(2) { grid-column: 2; }
+.setup-cards .crop:nth-child(3) { grid-column: 3; }
+.setup-cards .crop:nth-child(4) { grid-column: 4; }
+.shot-setup figcaption {
+    grid-row: 1;
+    grid-column: 3 / 5;
+    align-self: end;
+    margin: 0;
+    padding: 0 3mm 2mm;
+}
+
+/* ───────────────── 꼬리 ───────────────── */
+
+.foot {
+    position: absolute;
+    left: var(--side);
+    right: var(--side);
+    bottom: 4.2mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 16pt;
+    line-height: 1.3;
+    color: var(--mute);
+    letter-spacing: -0.02em;
+}
+.foot b { color: var(--sub); font-weight: 700; }
+
+/* 자료구조 근거 패널: 주 화면과 높이가 맞도록 폭을 제한 */
+.shot-ds .frame { width: 100%; }

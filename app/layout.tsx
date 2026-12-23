@@ -1,26 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Noto_Serif_KR } from "next/font/google";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
+
+// 문제지·조문에 쓰는 명조. 한글은 구글이 잘게 나눠 주므로 미리 받지 않는다.
+const myeongjo = Noto_Serif_KR({
+    weight: ["400", "600"],
+    subsets: ["latin"],
+    preload: false,
+    display: "swap",
+    variable: "--font-myeongjo",
+});
 
 export const metadata: Metadata = {
-    title: "행ZOO — 기출로 만드는 나만의 변형문제집",
-    description:
-        "기출 문제와 수업 강조 내용을 입력하면 같은 유형의 새 문제를 자동으로 만들어드립니다. 수학 숫자 변형과 교과서 기반 선택과목(성공적인 직업생활, 인공지능 모델링, 자료구조, 컴퓨터네트워크 등)을 지원합니다.",
+    title: "행ZOO",
+    description: "교과서·법령 근거 기반 문제 분석",
 };
 
-export default function RootLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    themeColor: "#ffffff",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="ko" data-scroll-behavior="smooth">
-            <body className="min-h-screen flex flex-col">
-                <SiteHeader />
-                <main className="flex-1">{children}</main>
-                <SiteFooter />
-            </body>
+        <html lang="ko" className={myeongjo.variable}>
+            <body>{children}</body>
         </html>
     );
 }

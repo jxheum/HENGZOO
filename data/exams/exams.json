@@ -1,0 +1,138 @@
+[
+  {
+    "id": "2027-sept",
+    "year": 2027,
+    "kind": "sept",
+    "title": "2027학년도 9월 모의평가",
+    "pdf": "data/raw/exams/2027-sept/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5096537&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2027-june",
+    "year": 2027,
+    "kind": "june",
+    "title": "2027학년도 6월 모의평가",
+    "pdf": "data/raw/exams/2027-june/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5095392&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2026-csat",
+    "year": 2026,
+    "kind": "csat",
+    "title": "2026학년도 수능",
+    "pdf": "data/raw/exams/2026-csat/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5093795&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2026-sept",
+    "year": 2026,
+    "kind": "sept",
+    "title": "2026학년도 9월 모의평가",
+    "pdf": "data/raw/exams/2026-sept/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5091399&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2026-june",
+    "year": 2026,
+    "kind": "june",
+    "title": "2026학년도 6월 모의평가",
+    "pdf": "data/raw/exams/2026-june/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5090178&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2025-csat",
+    "year": 2025,
+    "kind": "csat",
+    "title": "2025학년도 수능",
+    "pdf": "data/raw/exams/2025-csat/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5089358&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2025-sept",
+    "year": 2025,
+    "kind": "sept",
+    "title": "2025학년도 9월 모의평가",
+    "pdf": "data/raw/exams/2025-sept/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5087691&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2025-june",
+    "year": 2025,
+    "kind": "june",
+    "title": "2025학년도 6월 모의평가",
+    "pdf": "data/raw/exams/2025-june/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5086957&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2024-csat",
+    "year": 2024,
+    "kind": "csat",
+    "title": "2024학년도 수능",
+    "pdf": "data/raw/exams/2024-csat/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5086087&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2024-sept",
+    "year": 2024,
+    "kind": "sept",
+    "title": "2024학년도 9월 모의평가",
+    "pdf": "data/raw/exams/2024-sept/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5085151&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2024-june",
+    "year": 2024,
+    "kind": "june",
+    "title": "2024학년도 6월 모의평가",
+    "pdf": "data/raw/exams/2024-june/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5084517&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2023-csat",
+    "year": 2023,
+    "kind": "csat",
+    "title": "2023학년도 수능",
+    "pdf": "data/raw/exams/2023-csat/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5080820&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2023-sept",
+    "year": 2023,
+    "kind": "sept",
+    "title": "2023학년도 9월 모의평가",
+    "pdf": "data/raw/exams/2023-sept/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5077477&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2023-june",
+    "year": 2023,
+    "kind": "june",
+    "title": "2023학년도 6월 모의평가",
+    "pdf": "data/raw/exams/2023-june/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5076588&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2022-csat",
+    "year": 2022,
+    "kind": "csat",
+    "title": "2022학년도 수능",
+    "pdf": "data/raw/exams/2022-csat/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5070159&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2022-sept",
+    "year": 2022,
+    "kind": "sept",
+    "title": "2022학년도 9월 모의평가",
+    "pdf": "data/raw/exams/2022-sept/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5064689&lev=0&m=0403&s=suneung"
+  },
+  {
+    "id": "2022-june",
+    "year": 2022,
+    "kind": "june",
+    "title": "2022학년도 6월 모의평가",
+    "pdf": "data/raw/exams/2022-june/problem.pdf",
+    "sourceUrl": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5063565&lev=0&m=0403&s=suneung"
+  }
+]

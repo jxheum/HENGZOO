@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>행ZOO 포스터 (A1)</title>
+<!--
+  A1 세로(594 × 841 mm) 포스터 원본.
+  · 팀 정보: config.json  · 데이터 수치: stats.py → stats.json  · 둘을 묶은 것: data.js (build.sh 가 만든다)
+  · 화면: shots/*.png (capture.mjs)  · 다시 만들기: bash poster/build.sh
+-->
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<main class="poster" id="poster">
+
+  <!-- ───────── 프로젝트 이름 · 과목명 · 팀명 · 팀원 · 지도교사 ───────── -->
+  <header class="head">
+    <div class="brand">
+      <p class="tag">프로젝트 이름</p>
+      <p class="wordmark" data-c="projectName">행ZOO</p>
+    </div>
+    <div class="title">
+      <h1>교과서·법령 근거 기반<br>문제 분석 사이트</h1>
+      <p>수능 직업탐구 「성공적인 직업생활」, 전문 교과 선택과목</p>
+    </div>
+    <dl class="meta" id="meta"></dl>
+  </header>
+
+  <!-- ───────── 프로젝트 요약 · 제작동기 및 필요성 · 차별성 ───────── -->
+  <div class="intro">
+    <div class="intro-left">
+      <section class="summary">
+        <h2>프로젝트 요약</h2>
+        <p>수능 직업탐구 「성공적인 직업생활」 문제의 선지별 정오를 교과서 쪽·줄과 현행 법령 조문을 근거로 분석하는 사이트이다. 모델이 인용한 문장은 코드가 원문과 대조하여 일치하는 근거만 표시한다. 선택과목(컴퓨터네트워크, 자료구조 등)은 교과서 PDF를 올리면 범위와 필기를 반영해 문제를 생성하고, 같은 방식으로 근거를 제시한다.</p>
+      </section>
+
+      <section class="why">
+        <h2>제작동기 및 필요성</h2>
+        <div class="why-body">
+          <ul class="facts">
+            <li><b>AI 해설은 출처를 확인할 수 없음</b></li>
+            <li><b>법 개정으로 기존 기출·해설에 오류 발생</b><span><i data-y="laws.amendmentsSince"></i>년 이후 관련 법령 개정 <i data-s="laws.verifiedAmendments"></i>건</span></li>
+            <li><b>모든 판정에 근거 표시, 코드로 인용 대조</b></li>
+          </ul>
+          <figure class="wage"><div id="chart-wage"></div></figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="diff">
+      <h2>차별성</h2>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>일반 AI 챗봇의 기본 답변</th><th>행ZOO</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>근거 제시</th><td>출처 없이 결론만 제시</td><td>교과서 쪽·줄과 법령 조문을 화면에 표시</td></tr>
+          <tr><th>근거 검증</th><td>사용자가 직접 확인</td><td>코드가 인용문을 원문과 대조, 불일치 시 폐기(기출 인용 <span data-s="evidence.quotePassed"></span>건 통과)</td></tr>
+          <tr><th>법 개정 반영</th><td>학습 시점의 지식 기준</td><td>현행 법령 <span data-s="laws.laws"></span>개 기준. 기출 <span data-s="exams.questions"></span>문항 검수, 수정본 <span data-s="revisions.questions"></span>문항</td></tr>
+          <tr><th>교재 맞춤</th><td>범용 지식 기준</td><td>사용자가 올린 교과서의 범위와 필기 반영</td></tr>
+          <tr><th>유사 문제</th><td>새 문제를 생성</td><td>평가원 기출을 개념 묶음·난이도로 추천, 원본·수정본 PDF 제공</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- ───────── 구현과정: 데이터셋 · 모델 · 알고리즘 · 핵심코드 ───────── -->
+  <section class="how">
+    <h2>구현과정</h2>
+
+    <h3 class="sub">데이터셋</h3>
+    <div class="data-grid">
+      <article class="card data">
+        <div class="data-top">
+          <div><p class="data-name">교과서</p><p class="num"><span data-s="textbook.lines"></span><small>줄</small></p></div>
+          <div class="mini" id="chart-lines"></div>
+        </div>
+        <p class="data-desc"><span data-s="textbook.pages"></span>쪽 줄 단위 색인·좌표</p>
+      </article>
+
+      <article class="card data">
+        <div class="data-top">
+          <div><p class="data-name">현행 법령</p><p class="num"><span data-s="laws.articles"></span><small>조문</small></p></div>
+          <div class="mini" id="chart-amend"></div>
+        </div>
+        <p class="data-desc">법령 <span data-s="laws.laws"></span>개, 개정 <span data-s="laws.verifiedAmendments"></span>건</p>
+      </article>
+
+      <article class="card data data-wide">
+        <div class="data-top">
+          <div><p class="data-name">평가원 기출</p><p class="num"><span data-s="exams.questions"></span><small>문항</small></p></div>
+          <div class="mini" id="chart-revised"></div>
+        </div>
+        <p class="data-desc">수능·모의평가 <span data-s="exams.processed"></span>회, 정답 일치 <span id="answer-match"></span></p>
+      </article>
+
+      <article class="card data">
+        <div class="data-top">
+          <div><p class="data-name">유형 묶음</p><p class="num"><span data-s="clusters.total"></span><small>개</small></p></div>
+          <div class="mini" id="chart-diff"></div>
+        </div>
+        <p class="data-desc">개념 <span data-s="clusters.concept"></span>·유형 <span data-s="clusters.type"></span>, 난이도</p>
+      </article>
+    </div>
+
+    <div class="how-cols">
+      <div class="engine">
+        <h3 class="sub">모델</h3>
+        <article class="card model">
+          <p class="model-name">Claude Opus 5.5</p>
+          <ul>
+            <li>비전 입력: 문제 사진 → 문항 구조</li>
+            <li>구조화 출력: JSON 스키마</li>
+          </ul>
+        </article>
+
+        <h3 class="sub">알고리즘 <span>검색 증강 생성(RAG) 4단계</span></h3>
+        <ol class="pipe">
+          <li><span class="step">1</span><div><p class="pipe-name">읽기 <em class="by by-ai">AI</em></p><p>문제에서 검색어·관련 조문 추출</p></div></li>
+          <li><span class="step">2</span><div><p class="pipe-name">검색 <em class="by by-code">코드</em></p><p>띄어쓰기 무시 어휘 검색으로 후보 쪽·조문 선정</p></div></li>
+          <li><span class="step">3</span><div><p class="pipe-name">분석 <em class="by by-ai">AI</em></p><p>줄 번호가 붙은 후보 본문만 근거로 선지 판정</p></div></li>
+          <li class="pipe-key"><span class="step">4</span><div><p class="pipe-name">검증 <em class="by by-code">코드</em></p><p>인용문을 원문과 글자 단위 대조, 불일치 시 폐기</p></div></li>
+        </ol>
+      </div>
+
+      <div class="elective">
+        <h3 class="sub">선택과목 <span>교과서를 올려 문제 생성</span></h3>
+        <ol class="pipe pipe-plain">
+          <li><span class="step">1</span><div><p class="pipe-name">교과서 올리기</p><p>과목별 교과서 PDF 업로드</p></div></li>
+          <li><span class="step">2</span><div><p class="pipe-name">줄 색인</p><p>텍스트 층에서 줄·좌표 추출(pdftotext)</p></div></li>
+          <li><span class="step">3</span><div><p class="pipe-name">범위·필기</p><p>목차 단원·쪽 범위, 필기 사진·강조 내용</p></div></li>
+          <li><span class="step">4</span><div><p class="pipe-name">문제 생성</p><p>범위 본문과 필기를 모델에 입력</p></div></li>
+          <li><span class="step">5</span><div><p class="pipe-name">근거 분석</p><p>선지별 근거를 교과서 쪽·줄로 표시</p></div></li>
+        </ol>
+        <ul class="extras">
+          <li><b>스캔본 PDF</b>쪽 단위 근거로 대체</li>
+          <li><b>필기 반영 문제</b>‘필기 반영’ 표시</li>
+        </ul>
+        <ul class="extras extras-plain" id="measured"></ul>
+      </div>
+
+      <div class="codes">
+        <h3 class="sub">핵심코드</h3>
+        <article class="code">
+          <p class="code-cap"><b>인용 대조</b>원문에서 찾지 못한 인용은 폐기<i>verify.ts</i></p>
+          <pre><code>for (const pass of ["exact", "fuzzy"] as const) {
+    for (const n of order) {
+        const r = tryPage(pageDoc(n), ev.quote, near);
+        if (r &amp;&amp; (pass === "fuzzy" || r.exact)) { found = r; break; }
+    }
+    if (found) break;
+}
+if (!found) { ctx.stats.dropped++; return null; }</code></pre>
+        </article>
+        <article class="code">
+          <p class="code-cap"><b>정규화</b>띄어쓰기·문장부호를 제거하고 비교<i>text.ts</i></p>
+          <pre><code>export function norm(s: string): string {
+    let out = "";
+    for (const ch of s.normalize("NFC").replace(/&lt;\/?u&gt;/g, "")) {
+        if (keep(ch)) out += fold(ch);
+    }
+    return out;
+}</code></pre>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ───────── 산출물 결과 화면 ───────── -->
+  <section class="out">
+    <h2>산출물 결과 화면</h2>
+
+    <div class="out-top">
+      <figure class="shot shot-main">
+        <div class="frame">
+          <img src="shots/analyze.png" alt="성공적인 직업생활 기출 분석 화면">
+          <!-- 번호 표식은 화면의 빈 곳에만 둔다 (좌표: 1120 × 741 화면 기준 %) -->
+          <span class="mark" style="left:27.9%; top:3.7%">1</span>
+          <span class="mark" style="left:27.3%; top:84.5%">2</span>
+          <span class="mark" style="left:97%; top:11.8%">3</span>
+          <span class="mark" style="left:63.8%; top:43.5%">4</span>
+          <span class="mark" style="left:72%; top:78%">5</span>
+        </div>
+        <figcaption>
+          <b>성공적인 직업생활 기출 분석 화면</b>
+          <ol class="legend">
+            <li><i>1</i>현행 기준으로 고친 기출의 ‘수정됨’ 표시</li>
+            <li><i>2</i>선택한 〈보기〉 항목</li>
+            <li><i>3</i>한 줄 판정</li>
+            <li><i>4</i>현행 법령 조문과 시행일</li>
+            <li><i>5</i>교과서 173쪽 50~52번째 줄만 잘라서 표시</li>
+          </ol>
+        </figcaption>
+      </figure>
+
+      <figure class="shot shot-ds">
+        <div class="frame crop" style="--x:560; --y:57; --w:560; --h:648; --iw:1120"><img src="shots/elective-analyze.png" alt="자료구조 문제 분석 화면의 근거 패널"></div>
+        <figcaption><b>자료구조 문제 분석 화면</b>선택과목. 선지의 근거를 올린 교과서의 <span class="nb">쪽·줄에서</span> 잘라 표시(근거 패널, 시연용 예시 데이터)</figcaption>
+      </figure>
+    </div>
+
+    <figure class="shot shot-setup">
+      <div class="setup-cards">
+        <div class="crop" style="--x:86; --y:263; --w:421; --h:364; --iw:1440"><img src="shots/elective-setup.png" alt="과목과 교과서"></div>
+        <div class="crop" style="--x:510; --y:263; --w:420; --h:427; --iw:1440"><img src="shots/elective-setup.png" alt="범위"></div>
+        <div class="crop" style="--x:934; --y:263; --w:420; --h:293; --iw:1440"><img src="shots/elective-setup.png" alt="필기와 수업 강조"></div>
+        <div class="crop" style="--x:934; --y:560; --w:420; --h:316; --iw:1440"><img src="shots/elective-setup.png" alt="문제 수와 난이도"></div>
+        <figcaption><b>선택과목 설정 화면</b>교과서 PDF, 출제 범위, 필기·수업 강조 내용, <span class="nb">문제 수·난이도</span> 지정(시연용 예시 데이터)</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <footer class="foot">
+    <p id="foot-left"></p>
+    <p id="foot-right"></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="poster.js"></script>
+</body>
+</html>

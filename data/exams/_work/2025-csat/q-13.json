@@ -1,0 +1,361 @@
+{
+  "original": {
+    "stem": "다음 [취업 계획 수립 절차]에 따라 (가)에 들어갈 [학생 A의 활동]을 <보기>에서 골라 수립 절차 순서대로 옳게 배열한 것은?",
+    "materials": [
+      {
+        "id": "m1",
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "[취업 계획 수립 절차]\n자기 분석 → 직무 선택 → 기업 정보 수집 → 채용 전형 준비\n[학생 A의 활동]\n(가)"
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "label": "보기",
+        "blocks": [
+          {
+            "kind": "items",
+            "items": [
+              {
+                "label": "ㄱ",
+                "text": "직업 가치관 검사를 실시하고, 자신의 장단점을 파악하였다."
+              },
+              {
+                "label": "ㄴ",
+                "text": "미래 전망, 급여 등을 토대로 프로그래머가 되기로 결심하였다."
+              },
+              {
+                "label": "ㄷ",
+                "text": "기업의 인재상, 매출, 채용 절차 등을 온라인에서 검색하였다."
+              },
+              {
+                "label": "ㄹ",
+                "text": "직무에 기반한 자기소개서와 경험 기술서 작성을 연습하였다."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "no": 1,
+        "text": "ㄱ － ㄴ － ㄷ － ㄹ"
+      },
+      {
+        "no": 2,
+        "text": "ㄱ － ㄹ － ㄴ － ㄷ"
+      },
+      {
+        "no": 3,
+        "text": "ㄴ － ㄱ － ㄷ － ㄹ"
+      },
+      {
+        "no": 4,
+        "text": "ㄴ － ㄱ － ㄹ － ㄷ"
+      },
+      {
+        "no": 5,
+        "text": "ㄷ － ㄹ － ㄱ － ㄴ"
+      }
+    ]
+  },
+  "issues": [],
+  "analysis": {
+    "focus": "취업 계획 수립 절차(자기 분석 → 직무 선택 → 기업 정보 수집 → 채용 전형 준비)의 각 단계에서 하는 활동을 알아야 한다.",
+    "concepts": [
+      {
+        "id": "c1",
+        "term": "취업 계획 수립 절차",
+        "definition": "자기 분석, 직종 및 직무 선택, 업종·기업 선택, 기업 정보 수집, 채용 전형 준비, 실전 연습을 거쳐 취업에 이른다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 31,
+            "lineEnd": 35,
+            "quote": "자기 분석 직종 및 직무 선택 업종 선택 기업 선택"
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 36,
+            "lineEnd": 41,
+            "quote": "기업 정보 수집 채용 전형 준비 실전 연습 취업"
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 83,
+            "lineStart": 12,
+            "lineEnd": 14,
+            "quote": "취업에 성공하기 위해서는 우선 자신의 능력과 적성을 고려해야 한다. 자기에 대한 분석을 통해 업종을 선택하고 기업에 대한 정보를 수집하여 관심 기업을 선택한다."
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "term": "자기 분석",
+        "definition": "자신의 강점과 약점, 흥미·성격·적성·가치관을 탐색하는 첫 단계이다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 5,
+            "lineEnd": 6,
+            "quote": "자신의 강점과 약점을 분석함. •자신의 흥미, 성격, 적성, 가치관을 탐색함."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "term": "기업 정보 수집",
+        "definition": "선택한 기업의 채용 절차, 인재상, 매출, 주력 상품 등을 홈페이지나 공시 자료로 조사하는 단계이다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 17,
+            "lineEnd": 19,
+            "quote": "자신이 선택한 기업의 채용 절차, 추구하는 인재상, 시장 점유율, 매출, 경쟁사 현황, 최고 경영자 정보, 주력 상품, 신사업 분야 등에 관한 정보를 수집함."
+          }
+        ]
+      }
+    ],
+    "choices": {
+      "1": {
+        "verdict": "true",
+        "summary": "정답: ㄱ－ㄴ－ㄷ－ㄹ 순서이다.",
+        "explanation": "ㄱ(가치관 검사, 장단점 파악)은 자기 분석, ㄴ(프로그래머 결심)은 직무 선택, ㄷ(인재상·매출·채용 절차 검색)은 기업 정보 수집, ㄹ(자기소개서 작성 연습)은 채용 전형 준비이다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 5,
+            "lineEnd": 6,
+            "quote": "자신의 강점과 약점을 분석함. •자신의 흥미, 성격, 적성, 가치관을 탐색함."
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 8,
+            "lineEnd": 10,
+            "quote": "기능·기술, 경영 지원, 연구 개발, 판매 영업, 생산 관리, 서비스직 등 NCS 관련 분야별 직무 수행 내용을 참고하여 자신에게 맞는 직종과 직무를 선택함."
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 17,
+            "lineEnd": 19,
+            "quote": "자신이 선택한 기업의 채용 절차, 추구하는 인재상, 시장 점유율, 매출, 경쟁사 현황, 최고 경영자 정보, 주력 상품, 신사업 분야 등에 관한 정보를 수집함."
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 22,
+            "lineEnd": 23,
+            "quote": "수집한 기업 정보 자료를 토대로 입사 지원서와 자기소개서를 작성함."
+          }
+        ]
+      },
+      "2": {
+        "verdict": "false",
+        "summary": "오답: 자기소개서 연습(ㄹ)은 마지막 단계이다.",
+        "explanation": "자기소개서와 경험 기술서 작성은 기업 정보를 바탕으로 하는 채용 전형 준비 단계라서 맨 뒤에 와야 한다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 22,
+            "lineEnd": 23,
+            "quote": "수집한 기업 정보 자료를 토대로 입사 지원서와 자기소개서를 작성함."
+          }
+        ]
+      },
+      "3": {
+        "verdict": "false",
+        "summary": "오답: 자기 분석(ㄱ)이 직무 선택(ㄴ)보다 먼저이다.",
+        "explanation": "직무를 고르기 전에 먼저 자신의 가치관과 장단점을 분석해야 한다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 83,
+            "lineStart": 12,
+            "lineEnd": 14,
+            "quote": "취업에 성공하기 위해서는 우선 자신의 능력과 적성을 고려해야 한다. 자기에 대한 분석을 통해 업종을 선택하고 기업에 대한 정보를 수집하여 관심 기업을 선택한다."
+          }
+        ]
+      },
+      "4": {
+        "verdict": "false",
+        "summary": "오답: 첫 단계와 마지막 두 단계의 순서가 틀렸다.",
+        "explanation": "자기 분석(ㄱ)이 먼저이고, 기업 정보 수집(ㄷ)을 한 뒤 그 자료로 자기소개서를 준비(ㄹ)한다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 31,
+            "lineEnd": 35,
+            "quote": "자기 분석 직종 및 직무 선택 업종 선택 기업 선택"
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 36,
+            "lineEnd": 41,
+            "quote": "기업 정보 수집 채용 전형 준비 실전 연습 취업"
+          }
+        ]
+      },
+      "5": {
+        "verdict": "false",
+        "summary": "오답: 순서가 거꾸로 되었다.",
+        "explanation": "기업 정보 수집과 채용 전형 준비는 자기 분석과 직무 선택이 끝난 뒤에 한다.",
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 31,
+            "lineEnd": 35,
+            "quote": "자기 분석 직종 및 직무 선택 업종 선택 기업 선택"
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 36,
+            "lineEnd": 41,
+            "quote": "기업 정보 수집 채용 전형 준비 실전 연습 취업"
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "materialId": "m2",
+        "label": "ㄱ",
+        "judgement": {
+          "verdict": "na",
+          "summary": "자기 분석 단계의 활동이다.",
+          "explanation": "직업 가치관 검사와 장단점 파악은 자신의 강점·약점과 가치관을 탐색하는 자기 분석 활동이다.",
+          "evidence": [
+            {
+              "type": "textbook",
+              "pdfPage": 84,
+              "lineStart": 5,
+              "lineEnd": 6,
+              "quote": "자신의 강점과 약점을 분석함. •자신의 흥미, 성격, 적성, 가치관을 탐색함."
+            }
+          ]
+        }
+      },
+      {
+        "materialId": "m2",
+        "label": "ㄴ",
+        "judgement": {
+          "verdict": "na",
+          "summary": "직무 선택 단계의 활동이다.",
+          "explanation": "미래 전망과 급여를 따져 프로그래머가 되기로 한 것은 자신에게 맞는 직종과 직무를 고르는 활동이다.",
+          "evidence": [
+            {
+              "type": "textbook",
+              "pdfPage": 84,
+              "lineStart": 8,
+              "lineEnd": 10,
+              "quote": "기능·기술, 경영 지원, 연구 개발, 판매 영업, 생산 관리, 서비스직 등 NCS 관련 분야별 직무 수행 내용을 참고하여 자신에게 맞는 직종과 직무를 선택함."
+            }
+          ]
+        }
+      },
+      {
+        "materialId": "m2",
+        "label": "ㄷ",
+        "judgement": {
+          "verdict": "na",
+          "summary": "기업 정보 수집 단계의 활동이다.",
+          "explanation": "기업의 인재상, 매출, 채용 절차를 검색하는 것은 기업 정보 수집 활동이다.",
+          "evidence": [
+            {
+              "type": "textbook",
+              "pdfPage": 84,
+              "lineStart": 17,
+              "lineEnd": 19,
+              "quote": "자신이 선택한 기업의 채용 절차, 추구하는 인재상, 시장 점유율, 매출, 경쟁사 현황, 최고 경영자 정보, 주력 상품, 신사업 분야 등에 관한 정보를 수집함."
+            }
+          ]
+        }
+      },
+      {
+        "materialId": "m2",
+        "label": "ㄹ",
+        "judgement": {
+          "verdict": "na",
+          "summary": "채용 전형 준비 단계의 활동이다.",
+          "explanation": "자기소개서와 경험 기술서 작성 연습은 수집한 기업 정보를 바탕으로 서류 전형을 준비하는 활동이다.",
+          "evidence": [
+            {
+              "type": "textbook",
+              "pdfPage": 84,
+              "lineStart": 22,
+              "lineEnd": 23,
+              "quote": "수집한 기업 정보 자료를 토대로 입사 지원서와 자기소개서를 작성함."
+            }
+          ]
+        }
+      }
+    ],
+    "materials": [
+      {
+        "materialId": "m1",
+        "summary": "취업 계획 수립 절차 네 단계와 그에 맞춰 넣을 학생 A의 활동 칸(가)이다.",
+        "points": [
+          "절차는 자기 분석 → 직무 선택 → 기업 정보 수집 → 채용 전형 준비의 네 단계이다.",
+          "(가)에는 <보기>의 네 활동이 단계 순서대로 들어간다.",
+          "각 활동이 어느 단계에 해당하는지 하나씩 짝지은 뒤 순서대로 늘어놓는다."
+        ],
+        "evidence": [
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 31,
+            "lineEnd": 35,
+            "quote": "자기 분석 직종 및 직무 선택 업종 선택 기업 선택"
+          },
+          {
+            "type": "textbook",
+            "pdfPage": 84,
+            "lineStart": 36,
+            "lineEnd": 41,
+            "quote": "기업 정보 수집 채용 전형 준비 실전 연습 취업"
+          }
+        ]
+      },
+      {
+        "materialId": "m2",
+        "summary": "학생 A가 한 취업 준비 활동 네 가지이다.",
+        "points": [
+          "ㄱ: 검사와 장단점 → 나를 아는 활동.",
+          "ㄴ: 직업 결정 → 무엇을 할지 고르는 활동.",
+          "ㄷ: 기업 조사 → 어디에 지원할지 알아보는 활동.",
+          "ㄹ: 서류 작성 연습 → 지원을 준비하는 활동."
+        ],
+        "evidence": []
+      }
+    ],
+    "answer": 1,
+    "answerReason": "자기 분석(ㄱ) → 직무 선택(ㄴ) → 기업 정보 수집(ㄷ) → 채용 전형 준비(ㄹ) 순서이다.",
+    "clusterIds": [],
+    "difficulty": 1,
+    "difficultyReason": "각 활동을 절차의 단계에 그대로 대응시키면 되는 문제이다."
+  },
+  "unitIds": [
+    "3-2-1"
+  ],
+  "tags": [
+    "취업 계획 수립",
+    "자기 분석",
+    "기업 정보 수집",
+    "채용 전형 준비",
+    "순서 배열형"
+  ]
+}

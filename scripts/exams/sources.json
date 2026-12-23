@@ -1,0 +1,175 @@
+{
+  "_note": "KICE (suneung.re.kr) board posts used for each exam. fileSeq values are the fn_fileDown() ids; download URL = https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=<id>. The 직업탐구 files are zips of all six subjects; only the 성공적인 직업생활 PDF is kept (scripts/exams/pick_pdf.py).",
+  "exams": [
+    {
+      "id": "2022-june",
+      "year": 2022,
+      "kind": "june",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5063565",
+      "problem": "3854858fca8982d058209d863be354b5",
+      "answer": "2bf205f8970e20865bfd60a5e00751d2"
+    },
+    {
+      "id": "2022-sept",
+      "year": 2022,
+      "kind": "sept",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5064689",
+      "problem": "20079b379a6b5f40950ff9dbbc8376dc",
+      "answer": "eb4bf11f92cef0a2d133fb66af940d88"
+    },
+    {
+      "id": "2022-csat",
+      "year": 2022,
+      "kind": "csat",
+      "boardID": "1500234",
+      "m": "0403",
+      "boardSeq": "5070159",
+      "problem": "1d68baafe4f71c619ce490fdc7250c6f",
+      "answer": "baa06a40d8527806b128d94ef61718f3"
+    },
+    {
+      "id": "2023-june",
+      "year": 2023,
+      "kind": "june",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5076588",
+      "problem": "e9ead4d0c0fc298ddb0ad1a34290754e",
+      "answer": "62d5316929a90d776b8a5910913e98ea"
+    },
+    {
+      "id": "2023-sept",
+      "year": 2023,
+      "kind": "sept",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5077477",
+      "problem": "a52d016a5f010482093ddaea998579e6",
+      "answer": "15b3e862af397596d7d25e70fc60c5e0"
+    },
+    {
+      "id": "2023-csat",
+      "year": 2023,
+      "kind": "csat",
+      "boardID": "1500234",
+      "m": "0403",
+      "boardSeq": "5080820",
+      "problem": "ac023993684d663e8e589d44512e7899",
+      "answer": "576a1469866c3a9a447b93aafc3635bc"
+    },
+    {
+      "id": "2024-june",
+      "year": 2024,
+      "kind": "june",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5084517",
+      "problem": "4926d44549f3fc64e85cea8f20c375ec",
+      "answer": "6bd884ba06f1392214bbacdba4d981b5"
+    },
+    {
+      "id": "2024-sept",
+      "year": 2024,
+      "kind": "sept",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5085151",
+      "problem": "bbb85269a367c0f0371bd6227057c7dd",
+      "answer": "0988d4c90af736bd764c92d738e1e9f4"
+    },
+    {
+      "id": "2024-csat",
+      "year": 2024,
+      "kind": "csat",
+      "boardID": "1500234",
+      "m": "0403",
+      "boardSeq": "5086087",
+      "problem": "303c1a982c5ed306c22bde9f49b539da",
+      "answer": "a168a20011211ac4098db933f04e65d5"
+    },
+    {
+      "id": "2025-june",
+      "year": 2025,
+      "kind": "june",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5086957",
+      "problem": "514488bb979579da28cadde75f434e7a",
+      "answer": "4633603926f5f16220f01e0c17197789"
+    },
+    {
+      "id": "2025-sept",
+      "year": 2025,
+      "kind": "sept",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5087691",
+      "problem": "f2edd3aeecc0ccd652fd1bdbfaada068",
+      "answer": "6dc0aea838fc0c094204e4b1d72bd698"
+    },
+    {
+      "id": "2025-csat",
+      "year": 2025,
+      "kind": "csat",
+      "boardID": "1500234",
+      "m": "0403",
+      "boardSeq": "5089358",
+      "problem": "3c087966e91f08276b7f7e2ec51000e1",
+      "answer": "e2ec125906cd1b21fbaf2ade965f6b28"
+    },
+    {
+      "id": "2026-june",
+      "year": 2026,
+      "kind": "june",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5090178",
+      "problem": "df81bd94f411bddc0c77b44febaae9c0",
+      "answer": "ab601122441cf7aa8c4f94faf88ab2af"
+    },
+    {
+      "id": "2026-sept",
+      "year": 2026,
+      "kind": "sept",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5091399",
+      "problem": "b13610db5ae1120410a9f7d7c5a7f1b8",
+      "answer": "7451750e263f39e7e049d5f8fe0904df"
+    },
+    {
+      "id": "2026-csat",
+      "year": 2026,
+      "kind": "csat",
+      "boardID": "1500234",
+      "m": "0403",
+      "boardSeq": "5093795",
+      "problem": "4433f1f3034118bd6b0759531be90924",
+      "answer": "e6f5e94418e2c5a084810f528a34b2f3"
+    },
+    {
+      "id": "2027-june",
+      "year": 2027,
+      "kind": "june",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5095392",
+      "problem": "30cdf7ed1fa95ac0b9f8084ca4c1970b",
+      "answer": "8aa3884813bbd2842cb0fb0be119deb8"
+    },
+    {
+      "id": "2027-sept",
+      "year": 2027,
+      "kind": "sept",
+      "boardID": "1500236",
+      "m": "0403",
+      "boardSeq": "5096537",
+      "problem": "b7812dc595c0826d9e752658d7be35c0",
+      "answer": "2f84bfd658edc7af5807e46068508f97"
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+[
+ {
+  "id": "1",
+  "parentId": null,
+  "level": 1,
+  "title": "일과 직업",
+  "pdfPageStart": 8,
+  "pdfPageEnd": 31
+ },
+ {
+  "id": "1-1",
+  "parentId": "1",
+  "level": 2,
+  "title": "일과 직업의 의미와 가치",
+  "pdfPageStart": 10,
+  "pdfPageEnd": 17
+ },
+ {
+  "id": "1-1-1",
+  "parentId": "1-1",
+  "level": 3,
+  "title": "일과 직업의 의미",
+  "pdfPageStart": 11,
+  "pdfPageEnd": 13
+ },
+ {
+  "id": "1-1-2",
+  "parentId": "1-1",
+  "level": 3,
+  "title": "직업의 가치",
+  "pdfPageStart": 14,
+  "pdfPageEnd": 16
+ },
+ {
+  "id": "1-2",
+  "parentId": "1",
+  "level": 2,
+  "title": "생애 발달과 직업적 성공",
+  "pdfPageStart": 18,
+  "pdfPageEnd": 27
+ },
+ {
+  "id": "1-2-1",
+  "parentId": "1-2",
+  "level": 3,
+  "title": "생애 발달의 개념과 과정",
+  "pdfPageStart": 19,
+  "pdfPageEnd": 21
+ },
+ {
+  "id": "1-2-2",
+  "parentId": "1-2",
+  "level": 3,
+  "title": "생애 발달 과정에서의 직업적 성공",
+  "pdfPageStart": 22,
+  "pdfPageEnd": 26
+ },
+ {
+  "id": "2",
+  "parentId": null,
+  "level": 1,
+  "title": "진로 직업 설계와 직업 기초 능력",
+  "pdfPageStart": 32,
+  "pdfPageEnd": 69
+ },
+ {
+  "id": "2-1",
+  "parentId": "2",
+  "level": 2,
+  "title": "진로 직업 탐색과 설계",
+  "pdfPageStart": 34,
+  "pdfPageEnd": 45
+ },
+ {
+  "id": "2-1-1",
+  "parentId": "2-1",
+  "level": 3,
+  "title": "진로와 직업에 대한 정보 탐색",
+  "pdfPageStart": 35,
+  "pdfPageEnd": 37
+ },
+ {
+  "id": "2-1-2",
+  "parentId": "2-1",
+  "level": 3,
+  "title": "성공한 직업인의 진로 직업 설계",
+  "pdfPageStart": 38,
+  "pdfPageEnd": 41
+ },
+ {
+  "id": "2-1-3",
+  "parentId": "2-1",
+  "level": 3,
+  "title": "합리적인 진로 직업 설계",
+  "pdfPageStart": 42,
+  "pdfPageEnd": 44
+ },
+ {
+  "id": "2-2",
+  "parentId": "2",
+  "level": 2,
+  "title": "직업 기초 능력의 종류",
+  "pdfPageStart": 46,
+  "pdfPageEnd": 57
+ },
+ {
+  "id": "2-2-1",
+  "parentId": "2-2",
+  "level": 3,
+  "title": "직업 기초 능력의 의미",
+  "pdfPageStart": 47,
+  "pdfPageEnd": 47
+ },
+ {
+  "id": "2-2-2",
+  "parentId": "2-2",
+  "level": 3,
+  "title": "직업 기초 능력의 영역",
+  "pdfPageStart": 48,
+  "pdfPageEnd": 56
+ },
+ {
+  "id": "2-3",
+  "parentId": "2",
+  "level": 2,
+  "title": "직업 기초 능력의 개발",
+  "pdfPageStart": 58,
+  "pdfPageEnd": 65
+ },
+ {
+  "id": "2-3-1",
+  "parentId": "2-3",
+  "level": 3,
+  "title": "직업 기초 능력과 성공적인 직업 생활",
+  "pdfPageStart": 59,
+  "pdfPageEnd": 59
+ },
+ {
+  "id": "2-3-2",
+  "parentId": "2-3",
+  "level": 3,
+  "title": "직업 기초 능력의 향상",
+  "pdfPageStart": 60,
+  "pdfPageEnd": 64
+ },
+ {
+  "id": "3",
+  "parentId": null,
+  "level": 1,
+  "title": "취업과 창업",
+  "pdfPageStart": 70,
+  "pdfPageEnd": 127
+ },
+ {
+  "id": "3-1",
+  "parentId": "3",
+  "level": 2,
+  "title": "합리적 의사 결정과 취업",
+  "pdfPageStart": 72,
+  "pdfPageEnd": 81
+ },
+ {
+  "id": "3-1-1",
+  "parentId": "3-1",
+  "level": 3,
+  "title": "합리적인 의사 결정",
+  "pdfPageStart": 73,
+  "pdfPageEnd": 77
+ },
+ {
+  "id": "3-1-2",
+  "parentId": "3-1",
+  "level": 3,
+  "title": "경력 개발 경로와 취업",
+  "pdfPageStart": 78,
+  "pdfPageEnd": 80
+ },
+ {
+  "id": "3-2",
+  "parentId": "3",
+  "level": 2,
+  "title": "취업 계획과 구직 활동",
+  "pdfPageStart": 82,
+  "pdfPageEnd": 93
+ },
+ {
+  "id": "3-2-1",
+  "parentId": "3-2",
+  "level": 3,
+  "title": "취업 계획의 수립",
+  "pdfPageStart": 83,
+  "pdfPageEnd": 85
+ },
+ {
+  "id": "3-2-2",
+  "parentId": "3-2",
+  "level": 3,
+  "title": "효과적인 구직 활동",
+  "pdfPageStart": 86,
+  "pdfPageEnd": 92
+ },
+ {
+  "id": "3-3",
+  "parentId": "3",
+  "level": 2,
+  "title": "면접과 이미지 메이킹",
+  "pdfPageStart": 94,
+  "pdfPageEnd": 109
+ },
+ {
+  "id": "3-3-1",
+  "parentId": "3-3",
+  "level": 3,
+  "title": "면접의 개념과 유형",
+  "pdfPageStart": 95,
+  "pdfPageEnd": 101
+ },
+ {
+  "id": "3-3-2",
+  "parentId": "3-3",
+  "level": 3,
+  "title": "이미지 메이킹의 의미와 요소",
+  "pdfPageStart": 102,
+  "pdfPageEnd": 108
+ },
+ {
+  "id": "3-4",
+  "parentId": "3",
+  "level": 2,
+  "title": "창업 절차와 실제",
+  "pdfPageStart": 110,
+  "pdfPageEnd": 123
+ },
+ {
+  "id": "3-4-1",
+  "parentId": "3-4",
+  "level": 3,
+  "title": "창업의 의미와 절차",
+  "pdfPageStart": 111,
+  "pdfPageEnd": 117
+ },
+ {
+  "id": "3-4-2",
+  "parentId": "3-4",
+  "level": 3,
+  "title": "창업의 실제",
+  "pdfPageStart": 118,
+  "pdfPageEnd": 122
+ },
+ {
+  "id": "4",
+  "parentId": null,
+  "level": 1,
+  "title": "직업 생활과 직업 윤리",
+  "pdfPageStart": 128,
+  "pdfPageEnd": 165
+ },
+ {
+  "id": "4-1",
+  "parentId": "4",
+  "level": 2,
+  "title": "직업 생활에 대한 이해",
+  "pdfPageStart": 130,
+  "pdfPageEnd": 139
+ },
+ {
+  "id": "4-1-1",
+  "parentId": "4-1",
+  "level": 3,
+  "title": "다양한 직업 생활 모습",
+  "pdfPageStart": 131,
+  "pdfPageEnd": 135
+ },
+ {
+  "id": "4-1-2",
+  "parentId": "4-1",
+  "level": 3,
+  "title": "직업 생활의 의미와 중요성",
+  "pdfPageStart": 136,
+  "pdfPageEnd": 138
+ },
+ {
+  "id": "4-2",
+  "parentId": "4",
+  "level": 2,
+  "title": "직장에서의 인간관계",
+  "pdfPageStart": 140,
+  "pdfPageEnd": 149
+ },
+ {
+  "id": "4-2-1",
+  "parentId": "4-2",
+  "level": 3,
+  "title": "직업인의 기본자세",
+  "pdfPageStart": 141,
+  "pdfPageEnd": 143
+ },
+ {
+  "id": "4-2-2",
+  "parentId": "4-2",
+  "level": 3,
+  "title": "직장 내 인간관계 갈등과 극복",
+  "pdfPageStart": 144,
+  "pdfPageEnd": 148
+ },
+ {
+  "id": "4-3",
+  "parentId": "4",
+  "level": 2,
+  "title": "직업 윤리와 사회 문제",
+  "pdfPageStart": 150,
+  "pdfPageEnd": 161
+ },
+ {
+  "id": "4-3-1",
+  "parentId": "4-3",
+  "level": 3,
+  "title": "직업 윤리",
+  "pdfPageStart": 151,
+  "pdfPageEnd": 153
+ },
+ {
+  "id": "4-3-2",
+  "parentId": "4-3",
+  "level": 3,
+  "title": "직업 윤리와 사회 윤리",
+  "pdfPageStart": 154,
+  "pdfPageEnd": 160
+ },
+ {
+  "id": "5",
+  "parentId": null,
+  "level": 1,
+  "title": "근로관계와 산업 안전",
+  "pdfPageStart": 166,
+  "pdfPageEnd": 223
+ },
+ {
+  "id": "5-1",
+  "parentId": "5",
+  "level": 2,
+  "title": "근로관계와 법",
+  "pdfPageStart": 168,
+  "pdfPageEnd": 181
+ },
+ {
+  "id": "5-1-1",
+  "parentId": "5-1",
+  "level": 3,
+  "title": "근로 관련 법",
+  "pdfPageStart": 169,
+  "pdfPageEnd": 171
+ },
+ {
+  "id": "5-1-2",
+  "parentId": "5-1",
+  "level": 3,
+  "title": "근로관계와 근로 계약 체결",
+  "pdfPageStart": 172,
+  "pdfPageEnd": 175
+ },
+ {
+  "id": "5-1-3",
+  "parentId": "5-1",
+  "level": 3,
+  "title": "권익의 침해와 차별 시정",
+  "pdfPageStart": 176,
+  "pdfPageEnd": 180
+ },
+ {
+  "id": "5-2",
+  "parentId": "5",
+  "level": 2,
+  "title": "고용 서비스와 사회 제도",
+  "pdfPageStart": 182,
+  "pdfPageEnd": 191
+ },
+ {
+  "id": "5-2-1",
+  "parentId": "5-2",
+  "level": 3,
+  "title": "고용 서비스의 의미와 중요성",
+  "pdfPageStart": 183,
+  "pdfPageEnd": 185
+ },
+ {
+  "id": "5-2-2",
+  "parentId": "5-2",
+  "level": 3,
+  "title": "고용 보험 제도",
+  "pdfPageStart": 186,
+  "pdfPageEnd": 190
+ },
+ {
+  "id": "5-3",
+  "parentId": "5",
+  "level": 2,
+  "title": "협력적 노사 관계",
+  "pdfPageStart": 192,
+  "pdfPageEnd": 203
+ },
+ {
+  "id": "5-3-1",
+  "parentId": "5-3",
+  "level": 3,
+  "title": "노사 관계의 의미와 중요성",
+  "pdfPageStart": 193,
+  "pdfPageEnd": 195
+ },
+ {
+  "id": "5-3-2",
+  "parentId": "5-3",
+  "level": 3,
+  "title": "노동조합과 사용자 단체",
+  "pdfPageStart": 196,
+  "pdfPageEnd": 199
+ },
+ {
+  "id": "5-3-3",
+  "parentId": "5-3",
+  "level": 3,
+  "title": "상생의 노사 문화",
+  "pdfPageStart": 200,
+  "pdfPageEnd": 202
+ },
+ {
+  "id": "5-4",
+  "parentId": "5",
+  "level": 2,
+  "title": "산업 안전과 재해 예방",
+  "pdfPageStart": 204,
+  "pdfPageEnd": 219
+ },
+ {
+  "id": "5-4-1",
+  "parentId": "5-4",
+  "level": 3,
+  "title": "안전사고 원인",
+  "pdfPageStart": 205,
+  "pdfPageEnd": 207
+ },
+ {
+  "id": "5-4-2",
+  "parentId": "5-4",
+  "level": 3,
+  "title": "산업 안전사고 형태별 안전 대책",
+  "pdfPageStart": 208,
+  "pdfPageEnd": 210
+ },
+ {
+  "id": "5-4-3",
+  "parentId": "5-4",
+  "level": 3,
+  "title": "산업 재해 예방 대책과 처리 방법",
+  "pdfPageStart": 211,
+  "pdfPageEnd": 218
+ },
+ {
+  "id": "6",
+  "parentId": null,
+  "level": 1,
+  "title": "경력 관리와 평생 학습",
+  "pdfPageStart": 224,
+  "pdfPageEnd": 265
+ },
+ {
+  "id": "6-1",
+  "parentId": "6",
+  "level": 2,
+  "title": "경력 관리와 개발",
+  "pdfPageStart": 226,
+  "pdfPageEnd": 239
+ },
+ {
+  "id": "6-1-1",
+  "parentId": "6-1",
+  "level": 3,
+  "title": "경력의 의미와 중요성",
+  "pdfPageStart": 227,
+  "pdfPageEnd": 231
+ },
+ {
+  "id": "6-1-2",
+  "parentId": "6-1",
+  "level": 3,
+  "title": "경력 개발 방법",
+  "pdfPageStart": 232,
+  "pdfPageEnd": 238
+ },
+ {
+  "id": "6-2",
+  "parentId": "6",
+  "level": 2,
+  "title": "평생 학습",
+  "pdfPageStart": 240,
+  "pdfPageEnd": 251
+ },
+ {
+  "id": "6-2-1",
+  "parentId": "6-2",
+  "level": 3,
+  "title": "평생 학습의 의미와 중요성",
+  "pdfPageStart": 241,
+  "pdfPageEnd": 243
+ },
+ {
+  "id": "6-2-2",
+  "parentId": "6-2",
+  "level": 3,
+  "title": "평생 학습의 활성화 방안",
+  "pdfPageStart": 244,
+  "pdfPageEnd": 250
+ },
+ {
+  "id": "6-3",
+  "parentId": "6",
+  "level": 2,
+  "title": "미래 사회와 직업 세계의 변화",
+  "pdfPageStart": 252,
+  "pdfPageEnd": 261
+ },
+ {
+  "id": "6-3-1",
+  "parentId": "6-3",
+  "level": 3,
+  "title": "직업 세계의 변화 동향과 특징",
+  "pdfPageStart": 253,
+  "pdfPageEnd": 255
+ },
+ {
+  "id": "6-3-2",
+  "parentId": "6-3",
+  "level": 3,
+  "title": "미래 사회와 직업 세계의 변화",
+  "pdfPageStart": 256,
+  "pdfPageEnd": 260
+ }
+]

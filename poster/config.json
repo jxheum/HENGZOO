@@ -1,0 +1,27 @@
+{
+  "_안내": "팀 정보는 여기만 고치면 돼요. 비워 두면 포스터에 '입력하세요' 자리 표시가 보여요. 고친 뒤 bash poster/build.sh",
+
+  "projectName": "행ZOO",
+  "subject": "인공지능 모델링",
+  "teamName": "행ZOO",
+  "members": ["이우주", "김하주", "박광훈", "전형주", "최호현"],
+  "teacher": "김수민",
+  "school": "",
+
+  "event": "단원진로학술제",
+  "eventDate": "12. 13.",
+
+  "_측정값": "서버를 만들 때 직접 잰 값(실측). 데이터 수치와 달리 스크립트가 계산하지 못하므로 여기에 적어 둔다.",
+  "measured": {
+    "newProblemCorrect": "7/7",
+    "newProblemCitations": "약 110건",
+    "fastSeconds": "13~21초",
+    "standardSeconds": "38~47초"
+  },
+
+  "_예시": "포스터에 예시로 싣는 기출 문항(데이터에서 읽어 온다).",
+  "featured": {
+    "proof": { "questionId": "2022-csat-10", "item": "ㄷ" },
+    "revision": { "questionId": "2022-csat-10" }
+  }
+}

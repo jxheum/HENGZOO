@@ -1,0 +1,1998 @@
+{
+  "_doc": "유형 묶음의 원본. clusters = 묶음 정의(questionIds 는 apply.py 가 assignments 에서 다시 만든다), assignments = 문항 id → 묶음 id, difficulty = 난이도 보정(was = 보정 전 값, 확인용). 고친 뒤 python3 scripts/exams/clusters/apply.py",
+  "clusters": [
+    {
+      "id": "c-work-values",
+      "kind": "concept",
+      "unitId": "1-1-2",
+      "title": "직업 가치관",
+      "description": "내적·외적 직업 가치관 구분과 워크넷 아홉 가지 직업 가치(성취, 변화 지향, 직업 안정, 경제적 보상 등)를 사례나 검사 결과에 적용하는 문항이며, 직업 생활의 개인적·사회적 의미 자체는 '직업 생활의 의미'로 간다."
+    },
+    {
+      "id": "c-meaning-of-work",
+      "kind": "concept",
+      "unitId": "4-1-2",
+      "title": "일과 직업 생활의 의미",
+      "description": "직업 생활의 개인적 의미(생계 유지, 자아실현, 가치 실현, 소속감)와 사회적 의미(역할 분담, 사회 통합), 매슬로 욕구 위계를 다루는 문항이며, 직업이 되기 위한 요건은 '직업의 요건'으로, 직업 가치 항목은 '직업 가치관'으로 간다."
+    },
+    {
+      "id": "c-job-requirements",
+      "kind": "concept",
+      "unitId": "1-1-1",
+      "title": "직업의 요건",
+      "description": "어떤 활동이 직업이 되기 위한 요건(계속성·경제성·사회성·윤리성)과 일·직업의 뜻을 사례나 말에 적용하는 문항이며, 직업 가치관과 직업 생활의 의미는 각 묶음으로 간다."
+    },
+    {
+      "id": "c-life-development",
+      "kind": "concept",
+      "unitId": "1-2-1",
+      "title": "생애 발달 단계와 발달 과업",
+      "description": "나이나 과업으로 생애 발달 단계(청소년기·성년기·중년기·노년기 등)를 정하고 해비거스트의 단계별 발달 과업을 판단하는 문항이며, 직장 안의 경력 단계는 '경력 단계와 경력 개발'로 간다."
+    },
+    {
+      "id": "c-career-development",
+      "kind": "concept",
+      "unitId": "6-1-2",
+      "title": "경력 단계와 경력 개발",
+      "description": "경력 초기·중기·말기 같은 경력 단계와 수퍼의 단계, 조직 사회화, 평생직장·평생 직업, 경력 개발 계획 5단계와 경력 개발 방법을 다루는 문항이며, 생애 전체의 발달 단계만 묻는 것은 제외한다."
+    },
+    {
+      "id": "c-flexible-work",
+      "kind": "concept",
+      "unitId": "4-1-1",
+      "title": "다양한 근무 형태와 유연 근로 시간제",
+      "description": "교대·원격·재택 근무 같은 근무 형태와 탄력적·선택적·재량·사업장 밖 간주 근로 시간제, 보상 휴가제의 구별과 도입 절차를 다루는 문항이며, 출산·육아 관련 휴가와 급여는 '모성 보호와 출산·육아 지원'으로, 법정 근로 시간·휴게 계산은 '근로 시간·휴게·휴일'로 간다."
+    },
+    {
+      "id": "c-work-ethics",
+      "kind": "concept",
+      "unitId": "4-3-2",
+      "title": "분야별 직업 윤리(정보·환경·생명 윤리)",
+      "description": "개인 정보 유출, 환경 오염, 생명 과학 연구처럼 사회 문제와 관련된 정보·환경·생명 윤리와 직업마다 특수한 윤리를 사례에서 찾는 문항이며, 정직과 신용·공정 경쟁 같은 기본 원칙과 직업인의 기본자세는 '직업 윤리의 기본 원칙'으로 간다."
+    },
+    {
+      "id": "c-ethics-principles",
+      "kind": "concept",
+      "unitId": "4-3-1",
+      "title": "직업 윤리의 기본 원칙과 기본자세",
+      "description": "정직과 신용·공정 경쟁·전문성·객관성·고객 중심의 원칙 같은 직업 윤리의 기본 원칙, 근로 윤리·공동체 윤리, 준법성·성실성 같은 직업인의 기본자세를 사례에서 찾는 문항이며, 정보·환경·생명 윤리는 '분야별 직업 윤리'로 간다."
+    },
+    {
+      "id": "c-basic-competency",
+      "kind": "concept",
+      "unitId": "2-2-2",
+      "title": "직업 기초 능력 영역과 하위 능력",
+      "description": "NCS 직업 기초 능력 10개 영역(의사소통·수리·문제 해결·자원 관리·대인 관계·정보·기술·조직 이해 능력 등)과 그 하위 능력을 업무·경험 사례에 연결하는 문항이며, 향상 방법과 직업 기초 능력 평가의 능력군은 '직업 기초 능력 향상과 평가'로, NCS 분류 체계는 'NCS 분류 체계와 직무 기술서'로 간다."
+    },
+    {
+      "id": "c-competency-development",
+      "kind": "concept",
+      "unitId": "2-3-2",
+      "title": "직업 기초 능력 향상과 평가",
+      "description": "부족한 직업 기초 능력을 기르는 향상 방법과, 직업 기초 능력 평가의 능력군(기초·직장 적응·업무 처리 능력군 등)에 어떤 영역이 묶이는지를 다루는 문항이다."
+    },
+    {
+      "id": "c-ncs",
+      "kind": "concept",
+      "unitId": "3-1-2",
+      "title": "NCS 분류 체계와 직무 기술서",
+      "description": "국가직무능력표준(NCS)의 대·중·소·세분류, 능력 단위·능력 단위 요소·수준·코드, 학습모듈, NCS 검색 화면과 직무 기술서를 읽는 문항이며, 직업 기초 능력 영역만 묻는 것은 제외한다."
+    },
+    {
+      "id": "c-career-decision",
+      "kind": "concept",
+      "unitId": "3-1-1",
+      "title": "하렌의 진로 의사 결정 유형",
+      "description": "하렌의 합리적·직관적·의존적 의사 결정 유형을 인물의 결정 방식에서 찾고 유형별 특징을 판단하는 문항이며, 합리적 의사 결정의 단계와 영향 요인은 '진로 의사 결정 과정과 요인'으로 간다."
+    },
+    {
+      "id": "c-decision-process",
+      "kind": "concept",
+      "unitId": "3-1-1",
+      "title": "진로 의사 결정 과정과 요인",
+      "description": "합리적인 진로 의사 결정 5단계(문제 인식→정보 탐색→대안 선택→대안 평가 및 결정→실행)와 진로 의사 결정에 영향을 주는 개인적·환경적 요인을 다루는 문항이며, 하렌의 유형 판별은 '하렌의 진로 의사 결정 유형'으로 간다."
+    },
+    {
+      "id": "c-job-plan",
+      "kind": "concept",
+      "unitId": "3-2-1",
+      "title": "취업 계획 수립 절차",
+      "description": "자기 분석 → 직무·업종 선택 → 기업 정보 수집 → 채용 전형 준비로 이어지는 취업 계획 수립 단계와 단계별 활동을 묻는 문항이며, 채용 공고 읽기는 '채용 공고와 입사 지원'으로 간다."
+    },
+    {
+      "id": "c-recruitment",
+      "kind": "concept",
+      "unitId": "3-2-2",
+      "title": "채용 공고와 입사 지원",
+      "description": "채용 공고문의 채용 정보(직무·전형 정보), 블라인드 채용, NCS 기반 입사 지원서·자기소개서·경험(경력) 기술서 같은 입사 지원 서류를 다루는 문항이며, 면접 방식의 특징은 '면접 유형'으로 간다."
+    },
+    {
+      "id": "c-employment-services",
+      "kind": "concept",
+      "unitId": "5-2-1",
+      "title": "고용 서비스와 직업 정보 탐색",
+      "description": "워크넷 같은 공공 고용 정보 사이트와 고용 센터의 고용 서비스, 직업·채용 정보를 얻는 방법을 다루는 문항이다."
+    },
+    {
+      "id": "c-interview",
+      "kind": "concept",
+      "unitId": "3-3-1",
+      "title": "면접 유형",
+      "description": "개인·집단, 토론·프레젠테이션·상황·압박·직무 역량·블라인드 면접 등 면접의 대상·방식·내용에 따른 유형과 평가 요소를 구별하는 문항이다."
+    },
+    {
+      "id": "c-startup-types",
+      "kind": "concept",
+      "unitId": "3-4-1",
+      "title": "창업 유형과 장단점",
+      "description": "신규 창업, 프랜차이즈 창업, 기존 사업체 인수 창업을 사례에서 구별하고 각각의 장단점을 비교하는 문항이다."
+    },
+    {
+      "id": "c-startup-basics",
+      "kind": "concept",
+      "unitId": "3-4-1",
+      "title": "창업의 의미와 조건",
+      "description": "창업의 좁은·넓은 의미와 법상 창업, 창업의 조건(창업자·창업 아이템·창업 자금·시장)과 창업자의 기본 자질을 사례에서 찾는 문항이며, 창업 유형의 장단점과 자금 분류는 각 묶음으로 간다."
+    },
+    {
+      "id": "c-startup-process",
+      "kind": "concept",
+      "unitId": "3-4-1",
+      "title": "창업 절차·사업 타당성 분석·사업자 등록",
+      "description": "창업 절차, 사업 타당성 분석(시장성·기술성·수익성 등), 사업 계획서, 사업자 등록증의 업태·종목과 점포 창업 절차를 다루는 문항이며, 창업의 의미와 창업의 조건은 '창업의 의미와 조건'으로, 창업 자금 분류는 '창업 자금'으로 간다."
+    },
+    {
+      "id": "c-startup-funding",
+      "kind": "concept",
+      "unitId": "3-4-1",
+      "title": "창업 자금(자기 자본·타인 자본)",
+      "description": "창업 자본을 용도(시설 자금·운전 자금)와 조달 원천(자기 자본·타인 자본)으로 나누거나 그 금액과 비율을 계산하는 문항이다."
+    },
+    {
+      "id": "c-entrepreneurship",
+      "kind": "concept",
+      "unitId": "3-4-2",
+      "title": "기업가 정신과 사회적 책임",
+      "description": "혁신성·진취성·위험 감수성·사회적 책임성 같은 기업가 정신 요소와 기업의 사회적 책임(CSR, 캐럴의 경제적·법적·윤리적·자선적 책임)을 사례에서 찾는 문항이며, 분야별 직업 윤리는 '분야별 직업 윤리'로 간다."
+    },
+    {
+      "id": "c-company-forms",
+      "kind": "concept",
+      "unitId": "3-4-1",
+      "title": "기업 형태(회사의 종류)",
+      "description": "합명·합자·유한·주식회사 같은 기업 형태를 사원의 책임(무한·유한)과 출자·업무 집행 방식으로 구별하는 문항이다."
+    },
+    {
+      "id": "c-business-management",
+      "kind": "concept",
+      "unitId": "2-2-2",
+      "title": "기업 경영 활동",
+      "description": "생산 관리, 마케팅(PR·홍보), 재무 관리, 인적 자원 관리 같은 기업 경영 활동과 직무의 분야, 기업 이해관계자를 사례·회의록·공고문에서 구별하는 문항이다."
+    },
+    {
+      "id": "c-service",
+      "kind": "concept",
+      "unitId": "4-1-1",
+      "title": "제품과 서비스, 서비스 생산 방식",
+      "description": "제품과 서비스의 차이, 서비스의 특성(무형성·동시성·이질성·소멸성)과 고객 참여, 표준화·맞춤형 서비스, 서비스 프로세스 매트릭스를 다루는 문항이며, 산업·서비스업 분류 기준은 '산업과 서비스업 분류'로 간다."
+    },
+    {
+      "id": "c-industry-classification",
+      "kind": "concept",
+      "unitId": "6-3-1",
+      "title": "산업과 서비스업 분류",
+      "description": "한국 표준 산업 분류, 1·2·3차 산업이나 제조업·서비스업 구분, 공급 주체(민간·공공)와 수요 주체(생산자·소비자)에 따른 서비스업 분류를 적용하는 문항이다."
+    },
+    {
+      "id": "c-production-methods",
+      "kind": "concept",
+      "title": "생산 방식과 전자 상거래 유형",
+      "description": "주문(개별) 생산과 예측(시장) 생산, 맞춤 생산과 대량·로트·연속 생산, 주요 거래처에 따른 거래 유형(B2C·B2B·B2G)과 전자 상거래를 기업 사례에 적용하는 문항이다."
+    },
+    {
+      "id": "c-lifelong-learning",
+      "kind": "concept",
+      "unitId": "6-2-2",
+      "title": "평생 학습 제도와 직업 능력 개발",
+      "description": "학점 은행제, 독학 학위제, 계약 학과, 일학습병행제, 평생 학습 계좌제, 사내 대학, K-MOOC, 국민 내일 배움 카드처럼 평생 학습·직업 능력 개발 지원 제도를 구별하는 문항이다."
+    },
+    {
+      "id": "c-future-tech",
+      "kind": "concept",
+      "unitId": "6-3-2",
+      "title": "첨단 기술",
+      "description": "인공지능, 사물 인터넷, 바이오·나노 기술, 자율 주행, 로봇, 스마트팜, 증강 현실, 핀테크 같은 첨단 기술을 사례의 단서로 알아보는 문항이며, 사회 변화 자체는 '미래 사회와 직업 세계의 변화'로 간다."
+    },
+    {
+      "id": "c-future-society",
+      "kind": "concept",
+      "unitId": "6-3-1",
+      "title": "미래 사회와 직업 세계의 변화",
+      "description": "직업 세계의 변화 요인(인구 구조·산업 구조·과학 기술·기후 변화)과 정보화·초연결·세계화·고령화 같은 미래 사회의 특징, 잡 노마드, 업무 자동화, 친환경·미래 유망 직업을 다루는 문항이다."
+    },
+    {
+      "id": "c-labor-contract",
+      "kind": "concept",
+      "unitId": "5-1-2",
+      "title": "근로 계약서와 근로자 보호 규정",
+      "description": "근로 계약서(표준 근로 계약서)의 근로 조건 명시와 서면 교부, 위약 예정·전차금 상계 금지, 근로 계약 대리 금지, 공민권 행사 보장처럼 근로 계약과 근로기준법 일반 보호 규정을 다루는 문항이며, 시간·임금 계산은 각 묶음으로 간다."
+    },
+    {
+      "id": "c-nonregular",
+      "kind": "concept",
+      "unitId": "5-1-3",
+      "title": "비정규직과 차별 시정",
+      "description": "기간제·단시간·초단시간·파견 근로자의 뜻과 법 적용 차이, 비정규직 차별적 처우와 차별 시정 신청을 다루는 문항이다."
+    },
+    {
+      "id": "c-working-hours",
+      "kind": "concept",
+      "unitId": "5-1-2",
+      "title": "근로 시간·휴게·휴일",
+      "description": "법정·소정 근로 시간, 연장·야간·휴일 근로의 범위와 한도, 휴게 시간 기준, 주휴일을 판단하거나 계산하는 문항이며, 유연 근로 시간제는 '다양한 근무 형태와 유연 근로 시간제'로 간다."
+    },
+    {
+      "id": "c-wages",
+      "kind": "concept",
+      "unitId": "5-1-2",
+      "title": "임금·수당 계산과 최저임금",
+      "description": "최저임금 준수 여부, 임금 지급 원칙, 통상임금·평균임금, 주휴 수당, 연장·야간·휴일 근로 가산 임금, 휴업 수당처럼 임금과 수당을 판단하거나 계산하는 문항이며, 퇴직금은 '연차 유급 휴가와 퇴직금'으로 간다."
+    },
+    {
+      "id": "c-leave-severance",
+      "kind": "concept",
+      "unitId": "5-1-2",
+      "title": "연차 유급 휴가와 퇴직금",
+      "description": "근속 기간에 따른 연차 유급 휴가 일수와 퇴직금 지급 요건(계속 근로 1년, 주 15시간 이상)·지급 기한, 평균임금으로 퇴직금을 계산하는 문항이다."
+    },
+    {
+      "id": "c-lsa-scope",
+      "kind": "concept",
+      "unitId": "5-1-1",
+      "title": "근로기준법 적용 범위(상시 근로자 수)",
+      "description": "상시 근로자 수(4명 이하·5명 이상 등)에 따라 근로기준법 조항, 가산 수당, 부당 해고 구제, 최저임금법 등이 적용되는지 구별하는 문항이다."
+    },
+    {
+      "id": "c-young-workers",
+      "kind": "concept",
+      "unitId": "5-1-2",
+      "title": "연소 근로자와 현장 실습생 보호",
+      "description": "15세 이상 18세 미만 연소 근로자의 근로 시간·연장·야간·휴일 근로 제한, 친권자 동의·취직 인허증, 미성년자 근로 계약, 현장 실습생의 실습 시간 제한을 다루는 문항이다."
+    },
+    {
+      "id": "c-dismissal-remedy",
+      "kind": "concept",
+      "unitId": "5-1-3",
+      "title": "해고 제한과 권익 침해 구제",
+      "description": "해고의 정당한 사유·해고 예고·서면 통지·요양 중 해고 금지, 부당 해고 구제 신청과 재심, 임금 체불의 진정·고소처럼 근로자 권익 침해와 구제 방법을 다루는 문항이며, 비정규직 차별 시정은 '비정규직과 차별 시정'으로, 노동조합 활동 방해는 '노동조합·노동 3권과 부당노동행위'로 간다."
+    },
+    {
+      "id": "c-employment-insurance",
+      "kind": "concept",
+      "unitId": "5-2-2",
+      "title": "고용 보험과 실업 급여",
+      "description": "구직 급여의 수급 요건(피보험 단위 기간 180일, 비자발적 이직)과 소정 급여 일수·구직 급여 일액, 상병·연장 급여, 취업 촉진 수당 등 실업 급여의 종류, 고용 보험 적용 범위와 보험료 부담을 다루는 문항이며, 출산·육아 관련 급여는 '모성 보호와 출산·육아 지원'으로 간다."
+    },
+    {
+      "id": "c-maternity",
+      "kind": "concept",
+      "unitId": "5-2-2",
+      "title": "모성 보호와 출산·육아 지원",
+      "description": "출산 전후 휴가와 그 급여, 육아 휴직·육아기 근로 시간 단축과 그 급여의 요건(피보험 단위 기간 180일 등) 같은 모성 보호와 일·가정 양립 지원 제도를 다루는 문항이다."
+    },
+    {
+      "id": "c-accident-insurance",
+      "kind": "concept",
+      "unitId": "5-4-3",
+      "title": "산재 보험 급여",
+      "description": "요양·휴업·장해·간병·유족·직업 재활 급여와 상병 보상 연금의 지급 요건, 업무상 재해(업무상 사고·질병, 출퇴근 재해) 인정, 산재 보험료 부담 주체를 사례에 적용하는 문항이다."
+    },
+    {
+      "id": "c-accident-safety",
+      "kind": "concept",
+      "unitId": "5-4-1",
+      "title": "안전사고 원인·형태와 재해 예방",
+      "description": "불안전한 행동·상태 같은 사고 원인, 넘어짐·떨어짐·맞음·무너짐 같은 재해 형태, 산업 안전 보건 표지, 재해 예방 4원칙과 형태별 안전 대책을 다루는 문항이며, 보험 급여는 '산재 보험 급여'로 간다."
+    },
+    {
+      "id": "c-union-rights",
+      "kind": "concept",
+      "unitId": "5-3-2",
+      "title": "노동조합·노동 3권과 부당노동행위",
+      "description": "노사 관계의 기본 구조, 노동 3권(단결권·단체 교섭권·단체 행동권), 노동조합의 정의와 조직 형태(기업별·산업별), 단체 협약, 부당노동행위(불이익 취급, 황견 계약, 교섭 거부, 운영비 원조 등)와 그 구제를 다루는 문항이다."
+    },
+    {
+      "id": "c-labor-dispute",
+      "kind": "concept",
+      "unitId": "5-3-2",
+      "title": "쟁의 행위와 노동 쟁의 조정",
+      "description": "노동 쟁의와 쟁의 행위의 구별, 파업 찬반 투표·직장 폐쇄의 요건과 효과(무노동 무임금 등), 노동 위원회의 조정·중재·긴급 조정과 조정 전치를 다루는 문항이다."
+    },
+    {
+      "id": "c-labor-cooperation",
+      "kind": "concept",
+      "unitId": "5-3-3",
+      "title": "노사 협의회와 노사 협력 제도",
+      "description": "노사 협의회의 성격과 설치 의무, 경영 참가·성과(이윤) 참가·자본 참가(우리사주제) 같은 노사 협력 제도와 상생의 노사 관계를 노동조합과 구별하는 문항이다."
+    },
+    {
+      "id": "t-case-concept",
+      "kind": "type",
+      "title": "사례·대화에서 개념 찾기형",
+      "description": "짧은 사례·대화·인터뷰·기사 속 단서를 보고 해당하는 개념·유형·제도의 이름이나 특징을 고르는 문항이며, 여러 대상을 구분·비교하거나 법 요건·계산을 따지는 것은 각 유형으로 간다."
+    },
+    {
+      "id": "t-compare-classify",
+      "kind": "type",
+      "title": "여러 대상 구분·비교형",
+      "description": "(가)~(다)나 A~C처럼 둘 이상의 대상(인물·기업·제도)을 각각 어떤 유형인지 먼저 구분한 뒤 특징이나 장단점을 비교·분류하는 문항이다."
+    },
+    {
+      "id": "t-material-reading",
+      "kind": "type",
+      "title": "자료(공고문·계획서·표·그래프) 해석형",
+      "description": "채용 공고, 사업 계획서, 직무 기술서, NCS 검색 화면, 평가 결과표·그래프 같은 문서형 자료의 항목과 수치를 읽어 개념과 연결하는 문항이며, 법 요건 적용이나 계산이 핵심이면 그 유형으로 간다."
+    },
+    {
+      "id": "t-law-application",
+      "kind": "type",
+      "title": "법 조문 적용 사례형",
+      "description": "근로기준법·노동조합법·고용보험법·산재보험법 등의 세부 요건(대상, 기간, 인원 기준, 절차, 효력)을 사례 속 인물이나 기업에 적용해 옳고 그름을 판단하는 문항이며, 금액·시간 계산이 핵심이면 계산형으로 간다."
+    },
+    {
+      "id": "t-calculation",
+      "kind": "type",
+      "title": "금액·시간·비율 계산형",
+      "description": "근로 시간, 임금·수당·퇴직금, 급여 일수, 자본 금액·비율처럼 수치를 직접 계산해야 답이 나오는 문항이며, 퀴즈 채점이나 게임판 따라가기는 '수업 활동·게임판 추론형'으로 간다."
+    },
+    {
+      "id": "t-sequence-stage",
+      "kind": "type",
+      "title": "절차·단계 판단형",
+      "description": "취업 계획 수립 절차, 진로 의사 결정 과정, 경력 개발 계획 단계, 생애 발달 단계처럼 순서나 단계를 알고 빈칸을 채우거나 배열하거나 나이로 단계를 정하는 문항이다."
+    },
+    {
+      "id": "t-activity-puzzle",
+      "kind": "type",
+      "title": "수업 활동·게임판 추론형",
+      "description": "퀴즈 채점, 게임판·흐름도 따라가기, 조건에 맞는 사례 개수 세기처럼 활동 규칙에 따라 여러 판단을 차례로 이어 붙여야 답이 나오는 문항이다."
+    }
+  ],
+  "assignments": {
+    "2022-csat-01": [
+      "c-ethics-principles",
+      "t-case-concept"
+    ],
+    "2022-csat-02": [
+      "c-flexible-work",
+      "t-case-concept"
+    ],
+    "2022-csat-03": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2022-csat-04": [
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2022-csat-05": [
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2022-csat-06": [
+      "c-life-development",
+      "c-career-development",
+      "t-sequence-stage"
+    ],
+    "2022-csat-07": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2022-csat-08": [
+      "c-service",
+      "t-compare-classify"
+    ],
+    "2022-csat-09": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2022-csat-10": [
+      "c-labor-contract",
+      "c-working-hours",
+      "c-wages",
+      "c-nonregular",
+      "t-calculation"
+    ],
+    "2022-csat-11": [
+      "c-future-tech",
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2022-csat-12": [
+      "c-interview",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2022-csat-13": [
+      "c-union-rights",
+      "c-labor-dispute",
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2022-csat-14": [
+      "c-career-decision",
+      "c-startup-types",
+      "t-case-concept"
+    ],
+    "2022-csat-15": [
+      "c-startup-process",
+      "c-service",
+      "t-material-reading"
+    ],
+    "2022-csat-16": [
+      "c-job-plan",
+      "t-sequence-stage"
+    ],
+    "2022-csat-17": [
+      "c-business-management",
+      "c-entrepreneurship",
+      "c-startup-funding",
+      "t-material-reading"
+    ],
+    "2022-csat-18": [
+      "c-labor-cooperation",
+      "t-case-concept"
+    ],
+    "2022-csat-19": [
+      "c-accident-insurance",
+      "c-employment-insurance",
+      "c-dismissal-remedy",
+      "t-law-application"
+    ],
+    "2022-csat-20": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2022-june-01": [
+      "c-interview",
+      "t-case-concept"
+    ],
+    "2022-june-02": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2022-june-03": [
+      "c-flexible-work",
+      "t-case-concept"
+    ],
+    "2022-june-04": [
+      "c-production-methods",
+      "c-future-society",
+      "t-material-reading"
+    ],
+    "2022-june-05": [
+      "c-employment-insurance",
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2022-june-06": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2022-june-07": [
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2022-june-08": [
+      "c-accident-safety",
+      "t-material-reading"
+    ],
+    "2022-june-09": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2022-june-10": [
+      "c-career-decision",
+      "t-case-concept"
+    ],
+    "2022-june-11": [
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2022-june-12": [
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2022-june-13": [
+      "c-ethics-principles",
+      "t-case-concept"
+    ],
+    "2022-june-14": [
+      "c-startup-basics",
+      "c-startup-funding",
+      "c-startup-types",
+      "t-material-reading"
+    ],
+    "2022-june-15": [
+      "c-startup-basics",
+      "t-material-reading"
+    ],
+    "2022-june-16": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2022-june-17": [
+      "c-recruitment",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2022-june-18": [
+      "c-industry-classification",
+      "c-production-methods",
+      "t-compare-classify"
+    ],
+    "2022-june-19": [
+      "c-labor-dispute",
+      "c-union-rights",
+      "t-law-application"
+    ],
+    "2022-june-20": [
+      "c-labor-contract",
+      "c-wages",
+      "c-working-hours",
+      "c-nonregular",
+      "t-law-application"
+    ],
+    "2022-sept-01": [
+      "c-job-requirements",
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2022-sept-02": [
+      "c-ethics-principles",
+      "t-case-concept"
+    ],
+    "2022-sept-03": [
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2022-sept-04": [
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2022-sept-05": [
+      "c-dismissal-remedy",
+      "c-accident-safety",
+      "t-law-application"
+    ],
+    "2022-sept-06": [
+      "c-working-hours",
+      "c-flexible-work",
+      "t-calculation"
+    ],
+    "2022-sept-07": [
+      "c-accident-insurance",
+      "c-accident-safety",
+      "t-law-application"
+    ],
+    "2022-sept-08": [
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2022-sept-09": [
+      "c-lifelong-learning",
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2022-sept-10": [
+      "c-entrepreneurship",
+      "c-startup-basics",
+      "t-case-concept"
+    ],
+    "2022-sept-11": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2022-sept-12": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2022-sept-13": [
+      "c-industry-classification",
+      "c-future-society",
+      "t-compare-classify"
+    ],
+    "2022-sept-14": [
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2022-sept-15": [
+      "c-labor-contract",
+      "c-future-tech",
+      "t-material-reading"
+    ],
+    "2022-sept-16": [
+      "c-career-decision",
+      "c-decision-process",
+      "t-case-concept"
+    ],
+    "2022-sept-17": [
+      "c-lifelong-learning",
+      "t-compare-classify"
+    ],
+    "2022-sept-18": [
+      "c-service",
+      "t-case-concept"
+    ],
+    "2022-sept-19": [
+      "c-union-rights",
+      "c-labor-cooperation",
+      "t-case-concept"
+    ],
+    "2022-sept-20": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2023-csat-01": [
+      "c-work-values",
+      "c-flexible-work",
+      "t-case-concept"
+    ],
+    "2023-csat-02": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2023-csat-03": [
+      "c-labor-cooperation",
+      "c-union-rights",
+      "c-labor-dispute",
+      "t-compare-classify"
+    ],
+    "2023-csat-04": [
+      "c-production-methods",
+      "c-industry-classification",
+      "t-material-reading"
+    ],
+    "2023-csat-05": [
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2023-csat-06": [
+      "c-meaning-of-work",
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2023-csat-07": [
+      "c-career-decision",
+      "t-compare-classify"
+    ],
+    "2023-csat-08": [
+      "c-service",
+      "t-material-reading"
+    ],
+    "2023-csat-09": [
+      "c-working-hours",
+      "c-lsa-scope",
+      "c-labor-contract",
+      "c-dismissal-remedy",
+      "t-law-application"
+    ],
+    "2023-csat-10": [
+      "c-working-hours",
+      "c-leave-severance",
+      "t-calculation"
+    ],
+    "2023-csat-11": [
+      "c-accident-safety",
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2023-csat-12": [
+      "c-ncs",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2023-csat-13": [
+      "c-business-management",
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2023-csat-14": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2023-csat-15": [
+      "c-life-development",
+      "c-entrepreneurship",
+      "t-sequence-stage"
+    ],
+    "2023-csat-16": [
+      "c-startup-process",
+      "c-startup-types",
+      "c-startup-funding",
+      "t-material-reading"
+    ],
+    "2023-csat-17": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2023-csat-18": [
+      "c-work-ethics",
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2023-csat-19": [
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2023-csat-20": [
+      "c-company-forms",
+      "t-compare-classify"
+    ],
+    "2023-june-01": [
+      "c-work-ethics",
+      "t-case-concept"
+    ],
+    "2023-june-02": [
+      "c-work-values",
+      "c-job-requirements",
+      "t-case-concept"
+    ],
+    "2023-june-03": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2023-june-04": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2023-june-05": [
+      "c-interview",
+      "c-recruitment",
+      "t-material-reading"
+    ],
+    "2023-june-06": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2023-june-07": [
+      "c-production-methods",
+      "t-compare-classify"
+    ],
+    "2023-june-08": [
+      "c-competency-development",
+      "t-case-concept"
+    ],
+    "2023-june-09": [
+      "c-service",
+      "c-industry-classification",
+      "t-material-reading"
+    ],
+    "2023-june-10": [
+      "c-nonregular",
+      "c-working-hours",
+      "c-wages",
+      "c-lsa-scope",
+      "t-calculation"
+    ],
+    "2023-june-11": [
+      "c-meaning-of-work",
+      "t-case-concept"
+    ],
+    "2023-june-12": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2023-june-13": [
+      "c-accident-safety",
+      "t-case-concept"
+    ],
+    "2023-june-14": [
+      "c-accident-insurance",
+      "t-case-concept"
+    ],
+    "2023-june-15": [
+      "c-employment-insurance",
+      "t-calculation"
+    ],
+    "2023-june-16": [
+      "c-career-decision",
+      "t-compare-classify"
+    ],
+    "2023-june-17": [
+      "c-decision-process",
+      "t-sequence-stage"
+    ],
+    "2023-june-18": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2023-june-19": [
+      "c-union-rights",
+      "c-labor-dispute",
+      "c-labor-cooperation",
+      "t-compare-classify"
+    ],
+    "2023-june-20": [
+      "c-life-development",
+      "c-career-development",
+      "t-sequence-stage"
+    ],
+    "2023-sept-01": [
+      "c-work-ethics",
+      "c-entrepreneurship",
+      "t-case-concept"
+    ],
+    "2023-sept-02": [
+      "c-future-society",
+      "t-material-reading"
+    ],
+    "2023-sept-03": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2023-sept-04": [
+      "c-service",
+      "c-industry-classification",
+      "t-compare-classify"
+    ],
+    "2023-sept-05": [
+      "c-business-management",
+      "c-recruitment",
+      "t-material-reading"
+    ],
+    "2023-sept-06": [
+      "c-recruitment",
+      "c-interview",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2023-sept-07": [
+      "c-employment-insurance",
+      "c-leave-severance",
+      "c-dismissal-remedy",
+      "t-law-application"
+    ],
+    "2023-sept-08": [
+      "c-work-values",
+      "c-job-requirements",
+      "c-entrepreneurship",
+      "t-material-reading"
+    ],
+    "2023-sept-09": [
+      "c-production-methods",
+      "c-industry-classification",
+      "c-service",
+      "t-material-reading"
+    ],
+    "2023-sept-10": [
+      "c-career-decision",
+      "c-decision-process",
+      "t-compare-classify"
+    ],
+    "2023-sept-11": [
+      "c-startup-basics",
+      "c-startup-types",
+      "c-startup-funding",
+      "t-case-concept"
+    ],
+    "2023-sept-12": [
+      "c-employment-services",
+      "t-case-concept"
+    ],
+    "2023-sept-13": [
+      "c-dismissal-remedy",
+      "c-leave-severance",
+      "t-law-application"
+    ],
+    "2023-sept-14": [
+      "c-lifelong-learning",
+      "t-material-reading"
+    ],
+    "2023-sept-15": [
+      "c-accident-insurance",
+      "c-union-rights",
+      "c-labor-cooperation",
+      "t-law-application"
+    ],
+    "2023-sept-16": [
+      "c-labor-contract",
+      "c-wages",
+      "c-young-workers",
+      "t-law-application"
+    ],
+    "2023-sept-17": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2023-sept-18": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2023-sept-19": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2023-sept-20": [
+      "c-union-rights",
+      "t-case-concept"
+    ],
+    "2024-csat-01": [
+      "c-work-values",
+      "t-material-reading"
+    ],
+    "2024-csat-02": [
+      "c-lifelong-learning",
+      "t-compare-classify"
+    ],
+    "2024-csat-03": [
+      "c-career-decision",
+      "t-compare-classify"
+    ],
+    "2024-csat-04": [
+      "c-startup-types",
+      "c-startup-funding",
+      "t-compare-classify"
+    ],
+    "2024-csat-05": [
+      "c-service",
+      "t-compare-classify"
+    ],
+    "2024-csat-06": [
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2024-csat-07": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2024-csat-08": [
+      "c-union-rights",
+      "c-dismissal-remedy",
+      "t-law-application"
+    ],
+    "2024-csat-09": [
+      "c-young-workers",
+      "c-working-hours",
+      "c-wages",
+      "c-labor-contract",
+      "t-calculation"
+    ],
+    "2024-csat-10": [
+      "c-lsa-scope",
+      "c-dismissal-remedy",
+      "c-wages",
+      "t-law-application"
+    ],
+    "2024-csat-11": [
+      "c-interview",
+      "c-decision-process",
+      "c-lsa-scope",
+      "t-material-reading"
+    ],
+    "2024-csat-12": [
+      "c-future-society",
+      "c-meaning-of-work",
+      "c-flexible-work",
+      "t-case-concept"
+    ],
+    "2024-csat-13": [
+      "c-production-methods",
+      "c-industry-classification",
+      "t-compare-classify"
+    ],
+    "2024-csat-14": [
+      "c-business-management",
+      "t-case-concept"
+    ],
+    "2024-csat-15": [
+      "c-employment-insurance",
+      "c-leave-severance",
+      "t-law-application"
+    ],
+    "2024-csat-16": [
+      "c-labor-dispute",
+      "c-union-rights",
+      "c-labor-cooperation",
+      "t-compare-classify"
+    ],
+    "2024-csat-17": [
+      "c-work-ethics",
+      "c-entrepreneurship",
+      "t-case-concept"
+    ],
+    "2024-csat-18": [
+      "c-ncs",
+      "c-lifelong-learning",
+      "t-material-reading"
+    ],
+    "2024-csat-19": [
+      "c-life-development",
+      "c-career-development",
+      "t-sequence-stage"
+    ],
+    "2024-csat-20": [
+      "c-accident-insurance",
+      "c-wages",
+      "t-law-application"
+    ],
+    "2024-june-01": [
+      "c-production-methods",
+      "c-industry-classification",
+      "t-case-concept"
+    ],
+    "2024-june-02": [
+      "c-future-tech",
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2024-june-03": [
+      "c-competency-development",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2024-june-04": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2024-june-05": [
+      "c-career-decision",
+      "t-compare-classify"
+    ],
+    "2024-june-06": [
+      "c-startup-basics",
+      "c-startup-funding",
+      "t-calculation"
+    ],
+    "2024-june-07": [
+      "c-labor-cooperation",
+      "c-labor-dispute",
+      "t-compare-classify"
+    ],
+    "2024-june-08": [
+      "c-recruitment",
+      "c-interview",
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2024-june-09": [
+      "c-maternity",
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2024-june-10": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2024-june-11": [
+      "c-meaning-of-work",
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2024-june-12": [
+      "c-entrepreneurship",
+      "c-work-ethics",
+      "t-case-concept"
+    ],
+    "2024-june-13": [
+      "c-accident-safety",
+      "t-case-concept"
+    ],
+    "2024-june-14": [
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2024-june-15": [
+      "c-lsa-scope",
+      "c-young-workers",
+      "c-working-hours",
+      "c-wages",
+      "t-law-application"
+    ],
+    "2024-june-16": [
+      "c-work-values",
+      "t-compare-classify"
+    ],
+    "2024-june-17": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2024-june-18": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2024-june-19": [
+      "c-dismissal-remedy",
+      "c-union-rights",
+      "t-law-application"
+    ],
+    "2024-june-20": [
+      "c-service",
+      "t-compare-classify"
+    ],
+    "2024-sept-01": [
+      "c-job-requirements",
+      "t-case-concept"
+    ],
+    "2024-sept-02": [
+      "c-work-values",
+      "c-career-decision",
+      "c-decision-process",
+      "t-case-concept"
+    ],
+    "2024-sept-03": [
+      "c-startup-basics",
+      "c-startup-funding",
+      "t-case-concept"
+    ],
+    "2024-sept-04": [
+      "c-lifelong-learning",
+      "t-material-reading"
+    ],
+    "2024-sept-05": [
+      "c-flexible-work",
+      "t-case-concept"
+    ],
+    "2024-sept-06": [
+      "c-nonregular",
+      "c-union-rights",
+      "t-law-application"
+    ],
+    "2024-sept-07": [
+      "c-industry-classification",
+      "c-production-methods",
+      "t-compare-classify"
+    ],
+    "2024-sept-08": [
+      "c-startup-types",
+      "c-startup-funding",
+      "c-startup-process",
+      "t-case-concept"
+    ],
+    "2024-sept-09": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2024-sept-10": [
+      "c-working-hours",
+      "c-leave-severance",
+      "c-dismissal-remedy",
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2024-sept-11": [
+      "c-basic-competency",
+      "c-lifelong-learning",
+      "t-material-reading"
+    ],
+    "2024-sept-12": [
+      "c-employment-insurance",
+      "c-employment-services",
+      "t-law-application"
+    ],
+    "2024-sept-13": [
+      "c-production-methods",
+      "c-service",
+      "t-case-concept"
+    ],
+    "2024-sept-14": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2024-sept-15": [
+      "c-ncs",
+      "c-recruitment",
+      "t-material-reading"
+    ],
+    "2024-sept-16": [
+      "c-work-ethics",
+      "c-entrepreneurship",
+      "t-case-concept"
+    ],
+    "2024-sept-17": [
+      "c-interview",
+      "c-ethics-principles",
+      "c-entrepreneurship",
+      "t-material-reading"
+    ],
+    "2024-sept-18": [
+      "c-life-development",
+      "c-decision-process",
+      "t-sequence-stage"
+    ],
+    "2024-sept-19": [
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2024-sept-20": [
+      "c-union-rights",
+      "c-labor-dispute",
+      "t-case-concept"
+    ],
+    "2025-csat-01": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2025-csat-02": [
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2025-csat-03": [
+      "c-flexible-work",
+      "c-maternity",
+      "t-material-reading"
+    ],
+    "2025-csat-04": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2025-csat-05": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2025-csat-06": [
+      "c-startup-funding",
+      "c-startup-types",
+      "c-startup-process",
+      "t-calculation"
+    ],
+    "2025-csat-07": [
+      "c-work-ethics",
+      "t-case-concept"
+    ],
+    "2025-csat-08": [
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2025-csat-09": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2025-csat-10": [
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2025-csat-11": [
+      "c-employment-insurance",
+      "t-compare-classify"
+    ],
+    "2025-csat-12": [
+      "c-industry-classification",
+      "c-service",
+      "t-compare-classify"
+    ],
+    "2025-csat-13": [
+      "c-job-plan",
+      "t-sequence-stage"
+    ],
+    "2025-csat-14": [
+      "c-labor-dispute",
+      "t-law-application"
+    ],
+    "2025-csat-15": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2025-csat-16": [
+      "c-future-tech",
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2025-csat-17": [
+      "c-lsa-scope",
+      "c-wages",
+      "c-leave-severance",
+      "c-dismissal-remedy",
+      "t-calculation"
+    ],
+    "2025-csat-18": [
+      "c-lifelong-learning",
+      "t-activity-puzzle"
+    ],
+    "2025-csat-19": [
+      "c-career-decision",
+      "c-production-methods",
+      "t-compare-classify"
+    ],
+    "2025-csat-20": [
+      "c-labor-contract",
+      "c-young-workers",
+      "t-law-application"
+    ],
+    "2025-june-01": [
+      "c-entrepreneurship",
+      "t-case-concept"
+    ],
+    "2025-june-02": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2025-june-03": [
+      "c-ethics-principles",
+      "c-business-management",
+      "c-industry-classification",
+      "t-case-concept"
+    ],
+    "2025-june-04": [
+      "c-service",
+      "c-industry-classification",
+      "t-compare-classify"
+    ],
+    "2025-june-05": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2025-june-06": [
+      "c-labor-dispute",
+      "t-law-application"
+    ],
+    "2025-june-07": [
+      "c-lifelong-learning",
+      "t-activity-puzzle"
+    ],
+    "2025-june-08": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2025-june-09": [
+      "c-flexible-work",
+      "c-decision-process",
+      "t-case-concept"
+    ],
+    "2025-june-10": [
+      "c-life-development",
+      "c-basic-competency",
+      "t-sequence-stage"
+    ],
+    "2025-june-11": [
+      "c-young-workers",
+      "c-leave-severance",
+      "c-labor-contract",
+      "c-labor-cooperation",
+      "t-law-application"
+    ],
+    "2025-june-12": [
+      "c-production-methods",
+      "c-industry-classification",
+      "t-compare-classify"
+    ],
+    "2025-june-13": [
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2025-june-14": [
+      "c-young-workers",
+      "c-accident-safety",
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2025-june-15": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2025-june-16": [
+      "c-startup-basics",
+      "c-startup-process",
+      "t-material-reading"
+    ],
+    "2025-june-17": [
+      "c-competency-development",
+      "t-case-concept"
+    ],
+    "2025-june-18": [
+      "c-decision-process",
+      "t-sequence-stage"
+    ],
+    "2025-june-19": [
+      "c-career-decision",
+      "t-case-concept"
+    ],
+    "2025-june-20": [
+      "c-startup-funding",
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2025-sept-01": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2025-sept-02": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2025-sept-03": [
+      "c-life-development",
+      "c-ethics-principles",
+      "t-sequence-stage"
+    ],
+    "2025-sept-04": [
+      "c-career-decision",
+      "c-decision-process",
+      "t-compare-classify"
+    ],
+    "2025-sept-05": [
+      "c-leave-severance",
+      "c-wages",
+      "c-lsa-scope",
+      "t-calculation"
+    ],
+    "2025-sept-06": [
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2025-sept-07": [
+      "c-startup-funding",
+      "c-startup-types",
+      "t-calculation"
+    ],
+    "2025-sept-08": [
+      "c-production-methods",
+      "c-industry-classification",
+      "c-future-society",
+      "t-material-reading"
+    ],
+    "2025-sept-09": [
+      "c-career-development",
+      "t-sequence-stage"
+    ],
+    "2025-sept-10": [
+      "c-production-methods",
+      "t-material-reading"
+    ],
+    "2025-sept-11": [
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2025-sept-12": [
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2025-sept-13": [
+      "c-maternity",
+      "c-flexible-work",
+      "t-law-application"
+    ],
+    "2025-sept-14": [
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2025-sept-15": [
+      "c-labor-dispute",
+      "c-union-rights",
+      "t-law-application"
+    ],
+    "2025-sept-16": [
+      "c-lifelong-learning",
+      "t-compare-classify"
+    ],
+    "2025-sept-17": [
+      "c-work-ethics",
+      "c-entrepreneurship",
+      "t-case-concept"
+    ],
+    "2025-sept-18": [
+      "c-working-hours",
+      "c-young-workers",
+      "t-law-application"
+    ],
+    "2025-sept-19": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2025-sept-20": [
+      "c-startup-types",
+      "c-startup-funding",
+      "c-startup-process",
+      "t-activity-puzzle"
+    ],
+    "2026-csat-01": [
+      "c-work-values",
+      "c-meaning-of-work",
+      "t-case-concept"
+    ],
+    "2026-csat-02": [
+      "c-startup-process",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2026-csat-03": [
+      "c-recruitment",
+      "c-interview",
+      "c-entrepreneurship",
+      "t-material-reading"
+    ],
+    "2026-csat-04": [
+      "c-basic-competency",
+      "c-competency-development",
+      "t-material-reading"
+    ],
+    "2026-csat-05": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2026-csat-06": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2026-csat-07": [
+      "c-work-ethics",
+      "t-case-concept"
+    ],
+    "2026-csat-08": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2026-csat-09": [
+      "c-lifelong-learning",
+      "t-compare-classify"
+    ],
+    "2026-csat-10": [
+      "c-future-society",
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2026-csat-11": [
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2026-csat-12": [
+      "c-flexible-work",
+      "c-industry-classification",
+      "t-law-application"
+    ],
+    "2026-csat-13": [
+      "c-startup-types",
+      "c-startup-process",
+      "c-startup-funding",
+      "t-calculation"
+    ],
+    "2026-csat-14": [
+      "c-young-workers",
+      "c-working-hours",
+      "c-wages",
+      "t-calculation"
+    ],
+    "2026-csat-15": [
+      "c-career-decision",
+      "t-compare-classify"
+    ],
+    "2026-csat-16": [
+      "c-lsa-scope",
+      "c-working-hours",
+      "c-leave-severance",
+      "c-dismissal-remedy",
+      "t-law-application"
+    ],
+    "2026-csat-17": [
+      "c-production-methods",
+      "c-future-society",
+      "t-compare-classify"
+    ],
+    "2026-csat-18": [
+      "c-union-rights",
+      "c-labor-dispute",
+      "t-law-application"
+    ],
+    "2026-csat-19": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2026-csat-20": [
+      "c-accident-insurance",
+      "c-accident-safety",
+      "t-activity-puzzle"
+    ],
+    "2026-june-01": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2026-june-02": [
+      "c-flexible-work",
+      "c-maternity",
+      "t-calculation"
+    ],
+    "2026-june-03": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2026-june-04": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2026-june-05": [
+      "c-work-ethics",
+      "t-case-concept"
+    ],
+    "2026-june-06": [
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2026-june-07": [
+      "c-lsa-scope",
+      "c-nonregular",
+      "c-wages",
+      "c-leave-severance",
+      "t-law-application"
+    ],
+    "2026-june-08": [
+      "c-flexible-work",
+      "t-compare-classify"
+    ],
+    "2026-june-09": [
+      "c-future-society",
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2026-june-10": [
+      "c-industry-classification",
+      "c-startup-process",
+      "t-material-reading"
+    ],
+    "2026-june-11": [
+      "c-competency-development",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2026-june-12": [
+      "c-accident-insurance",
+      "c-accident-safety",
+      "t-law-application"
+    ],
+    "2026-june-13": [
+      "c-startup-funding",
+      "c-entrepreneurship",
+      "c-industry-classification",
+      "t-case-concept"
+    ],
+    "2026-june-14": [
+      "c-lifelong-learning",
+      "t-compare-classify"
+    ],
+    "2026-june-15": [
+      "c-career-decision",
+      "c-decision-process",
+      "t-compare-classify"
+    ],
+    "2026-june-16": [
+      "c-interview",
+      "t-compare-classify"
+    ],
+    "2026-june-17": [
+      "c-ncs",
+      "c-recruitment",
+      "t-material-reading"
+    ],
+    "2026-june-18": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2026-june-19": [
+      "c-employment-insurance",
+      "c-wages",
+      "t-calculation"
+    ],
+    "2026-june-20": [
+      "c-labor-dispute",
+      "c-union-rights",
+      "t-law-application"
+    ],
+    "2026-sept-01": [
+      "c-work-values",
+      "t-case-concept"
+    ],
+    "2026-sept-02": [
+      "c-flexible-work",
+      "c-maternity",
+      "t-law-application"
+    ],
+    "2026-sept-03": [
+      "c-young-workers",
+      "c-working-hours",
+      "t-law-application"
+    ],
+    "2026-sept-04": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2026-sept-05": [
+      "c-future-tech",
+      "t-case-concept"
+    ],
+    "2026-sept-06": [
+      "c-labor-dispute",
+      "t-case-concept"
+    ],
+    "2026-sept-07": [
+      "c-ncs",
+      "c-lifelong-learning",
+      "t-material-reading"
+    ],
+    "2026-sept-08": [
+      "c-business-management",
+      "t-case-concept"
+    ],
+    "2026-sept-09": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2026-sept-10": [
+      "c-interview",
+      "c-recruitment",
+      "t-case-concept"
+    ],
+    "2026-sept-11": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2026-sept-12": [
+      "c-accident-insurance",
+      "t-activity-puzzle"
+    ],
+    "2026-sept-13": [
+      "c-production-methods",
+      "t-case-concept"
+    ],
+    "2026-sept-14": [
+      "c-competency-development",
+      "c-basic-competency",
+      "t-case-concept"
+    ],
+    "2026-sept-15": [
+      "c-work-ethics",
+      "t-case-concept"
+    ],
+    "2026-sept-16": [
+      "c-leave-severance",
+      "c-wages",
+      "c-lsa-scope",
+      "c-dismissal-remedy",
+      "t-calculation"
+    ],
+    "2026-sept-17": [
+      "c-industry-classification",
+      "c-production-methods",
+      "c-service",
+      "t-compare-classify"
+    ],
+    "2026-sept-18": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2026-sept-19": [
+      "c-career-decision",
+      "t-compare-classify"
+    ],
+    "2026-sept-20": [
+      "c-startup-funding",
+      "c-startup-types",
+      "t-calculation"
+    ],
+    "2027-june-01": [
+      "c-work-values",
+      "c-meaning-of-work",
+      "t-case-concept"
+    ],
+    "2027-june-02": [
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2027-june-03": [
+      "c-flexible-work",
+      "t-law-application"
+    ],
+    "2027-june-04": [
+      "c-life-development",
+      "t-sequence-stage"
+    ],
+    "2027-june-05": [
+      "c-flexible-work",
+      "t-activity-puzzle"
+    ],
+    "2027-june-06": [
+      "c-labor-cooperation",
+      "c-business-management",
+      "t-material-reading"
+    ],
+    "2027-june-07": [
+      "c-ethics-principles",
+      "t-case-concept"
+    ],
+    "2027-june-08": [
+      "c-basic-competency",
+      "c-employment-services",
+      "t-material-reading"
+    ],
+    "2027-june-09": [
+      "c-future-society",
+      "t-material-reading"
+    ],
+    "2027-june-10": [
+      "c-competency-development",
+      "c-basic-competency",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2027-june-11": [
+      "c-lifelong-learning",
+      "t-compare-classify"
+    ],
+    "2027-june-12": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2027-june-13": [
+      "c-labor-dispute",
+      "t-law-application"
+    ],
+    "2027-june-14": [
+      "c-startup-funding",
+      "c-startup-types",
+      "c-lsa-scope",
+      "t-calculation"
+    ],
+    "2027-june-15": [
+      "c-employment-insurance",
+      "t-law-application"
+    ],
+    "2027-june-16": [
+      "c-career-decision",
+      "c-startup-basics",
+      "c-young-workers",
+      "t-compare-classify"
+    ],
+    "2027-june-17": [
+      "c-young-workers",
+      "c-working-hours",
+      "t-law-application"
+    ],
+    "2027-june-18": [
+      "c-accident-insurance",
+      "t-law-application"
+    ],
+    "2027-june-19": [
+      "c-decision-process",
+      "c-job-plan",
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2027-june-20": [
+      "c-working-hours",
+      "c-leave-severance",
+      "t-law-application"
+    ],
+    "2027-sept-01": [
+      "c-work-values",
+      "t-material-reading"
+    ],
+    "2027-sept-02": [
+      "c-competency-development",
+      "t-case-concept"
+    ],
+    "2027-sept-03": [
+      "c-ncs",
+      "t-material-reading"
+    ],
+    "2027-sept-04": [
+      "c-recruitment",
+      "c-interview",
+      "t-material-reading"
+    ],
+    "2027-sept-05": [
+      "c-startup-basics",
+      "c-production-methods",
+      "c-basic-competency",
+      "t-material-reading"
+    ],
+    "2027-sept-06": [
+      "c-employment-insurance",
+      "c-wages",
+      "t-law-application"
+    ],
+    "2027-sept-07": [
+      "c-production-methods",
+      "t-activity-puzzle"
+    ],
+    "2027-sept-08": [
+      "c-startup-types",
+      "t-compare-classify"
+    ],
+    "2027-sept-09": [
+      "c-accident-insurance",
+      "c-accident-safety",
+      "t-law-application"
+    ],
+    "2027-sept-10": [
+      "c-flexible-work",
+      "t-law-application"
+    ],
+    "2027-sept-11": [
+      "c-production-methods",
+      "c-service",
+      "c-flexible-work",
+      "t-material-reading"
+    ],
+    "2027-sept-12": [
+      "c-wages",
+      "c-lsa-scope",
+      "c-working-hours",
+      "t-calculation"
+    ],
+    "2027-sept-13": [
+      "c-life-development",
+      "c-career-development",
+      "t-sequence-stage"
+    ],
+    "2027-sept-14": [
+      "c-startup-process",
+      "c-startup-funding",
+      "c-lifelong-learning",
+      "t-material-reading"
+    ],
+    "2027-sept-15": [
+      "c-future-society",
+      "t-case-concept"
+    ],
+    "2027-sept-16": [
+      "c-dismissal-remedy",
+      "c-union-rights",
+      "c-nonregular",
+      "t-law-application"
+    ],
+    "2027-sept-17": [
+      "c-career-decision",
+      "t-case-concept"
+    ],
+    "2027-sept-18": [
+      "c-ethics-principles",
+      "t-case-concept"
+    ],
+    "2027-sept-19": [
+      "c-lifelong-learning",
+      "t-case-concept"
+    ],
+    "2027-sept-20": [
+      "c-labor-dispute",
+      "c-labor-cooperation",
+      "c-union-rights",
+      "t-case-concept"
+    ]
+  },
+  "difficulty": {
+    "2022-csat-02": {
+      "was": 1,
+      "difficulty": 2,
+      "reason": "두 사람의 근무 모습을 교대 근무와 원격 근무에 대응시키고 두 제도의 목적까지 판단해야 하는, 개념을 상황에 적용하는 문항이다."
+    },
+    "2022-csat-03": {
+      "was": 1,
+      "difficulty": 2,
+      "reason": "상담 기록의 봉사·보람 같은 단서를 내적 직업 가치관에 대응시켜야 하는, 개념을 상황에 적용하는 문항이다."
+    },
+    "2022-csat-08": {
+      "was": 2,
+      "difficulty": 3,
+      "reason": "두 기업 사례를 읽고 제품과 서비스, 차별화, 고객 참여도라는 여러 개념을 함께 따져야 하며 비교 진술의 주체를 바꾼 함정도 있는 3점 문항이다."
+    },
+    "2025-csat-13": {
+      "was": 1,
+      "difficulty": 2,
+      "reason": "학생의 네 활동을 취업 계획 수립 절차의 각 단계에 대응시킨 뒤 순서대로 배열해야 하는, 절차를 상황에 적용하는 문항이다."
+    },
+    "2026-csat-06": {
+      "was": 2,
+      "difficulty": 3,
+      "reason": "기사의 단서로 세 창업 유형을 구별한 뒤 유형별 장단점과 두 유형의 공통점까지 대조해야 하는 3점 문항이다."
+    },
+    "2023-sept-19": {
+      "was": 4,
+      "difficulty": 3,
+      "reason": "NCS 구성 자료의 분류 단계와 능력 단위·능력 단위 요소를 구별해 읽어야 하는, 다른 NCS 자료 해석 문항과 같은 수준의 3점 문항이다."
+    }
+  }
+}

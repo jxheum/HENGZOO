@@ -1,0 +1,53 @@
+"""수집 대상 법령 목록. id 는 data/laws/<id>.json 파일 이름이 된다.
+
+name 은 국가법령정보센터 /법령/<name> 주소로 찾는 이름(받은 뒤 본문 제목의 공식 명칭으로 덮어쓴다).
+only 를 주면 그 조문만 남긴다.
+why: 교과서·수능에서 쓰이는 곳(메모).
+"""
+
+LAWS = [
+    {"id": "constitution", "name": "대한민국헌법", "short": "헌법", "why": "근로의 권리·노동3권(제32조·제33조), 직업 선택의 자유(제15조)"},
+    {"id": "labor-standards-act", "name": "근로기준법", "short": "근기법", "why": "근로계약, 임금, 근로시간, 연소자·여성, 해고, 직장 내 괴롭힘"},
+    {"id": "labor-standards-act-decree", "name": "근로기준법 시행령", "short": "근기법 시행령", "why": "근로조건 명시, 임금명세서, 연소자 증명, 적용 범위"},
+    {"id": "minimum-wage-act", "name": "최저임금법", "why": "최저임금 결정·효력·적용 제외"},
+    {"id": "minimum-wage-act-decree", "name": "최저임금법 시행령", "why": "수습 감액, 산입범위"},
+    {"id": "retirement-benefit-act", "name": "근로자퇴직급여 보장법", "short": "퇴직급여법", "why": "퇴직금·퇴직연금"},
+    {"id": "equal-employment-act", "name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률", "short": "남녀고용평등법", "why": "육아휴직, 배우자 출산휴가, 직장 내 성희롱, 가족돌봄"},
+    {"id": "equal-employment-act-decree", "name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령", "short": "남녀고용평등법 시행령", "why": "육아휴직·근로시간 단축 세부"},
+    {"id": "employment-insurance-act", "name": "고용보험법", "why": "구직급여, 육아휴직 급여, 출산전후휴가 급여"},
+    {"id": "employment-insurance-act-decree", "name": "고용보험법 시행령", "why": "구직급여·육아휴직 급여 금액"},
+    {"id": "industrial-accident-act", "name": "산업재해보상보험법", "short": "산재보험법", "why": "업무상 재해, 보험급여, 노무제공자"},
+    {"id": "industrial-accident-act-decree", "name": "산업재해보상보험법 시행령", "short": "산재보험법 시행령", "why": "노무제공자 직종, 업무상 질병"},
+    {"id": "occupational-safety-act", "name": "산업안전보건법", "short": "산안법", "why": "안전보건교육, 안전보건표지, 작업중지"},
+    {"id": "occupational-safety-act-rule", "name": "산업안전보건법 시행규칙", "short": "산안법 시행규칙", "why": "안전보건표지(제38조~제40조, 별표 6~9), 교육시간"},
+    {"id": "occupational-safety-standards-rule", "name": "산업안전보건기준에 관한 규칙", "short": "안전보건규칙", "why": "교과서 인용(보호구, 작업 기준)"},
+    {"id": "serious-accidents-act", "name": "중대재해 처벌 등에 관한 법률", "short": "중대재해처벌법", "why": "중대산업재해, 경영책임자 의무, 적용 범위"},
+    {"id": "trade-union-act", "name": "노동조합 및 노동관계조정법", "short": "노조법", "why": "노동조합, 단체교섭, 쟁의행위, 부당노동행위"},
+    {"id": "worker-participation-act", "name": "근로자참여 및 협력증진에 관한 법률", "short": "근로자참여법", "why": "노사협의회"},
+    {"id": "labor-commission-act", "name": "노동위원회법", "why": "노동위원회 구성, 부당해고 구제"},
+    {"id": "fixed-term-act", "name": "기간제 및 단시간근로자 보호 등에 관한 법률", "short": "기간제법", "why": "2년 제한, 차별 금지"},
+    {"id": "dispatched-workers-act", "name": "파견근로자 보호 등에 관한 법률", "short": "파견법", "why": "근로자 파견"},
+    {"id": "fair-hiring-act", "name": "채용절차의 공정화에 관한 법률", "short": "채용절차법", "why": "블라인드 채용, 채용서류 반환"},
+    {"id": "employment-security-act", "name": "직업안정법", "why": "직업소개, 근로자 모집, 거짓 구인광고"},
+    {"id": "employment-security-act-decree", "name": "직업안정법 시행령", "why": "교과서 인용(직업안정법 시행령 개정)"},
+    {"id": "employment-policy-act", "name": "고용정책 기본법", "why": "고용정책 기본 원칙, 고용 차별 금지"},
+    {"id": "youth-employment-act", "name": "청년고용촉진 특별법", "short": "청년고용법", "why": "청년 연령, 공공기관 청년 고용 의무"},
+    {"id": "national-technical-qualifications-act", "name": "국가기술자격법", "why": "국가기술자격 등급·취득"},
+    {"id": "national-technical-qualifications-act-decree", "name": "국가기술자격법 시행령", "why": "국가기술자격 등급별 응시자격"},
+    {"id": "framework-act-on-qualifications", "name": "자격기본법", "why": "국가자격·민간자격, 자격의 정의"},
+    {"id": "vocational-skills-development-act", "name": "국민 평생 직업능력 개발법", "short": "직업능력개발법", "why": "직업능력개발훈련, 국민내일배움카드"},
+    {"id": "national-pension-act", "name": "국민연금법", "why": "가입 대상·연령, 보험료율, 수급 연령"},
+    {"id": "national-health-insurance-act", "name": "국민건강보험법", "why": "건강보험 가입자·보험료"},
+    {"id": "wage-claim-guarantee-act", "name": "임금채권보장법", "why": "대지급금(체당금)"},
+    {"id": "labor-welfare-act", "name": "근로복지기본법", "why": "교과서 인용(근로복지, 우리사주)"},
+    {"id": "disabled-employment-act", "name": "장애인고용촉진 및 직업재활법", "short": "장애인고용법", "why": "의무고용률, 장애인 고용 부담금"},
+    {"id": "age-discrimination-act", "name": "고용상 연령차별금지 및 고령자고용촉진에 관한 법률", "short": "고령자고용법", "why": "정년 60세, 고령자 기준 55세"},
+    {"id": "foreign-workers-act", "name": "외국인근로자의 고용 등에 관한 법률", "short": "외국인고용법", "why": "고용허가제"},
+    {"id": "whistleblower-protection-act", "name": "공익신고자 보호법", "why": "공익신고, 신고자 보호"},
+    {"id": "anti-graft-act", "name": "부정청탁 및 금품등 수수의 금지에 관한 법률", "short": "청탁금지법", "why": "직업윤리, 부정청탁·금품 수수 금지"},
+    {"id": "vocational-education-training-act", "name": "직업교육훈련 촉진법", "why": "직업교육훈련, 현장실습"},
+    {"id": "lifelong-education-act", "name": "평생교육법", "why": "교과서 인용(평생교육, 학습계좌제)"},
+    {"id": "sme-startup-act", "name": "중소기업창업 지원법", "short": "중소기업창업법", "why": "교과서 인용(창업의 정의)"},
+    {"id": "industrial-education-act", "name": "산업교육진흥 및 산학연협력촉진에 관한 법률", "short": "산학협력법", "why": "교과서 인용(「산업교육진흥법」)"},
+    {"id": "civil-act", "name": "민법", "why": "성년 19세, 미성년자 법률행위·근로계약"},
+]
