@@ -23,8 +23,10 @@ async function launch() {
     });
     p.setDefaultTimeout(13000);
     await p.getByRole("link", { name: "PDF 보관함" }).waitFor();
-    assert.equal(await p.title(), "문제은행.ZOO");
-    await p.getByRole("link", { name: "문제은행.ZOO 처음으로" }).locator("img").evaluate(i => i.decode());
+    assert.equal(await p.title(), "문제은행ZOO");
+    const logo = p.getByRole("link", { name: "문제은행ZOO 처음으로" }).locator("img");
+    assert.equal(await logo.getAttribute("src"), "/zoo.svg");
+    await logo.evaluate(i => i.decode());
     assert.equal((await fetch(p.url())).status, 403);
     return { app, p };
 }
@@ -179,7 +181,7 @@ async function launch() {
         await button("문제 5개 만들기").click();
         await p.locator(".wave").waitFor();
         const electiveUrl = p.url();
-        await p.getByRole("link", { name: "문제은행.ZOO 처음으로" }).click();
+        await p.getByRole("link", { name: "문제은행ZOO 처음으로" }).click();
         const dock = p.getByRole("complementary", { name: "백그라운드 출제" });
         await dock.getByRole("link", { name: /출제 중/ }).click();
         await p.waitForURL(electiveUrl);

@@ -29,7 +29,7 @@ else {
 
 function fail(error) {
     if (quitting) return;
-    dialog.showErrorBox("문제은행.ZOO 실행 오류", error.message);
+    dialog.showErrorBox("문제은행ZOO 실행 오류", error.message);
     app.quit();
 }
 
@@ -71,14 +71,9 @@ async function start() {
     });
     const icon = path.join(root, "HENGZOO_icon.png");
     if (mac && !app.isPackaged) app.dock.setIcon(icon);
-    const bundleIcon = mac && app.isPackaged
-        ? app.getFileIcon(path.resolve(process.execPath, "../../.."), { size: "large" })
-            .then(image => image.isEmpty() ? null : image.toDataURL()).catch(() => null)
-        : null;
-    ipcMain.handle("app-icon", () => bundleIcon);
     main = new BrowserWindow({
         ...(!mac && { icon }),
-        title: "문제은행.ZOO",
+        title: "문제은행ZOO",
         width: 1320,
         height: 890,
         minWidth: 940,

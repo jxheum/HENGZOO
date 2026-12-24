@@ -7,16 +7,11 @@ import { cn } from "@/lib/cn";
 import { bankQuestionIds, useBank, useProblems } from "@/lib/client/storage";
 
 export function Wordmark({ className }: { className?: string }) {
-    const [icon, setIcon] = useState("/zoo.svg");
-    useEffect(() => {
-        if (window.hengzoo?.platform === "darwin") {
-            void window.hengzoo.appIcon().then((url) => { if (url) setIcon(url); });
-        }
-    }, []);
+    // Avoid native bundle icon reads during macOS startup (IconLoader::ReadIcon).
     return (
-        <Link href="/" aria-label="문제은행.ZOO 처음으로" className={cn("brand", className)}>
-            <img src={icon} width={34} height={34} alt="" />
-            문제은행.ZOO
+        <Link href="/" aria-label="문제은행ZOO 처음으로" className={cn("brand", className)}>
+            <img src="/zoo.svg" width={34} height={34} alt="" />
+            문제은행ZOO
         </Link>
     );
 }

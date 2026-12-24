@@ -6,7 +6,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "문제은행.ZOO",
+    title: "문제은행ZOO",
     icons: { icon: { url: "/zoo.svg", type: "image/svg+xml" } },
     description: "교과서·법령 근거 기반 문제 분석",
 };

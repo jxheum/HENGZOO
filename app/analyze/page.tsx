@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AnalyzeScreen } from "@/components/analysis/AnalyzeScreen";
 
-export const metadata: Metadata = { title: "분석 · 문제은행.ZOO" };
+export const metadata: Metadata = { title: "분석 · 문제은행ZOO" };
 
 function first(v: string | string[] | undefined): string | undefined {
     return Array.isArray(v) ? v[0] : v;

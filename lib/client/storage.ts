@@ -33,7 +33,6 @@ declare global {
     interface Window {
         hengzoo?: {
             platform: string;
-            appIcon(): Promise<string | null>;
             read(key: string): string | null;
             write(key: string, value: string): boolean;
         };

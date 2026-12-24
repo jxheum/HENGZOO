@@ -1,5 +1,5 @@
 appId: org.hengzoo.study
-productName: 문제은행.ZOO
+productName: 문제은행ZOO
 asar: false
 npmRebuild: false
 directories:
@@ -22,7 +22,7 @@ mac:
   # Electron checks helper paths byte-for-byte. Match electron-builder's NFD filenames.
   # Keep CFBundleDisplayName in NFC for the UI. Escape Jamo to avoid editor normalization.
   extendInfo:
-    CFBundleName: "\u1106\u116E\u11AB\u110C\u1166\u110B\u1173\u11AB\u1112\u1162\u11BC.ZOO"
+    CFBundleName: "\u1106\u116E\u11AB\u110C\u1166\u110B\u1173\u11AB\u1112\u1162\u11BCZOO"
   icon: HENGZOO_icon_APPLE.icon
   category: public.app-category.education
   target: dmg
