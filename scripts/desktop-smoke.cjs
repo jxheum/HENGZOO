@@ -6,7 +6,11 @@ const prefix = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "hengzoo-e2
 const packaged = process.env.HENGZOO_TEST_EXECUTABLE;
 const config = {
     executablePath: packaged || require("electron"),
-    args: ["--disable-gpu", "--user-data-dir=" + prefix, ...(packaged ? [] : ["."])],
+    args: [
+        ...(packaged && process.platform === "darwin" ? [] : ["--disable-gpu"]),
+        "--user-data-dir=" + prefix,
+        ...(packaged ? [] : ["."]),
+    ],
     env: { ...process.env, HOME: prefix, ANTHROPIC_API_KEY: "" },
     timeout: 20000,
 };
@@ -27,6 +31,11 @@ async function launch() {
 (async () => {
     let { app, p } = await launch();
     try {
+        if (process.argv.includes("--startup-only")) {
+            assert.equal(await app.evaluate(({ app }) => app.isPackaged), true);
+            console.log("Packaged app startup OK");
+            return;
+        }
         await p.getByRole("link", { name: "PDF 보관함" }).click();
         await p.getByRole("button", { name: "성공적인 직업생활 펼쳐 보기" }).click();
         await p.getByRole("button", { name: "다음 쪽" }).click();

@@ -27,11 +27,20 @@ jobs:
         run: npm run test:desktop
       - run: npx electron-builder --publish never
       - if: runner.os == 'macOS'
-        name: Verify Icon Composer bundle
+        name: Verify Mac bundle and launch the packaged app
         run: |
-          contents=$(find release -type d -name '*.app' -print -quit)/Contents
+          bundles=("$PWD"/release/mac*/*.app)
+          contents="${bundles[0]}/Contents"
           test -s "$contents/Resources/Assets.car"
           test "$(plutil -extract CFBundleIconName raw "$contents/Info.plist")" = Icon
+          executable=$(plutil -extract CFBundleExecutable raw "$contents/Info.plist")
+          bundle_name=$(plutil -extract CFBundleName raw "$contents/Info.plist")
+          test "$bundle_name" = "$executable"
+          for suffix in "" " (GPU)" " (Renderer)" " (Plugin)"; do
+            helper="$bundle_name Helper$suffix"
+            test -x "$contents/Frameworks/$helper.app/Contents/MacOS/$helper"
+          done
+          HENGZOO_TEST_EXECUTABLE="$contents/MacOS/$executable" npm run test:desktop -- --startup-only
       - uses: actions/upload-artifact@v4
         with:
           name: question-bank-zoo-${{ matrix.os }}
